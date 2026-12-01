@@ -151,6 +151,12 @@ simulation is not handed to Lab while a chemical it needs is missing from CHEPTA
 missing chemicals and properties with where to find them (triethylene glycol, the ethylene oxide pairs), collected by
 Lab for CHEPTA to add (the maintainer, 2026-11-27).
 
+Lab's phase on 0.6.3 ended 2026-12-01; the end-of-phase message went to CHEPTA's coordinator. Its answer: the 0.6.3
+note's "column 15" meant SCDS15 of the ethyl acetate plant (request 19), not the methanol column. Next Lab phase:
+respecify SCDS15 by what matters (not a 99.99 mass % water bottoms purity every column exceeds); in the methanol case,
+record that the reboiler-temperature variant came from a misread note (the current result, bottoms 4581 kmol/h, is the
+paper's own flow and stands).
+
 Decided for the methanol case (the maintainer, 2026-11-27): PR with k_ij is the plant's method; the run with the
 bottoms flow at 4581 kmol/h is the current result; the CO2 left in the product (it fails IMPCA's acidity limit) is
 recorded, and a degassing step is a possible later variant.
