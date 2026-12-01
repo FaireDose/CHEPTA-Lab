@@ -7,7 +7,7 @@
 | Transcribed | the 14 streams of Table 3 (mass t/yr, kmol/h, 8 mole fractions) and the T and P printed on Fig. 5 for 30 streams in [streams.json](streams.json); every block, connection, setting of Table 1 and p.8, and the 15 energy streams of Table 8 in [equipment.json](equipment.json); each value with its locator and as printed |
 | Paper's own balances | **close within rounding except in three places**: the water recycle (11 is 3 kmol/h above WATER REC), and so the plant's water (+3.5 kmol/h); the MEG column, whose feed has no water (0.0) while its products carry 0.0023 (2.6 kmol/h). Two streams' mole fractions do not sum to 1 (MEG Column FEED 0.9978, DEG+TEG 1.0023). Everything else, reactor atoms included, closes ([STREAM_AUDIT.md](STREAM_AUDIT.md)) |
 | Text against tables | 11 disagreements kept (below), among them the feed heater (4.446 MW in the text, 44,462.57 kW in Table 8), the evaporators' share of the water (75 % in the text, 29.8 % from Table 3) and the reactor selectivity (85/15 in Table 1, 98/2 from Table 3) |
-| Simulated | **nothing** (no CHEPTA run in this task: the dataset table goes to the maintainer first, docs/HANDOVER.md queue item 5) |
+| Simulated | **no valid run**: stopped at rule A, TEG missing from chepta 0.6.3 (see "Status after the maintainer's answers"); runs made before that decision are kept in before-rule-a-stop/, not results |
 | For the maintainer | [DATASET_TABLE.md](DATASET_TABLE.md): one page with streams, units, what is known and missing, the planned blocks and method, open questions |
 | Reviewed | AI full check (Claude Opus 5.5, 2026-11-27): [dataset/reviews/eg-dataset-table-review.md](../../dataset/reviews/eg-dataset-table-review.md), 2 major, 8 minor, 7 nits, fixed or answered in its "Follow-up by the builder". **Person spot check: not yet** (the maintainer records it). Draft, written by an AI session on 2026-11-27 |
 
@@ -117,6 +117,51 @@ glycol package, whose model is not printed. Reason, from chepta 0.6.2's own data
 Fig. 5 only the pressure carries the asterisk, and chepta 0.6.2's EO vapour pressure at 149.6 C is 3537.8 kPa (derived),
 0.11 % from 3534 kPa: the stream is saturated, so T and P would not fix its phase.
 
+## Status after the maintainer's answers (2026-11-27): stopped at rule A
+
+**TEG is missing from chepta 0.6.3 and is for CHEPTA to add** (the maintainer, 2026-11-27). Under rule A no plant run
+starts until it is there. The list of what is missing, with values, sources and licences, is
+[CHEPTA_COMPONENT_REQUEST.md](CHEPTA_COMPONENT_REQUEST.md); the rule A table is
+[property-data/README.md](property-data/README.md). Runs made with TEG as a Lab user component before that decision
+are kept in [before-rule-a-stop/](before-rule-a-stop/README.md): **made before the maintainer's decision, not valid
+under rule A, not results**; nothing from them is a lesson or an outcome.
+
+### The maintainer's answers, recorded as corrections of this case
+
+| Item | Before (dataset table) | Now (the maintainer, 2026-11-27) |
+|---|---|---|
+| Table 3 water in the MEG column | an unexplained 2.6 kmol/h | a printing slip: the water (0.0023) belongs to the MEG column feed; Lab records that reading (the feed's fractions then sum to about 1) |
+| MEG draw | distillate first (Fig. 5) | **side draw**, as the text p.8 says; the text leads over Fig. 5 |
+| Feed heater E-100 | compare 44.46 MW (Table 8) and 4.446 MW (p.8) | give its inlet (22, 41.12 C) and outlet (3, 200 C) and let CHEPTA calculate the duty, then say which printed value it supports |
+| Duties | compare | from the mass balance: duties are calculated and reported |
+| Water loop | make-up fixed or recycle fixed | fix a recycle flow, let the make-up follow |
+| Tolerances (record.json) | proposed | approved: MEG purity +-0.001, flows +-1 %, duties reported |
+| EO feed | bubble point at 3534 kPa | follow what the text says about the feed state |
+| TEG | user data or lumped | CHEPTA adds it (request file) |
+| EO + water | estimate or data | NRTL from literature if found (none found), else the Modified UNIFAC 2.0 estimate is acceptable |
+| EO above its critical temperature | first check | a brief check only (request item 3) |
+| The four register rows | proposed | approved (data/ISSUES_AND_ROUTES.md) |
+
+### Why the paper made its choices (rule C), from the paper and the literature
+
+| Choice | Reason | Source |
+|---|---|---|
+| Water to EO about 10:1 (8.35 recycle water / fresh EO, derived) | EO reacts with MEG and DEG as well as with water (Eqs. 6-7), so excess water keeps the heavy glycols down; the price is the water to evaporate (the evaporators and the dehydration column carry 111.87 MW of heating, derived from Table 8) | p.6, p.8; knowledge-base row shehata-2024-meg-routes.direct-hydration-water-excess; Table 8 |
+| Reactor at 3480 kPa, 199 C | holds the reacting mixture liquid: water's vapour pressure at 199 C is about 1.5 MPa (IAPWS-IF97, CHEPTA's steam tables) and EO's critical pressure 7.30 MPa (CHEPTA 0.6.3 record); whether the feed (10.9 mol % EO) is all liquid at 3480 kPa is for the run task | Table 1, Fig. 5; property records (Lab's inference) |
+| Three evaporators at 1600, 804.5, 400 kPa before the vacuum column | water leaves at pressure, where its vapour is hot enough to heat the next effect (the text p.8), before the rest is distilled under vacuum, where the overhead (about 51 C) cannot be reused | p.8, Fig. 5; knowledge-base row shehata-2024-meg-routes.evaporator-train-before-vacuum-column |
+| Vacuum columns (15/20 and 12.5/13 kPa) | glycols are heat sensitive; the text puts the MEG column below 170 C, which the paper's own bottoms (190 C, Fig. 5) exceed | p.8, Table 1, Fig. 5; knowledge-base row shehata-2024-meg-routes.vacuum-glycol-columns |
+| MEG as a side draw | the light ends (water, traces of EO) leave in a small overhead stream above the draw, so the product's water stays low; this matters for the product grade below | p.8; Lab's inference |
+
+### Product grade (rule D)
+
+MEG for polyester is the strictest common grade: **purity at least 99.9 wt %, water at most 0.05 wt %, DEG at most
+0.05 wt %** (MEGlobal, "Sales specifications: ethylene glycol commercial polyester grade", 1 January 2024, form
+001-00018-IH-0508, https://www.meglobal.biz/wp-content/uploads/2024/09/MEGlobal_Spec_EGCP_FINAL-2024.pdf; read
+2026-11-27). The paper's MEG product (Table 3: 0.9977 MEG, 0.0023 water, mol) is 99.93 wt % MEG and **0.067 wt %
+water** (derived with MW 62.068 and 18.015): it meets the purity but not the polyester-grade water limit. Which grade
+the paper aims at (its text names the product's use) was not reread for this note (the PDF is not in the repository);
+the run task checks it. A side draw that sends the water overhead is the paper's own means to reach the water limit.
+
 ## Run plan for the next task (docs/SIMULATION_PRACTICES.md)
 
 The full plan, fixed inputs, adjustable settings and the comparison criteria declared before the runs are in
@@ -163,7 +208,7 @@ Two knowledge-base rows from this paper (shehata-2024-meg-routes) disagree with 
 "about 75 %" (29.8 % from Table 3) and "product glycol drawn from the side" (Fig. 5 shows a distillate); the second
 also gives a 170 C limit the paper's own column exceeds (190 C). They are reported, not edited. Register rows added to [data/ISSUES_AND_ROUTES.md](../../data/ISSUES_AND_ROUTES.md):
 rxn-ethylene-oxide-hydration-heavy-glycols, sep-water-from-dilute-glycol, sep-glycol-homologues-heat-sensitive,
-plant-large-water-recycle. They are proposed, awaiting the maintainer's approval.
+plant-large-water-recycle. The maintainer approved them on 2026-11-27.
 
 ## Files
 
