@@ -157,6 +157,16 @@ respecify SCDS15 by what matters (not a 99.99 mass % water bottoms purity every 
 record that the reboiler-temperature variant came from a misread note (the current result, bottoms 4581 kmol/h, is the
 paper's own flow and stands).
 
+Decided for the ethylene glycol case (the maintainer, 2026-12-01): the units the paper runs at 199-203 C run at
+195 C (below ethylene oxide's critical temperature in CHEPTA), recorded as an adjustment; Wilson is the property
+method for the whole plant. The plant still waits for CHEPTA to add triethylene glycol (rule A).
+
+Decided for the butyl acetate case (the maintainer, 2026-12-01; PR #40): (a) match the paper's 98.91 mol % product,
+report the acid against the Eastman grade, a grade-meeting variant later; (b) the solvent cooled as drawn (303 K),
+hot only as a variant; (c) run with the 3 Modified UNIFAC 2.0 pair estimates and record the warning; (d) impose the
+reactor conversion from Table 7, the kinetic reactor as a variant stopping near 68.9 %; (e) the 4 register rows and
+the declared tolerances approved. All components are in CHEPTA, so the plant runs first in Lab's next phase.
+
 Decided for the methanol case (the maintainer, 2026-11-27): PR with k_ij is the plant's method; the run with the
 bottoms flow at 4581 kmol/h is the current result; the CO2 left in the product (it fails IMPCA's acidity limit) is
 recorded, and a degassing step is a possible later variant.
