@@ -15,7 +15,7 @@ the three pairs fitted before the runs.
 |---|---|---|---|
 | n-Butanol | `1-butanol` | yes | vapour pressure fitted 278.15-563.05 K; liquid heat capacity to 390.81 K, used to 462.6 K (extrapolated, warned) |
 | Acetic acid | `acetic-acid` | yes, vapour dimer by chemical theory | vapour pressure 290-523.15 K; liquid heat capacity to 400 K, used to 462.6 K (warned) |
-| Butyl acetate | `n-butyl-acetate` | yes | all records cover 444.9 K, the hottest stream holding it |
+| Butyl acetate | `n-butyl-acetate` | yes | liquid heat capacity to 461.7 K; stream 11 holds a trace (0.9 kmol/h) at 462.6 K, a 0.9 K extrapolation; other records cover the range |
 | Water | `water` | yes | all records cover the range |
 | 1,4-Butanediol (the solvent) | `bdo` | yes | liquid heat capacity 283.15-353.15 K only (measured data), used to 512.2 K: the plant's largest extrapolation. Above the record CHEPTA uses the ideal-gas path minus the heat of vaporization (src/thermo/system.js), with a warning |
 

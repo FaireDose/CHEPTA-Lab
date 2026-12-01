@@ -89,6 +89,26 @@ out["hours"] = {"92500 t/yr over the ester in stream 7 (h/yr)": round(92500 / bu
                 "92500 t/yr over all of stream 7 (h/yr)": round(92500 / (S["7"]["mass_kg_h"] / 1000), 0),
                 "MR steam 41668 MWh/yr over MR heat duty 5208 kW (h/yr)": round(41668 / 5.208, 0),
                 "basis": "Table 10 and p.16; the paper does not print its operating hours"}
+# kinetics against stream 4 (review m1, 2026-12-01): r = kF CA CB - kB CC CD (Eqs. 13-15); dn = 0, so the quotient is basis-free
+T4 = S["4"]["T_K"]; T363 = 363.0
+K = lambda T: math.exp((11.472 - 12.482) - (6986.3 - 7937.7) / T)
+s3, s4 = S["3"]["kmol_h"], S["4"]["kmol_h"]
+Q4 = (s4["n-butyl-acetate"] * s4["water"]) / (s4["1-butanol"] * s4["acetic-acid"])
+
+
+def eq_extent(Kv):
+    lo, hi = 0.0, min(s3["1-butanol"], s3["acetic-acid"]) - 1e-9
+    for _ in range(200):
+        x = (lo + hi) / 2
+        q = (s3["n-butyl-acetate"] + x) * (s3["water"] + x) / ((s3["1-butanol"] - x) * (s3["acetic-acid"] - x))
+        lo, hi = (x, hi) if q < Kv else (lo, x)
+    return x
+
+
+out["kinetic_check"] = {"stream4_quotient": round(Q4, 3), "K_eqs14_15_363K": round(K(T363), 3), "K_eqs14_15_at_T4": round(K(T4), 3),
+    "equilibrium_extent_K363_kmol_h": round(eq_extent(K(T363)), 2), "equilibrium_conversion_K363_pct": round(100 * eq_extent(K(T363)) / s3["1-butanol"], 2),
+    "equilibrium_conversion_K3.51_pct": round(100 * eq_extent(3.51) / s3["1-butanol"], 2),
+    "reading": "stream 4 lies slightly beyond the equilibrium of the paper's own fixed-bed kinetics at 363 K (derived)"}
 hrs = 8000.0
 out["utilities_conventional_MW_at_8000_h"] = {"steam": round(218729 / hrs, 2), "cooling_water": round(215504 / hrs, 2)}
 
@@ -100,22 +120,23 @@ def energy(name, ins, outs, comment):
                           "rounding_kW": 0.5 * (len(ins) + len(outs)), "reading": comment})
 
 
-energy("V-101 (1 + 2 + 12 -> 3)", ["1", "2", "12"], ["3"], "an adiabatic mixer should give 0")
-energy("V-101 without the recycle (1 + 2 -> 3)", ["1", "2"], ["3"], "0 here means stream 3's enthalpy is that of the fresh feeds alone")
-energy("P-101 + R-101 + P-102 (3 -> 4)", ["3"], ["4"], "reactor duty + pump work, if 3 were consistent")
-energy("P-101 + R-101 + P-102 (1 + 2 + 12 -> 4)", ["1", "2", "12"], ["4"], "reactor duty + pump work with the recycle's enthalpy included")
+energy("V-101 (1 + 2 + 12 -> 3)", ["1", "2", "12"], ["3"], "an adiabatic mixer should give 0 (rows 1 and 2 are not consistent: see the reference check)")
+energy("V-101 without the recycle (1 + 2 -> 3)", ["1", "2"], ["3"], "exactly 0: rows 1 and 2 sum to stream 3 (rows 1 and 2 look made to add up to it; see the reference check)")
+energy("P-101 + R-101 + P-102 (3 -> 4)", ["3"], ["4"], "reactor duty + pump work (stream 3 is consistent with its composition)")
+energy("P-101 + R-101 + P-102 (1 + 2 + 12 -> 4)", ["1", "2", "12"], ["4"], "reactor section with the printed rows 1 and 2 (not consistent)")
 energy("T-101 (4 -> 5 + 6)", ["4"], ["5", "6"], "Q_reboiler + Q_condenser (net)")
 energy("valve + E-101 (6 -> 7)", ["6"], ["7"], "E-101 duty")
 energy("M-101 (8 + 14 -> 9)", ["8", "14"], ["9"], "an adiabatic mixer should give 0")
 energy("M-101 read as 8 + 13 -> 9", ["8", "13"], ["9"], "0 here means stream 9 was mixed from the uncooled solvent 13")
-energy("T-102 (5 + 9 -> 10 + 11)", ["5", "9"], ["10", "11"], "Q_reboiler + Q_condenser (net)")
+energy("T-102 (5 + 9 -> 10 + 11)", ["5", "9"], ["10", "11"], "Q_reboiler + Q_condenser (net), with the hot solvent 9 as printed")
+energy("T-102 with the cooled solvent as drawn (5 + 8 + 14 -> 10 + 11)", ["5", "8", "14"], ["10", "11"], "Q_reboiler + Q_condenser (net), solvent cooled in E-102 as Figure 11 draws it")
 energy("T-103 (11 -> 12 + 13)", ["11"], ["12", "13"], "Q_reboiler + Q_condenser (net)")
 energy("E-102 (13 -> 14)", ["13"], ["14"], "E-102 duty")
 energy("Plant (1 + 2 + 8 -> 7 + 10)", ["1", "2", "8"], ["7", "10"], "net heat added to the whole plant (all duties + work)")
 
 # temperatures that cannot come from mixing
-out["notes"].append("Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7).")
-out["notes"].append("Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K); 507 K lies between 13 (512.2 K) and 8.")
+out["notes"].append("Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7): an adiabatic V-101 would deliver it warmer, so V-101 removes heat or 298.2 K is not an adiabatic mix (see the reference check).")
+out["notes"].append("Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K). Its enthalpy equals 8 + 13 exactly, but its molar enthalpy (-455.0 kJ/mol) equals stream 13's (-454.9 at 512.2 K), so a mix of 8 and 13 would be near 512 K, not 507.0 K: the uncooled reading explains the enthalpy, not quite the temperature.")
 
 # enthalpy reference: CHEPTA 0.6.3 records (ideal-gas formation enthalpy minus DIPPR106 heat of vaporization at 298.15 K)
 if len(sys.argv) > 1:
@@ -140,12 +161,20 @@ if len(sys.argv) > 1:
         checks.append({"stream": sid, "main_component": main, "T_K": s["T_K"], "paper_kJ_mol": round(hm, 1),
                        "reference_liquid_298_kJ_mol": round(hr, 1), "difference_kJ_mol": round(hm - hr, 1)})
     out["enthalpy_check"] = checks
-    # Lab's estimate only: reactor section duty if streams 1 and 2 carried the reference liquid enthalpy at 298 K
-    h1 = sum(S["1"]["kmol_h"][c] * ref[c]["liquid_reference_298_kJ_mol"] for c in COMPS) / 3.6
-    h2 = sum(S["2"]["kmol_h"][c] * ref[c]["liquid_reference_298_kJ_mol"] for c in COMPS) / 3.6
+    # stream 3 and the recycle against the same reference (review M1, 2026-12-01)
+    def href(sid):
+        return sum(S[sid]["kmol_h"][c] * ref[c]["liquid_reference_298_kJ_mol"] for c in COMPS) / 3.6
+    h1, h2, h3, h12 = href("1"), href("2"), href("3"), href("12")
+    out["stream3_check"] = {"H3_reference_298_kW": round(h3), "H3_paper_kW": S["3"]["enthalpy_kW"], "difference_kW": round(S["3"]["enthalpy_kW"] - h3),
+        "H1_plus_H2_reference_kW": round(h1 + h2), "H1_plus_H2_paper_kW": S["1"]["enthalpy_kW"] + S["2"]["enthalpy_kW"],
+        "rows_1_2_excess_kW": round(S["1"]["enthalpy_kW"] + S["2"]["enthalpy_kW"] - h1 - h2),
+        "H12_reference_298_kW": round(h12), "H12_paper_kW": S["12"]["enthalpy_kW"],
+        "V101_H3_minus_consistent_inlets_kW": round(S["3"]["enthalpy_kW"] - h1 - h2 - S["12"]["enthalpy_kW"]),
+        "reading": "stream 3 agrees with its own composition at 298.2 K; rows 1 and 2 together carry about the recycle's enthalpy too much; with consistent feeds V-101 removes heat (or 298.2 K is not an adiabatic mix)"}
     out["reactor_duty_estimate"] = {
         "H1_reference_kW": round(h1), "H2_reference_kW": round(h2), "H12_paper_kW": S["12"]["enthalpy_kW"], "H4_paper_kW": S["4"]["enthalpy_kW"],
         "H4_minus_inlets_kW": round(S["4"]["enthalpy_kW"] - h1 - h2 - S["12"]["enthalpy_kW"]),
+        "split": {"V-101": round(S["3"]["enthalpy_kW"] - h1 - h2 - S["12"]["enthalpy_kW"]), "P-101 + R-101 + P-102 (3 -> 4)": S["4"]["enthalpy_kW"] - S["3"]["enthalpy_kW"]},
         "status": "derived by Lab, not the paper's; the acetic acid reference is uncertain (its CHEPTA heat of vaporization is the apparent value of a dimerizing vapour), so this only shows the sign and order of magnitude"}
     # the reaction enthalpy the stream table implies, from streams 1, 2 (liquid, 298.2 K) and the reference for products
     out["notes"].append("Reaction enthalpy implied by the molar enthalpies of streams 1, 2, 7 and 10 (derived, mixed temperatures): see enthalpy_check; Eq. 1 gives -29.312 kJ/mol.")
@@ -183,12 +212,26 @@ if "enthalpy_check" in out:
     for c in out["enthalpy_check"]:
         L.append(f"| {c['stream']} | {c['main_component']} | {c['T_K']} | {c['paper_kJ_mol']} | {c['reference_liquid_298_kJ_mol']} | {c['difference_kJ_mol']:+} |")
     rd = out["reactor_duty_estimate"]
-    L += ["", "Streams 7, 10 and 14 agree with the reference within the sensible heat; the fresh feeds 1 and 2 do not (by -192 and -142 kJ/mol), "
-          "so stream 3 (= 1 + 2 in enthalpy) and the whole-plant energy balance inherit the error. Acetic acid's reference is itself uncertain "
-          "(apparent heat of vaporization of a dimerizing vapour), but not by 190 kJ/mol.", "",
-          f"Lab's estimate only: with streams 1 and 2 at the reference ({rd['H1_reference_kW']} and {rd['H2_reference_kW']} kW), the reactor "
-          f"section (V-101 to P-102) would give H4 - (H1 + H2 + H12) = {rd['H4_minus_inlets_kW']:+} kW, i.e. a small net heat removal, against "
-          "813 kW released by the reaction (Eq. 1). The paper prints no reactor duty.", ""]
+    rd = out["reactor_duty_estimate"]
+    sc = out["stream3_check"]
+    L += ["", "Streams 7, 10 and 14 agree with the reference within the sensible heat; the fresh feeds 1 and 2 do not (by -192 and -142 kJ/mol). "
+          "Acetic acid's reference is itself uncertain (apparent heat of vaporization of a dimerizing vapour), but not by 190 kJ/mol.", "",
+          f"Stream 3 against the same reference (143.1 / 142.7 / 0.9 kmol/h at 298 K): {sc['H3_reference_298_kW']} kW against {sc['H3_paper_kW']} printed "
+          f"({sc['difference_kW']:+} kW): **stream 3 is consistent with its composition at 298.2 K**. Rows 1 + 2 at the reference sum to "
+          f"{sc['H1_plus_H2_reference_kW']} kW against {sc['H1_plus_H2_paper_kW']} printed: they carry {sc['rows_1_2_excess_kW']:+} kW too much together, "
+          f"about the recycle's enthalpy ({sc['H12_paper_kW']} kW printed; {sc['H12_reference_298_kW']} kW at 298 K by the reference). Rows 1 and 2 look "
+          "made to add up to stream 3. With consistent feeds, V-101 gives H3 - (H1 + H2 + H12) = "
+          f"{sc['V101_H3_minus_consistent_inlets_kW']:+} kW: V-101 removes about that much heat, or the printed 298.2 K is not an adiabatic mix.", "",
+          f"Lab's estimate only: with streams 1 and 2 at the reference ({rd['H1_reference_kW']} and {rd['H2_reference_kW']} kW), V-101 to P-102 "
+          f"give H4 - (H1 + H2 + H12) = {rd['H4_minus_inlets_kW']:+} kW, split as V-101 {rd['split']['V-101']:+} kW and 3 -> 4 "
+          f"{rd['split']['P-101 + R-101 + P-102 (3 -> 4)']:+} kW, against 813 kW released by the reaction (Eq. 1). The paper prints no duty for either.", ""]
+if "kinetic_check" in out:
+    kc = out["kinetic_check"]
+    L += ["## Reactor outlet against the paper's kinetics", "",
+      f"Stream 4's mass-action quotient (ester x water)/(butanol x acid) = {kc['stream4_quotient']}; Eqs. 14-15 give kF/kB = {kc['K_eqs14_15_363K']} at 363 K "
+      f"({kc['K_eqs14_15_at_T4']} at 363.3 K); with no change in moles the basis does not matter. From stream 3, K = {kc['K_eqs14_15_363K']} gives an equilibrium "
+      f"extent of {kc['equilibrium_extent_K363_kmol_h']} kmol/h, {kc['equilibrium_conversion_K363_pct']} % conversion; the membrane model's 3.51 (Eq. 4) gives "
+      f"{kc['equilibrium_conversion_K3.51_pct']} %. Table 7's 69.8 % is slightly beyond the equilibrium of Eq. 13 at 363 K (derived).", ""]
 L += ["## Streams: printed mass against the moles", "", "| Stream | kmol/h | kg/h from moles | kg/h printed | difference % | kJ/mol (derived) |", "|---|---:|---:|---:|---:|---:|"]
 for s in out["streams"]:
     L.append(f"| {s['id']} | {s['kmol_h']} | {s['kg_h_from_moles']} | {s['kg_h_printed']} | {s['difference_%']} | {s['molar_enthalpy_kJ_mol (derived)']} |")

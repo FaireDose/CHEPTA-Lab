@@ -134,7 +134,7 @@
   "stages, feed stage, reflux and condenser type of T-101 and T-103; reflux of T-102",
   "units and concentration basis of the rate law (Eqs. 13-15); catalyst loading; bed diameter",
   "duties of every unit (none printed except Table 10's yearly totals)",
-  "consistent enthalpies of streams 1, 2, 3 and 9 (STREAM_AUDIT.md)",
+  "consistent enthalpies of the fresh-feed rows 1 and 2 and of stream 9 (STREAM_AUDIT.md)",
   "operating hours (8000 h/yr derived)"
  ],
  "constraint_declaration": {
@@ -143,6 +143,13 @@
   "basis": "Lab's proposed comparison criteria, for the maintainer to approve with the dataset table; tolerances chosen from the printed digits (0.1 kmol/h) and the use of each result, not from measurement uncertainty (the reference is another simulator)."
  },
  "comparisons_declared": [
+  {
+   "item": "V-101 outlet (stream 3) enthalpy and temperature",
+   "paper": "-31,212 kW at 298.2 K (consistent with its composition: -31,206 kW by CHEPTA's reference, derived)",
+   "unit": "kW, K",
+   "tolerance": "valid once V-101 has a duty or an outlet temperature (about -280 kW removed with consistent feeds, derived); reported. Rows 1 and 2 are not compared (about -9,340 kW too negative together)",
+   "origin": "Table 7; STREAM_AUDIT.md (corrected after the AI review, M1)"
+  },
   {
    "item": "product purity (stream 7)",
    "paper": 0.9891,
@@ -215,9 +222,9 @@
   },
   {
    "item": "column net duties (T-101, T-102, T-103)",
-   "paper": "+2692, -3246, +1245 (derived)",
+   "paper": "T-101 +2692; T-102 -3246 with the hot stream 9 as printed, +2897 with the cooled solvent as drawn (8 + 14); T-103 +1245 (derived)",
    "unit": "kW",
-   "tolerance": "reported only (individual reboiler and condenser duties not printed)",
+   "tolerance": "reported only (individual reboiler and condenser duties not printed); T-102 compared with the figure that matches the solvent temperature of the run",
    "origin": "STREAM_AUDIT.md"
   },
   {
@@ -239,7 +246,7 @@
   "2. Units in order, each run and balanced before the next: V-101 + P-101 + R-101 (conversion reactor, isothermal 363 K; duty reported) + P-102; T-101 (purity-specified bottoms, vapour distillate); valve + E-101; valve on 5; M-101 with the solvent from the paper's stream 14; T-102; valve; T-103; E-102.",
   "3. Recycle closures (rule B.4): the solvent loop first, when the build reaches E-102 (tear 14; T-102 + T-103 + E-102 + M-101; circulation fixed, make-up equal to the loss); then the reactant loop (tear 12 to V-101), fresh feeds fixed. Broyden first; per-component tear check; tighten from the saved answer.",
   "4. Whole plant: compare against comparisons_declared; rule G on every stream; rule H timing (run.timing) per run, slow runs flagged.",
-  "5. Variants: kinetic plug flow reactor with Eqs. 13-15 (basis stated); UNIQUAC for the whole plant; T-103 at lower pressure (bottoms temperature against 448 K steam); hot solvent (E-102 bypassed, as stream 9 was printed).",
+  "5. Variants: kinetic plug flow reactor with Eqs. 13-15 (basis stated), expected to stop near 68.9 % (extent about 98.6 kmol/h; stream 4 is slightly beyond the kinetics' own equilibrium, derived): that is the paper's kinetics, not a CHEPTA failure, and it is not tuned towards 69.8 %; UNIQUAC for the whole plant; T-103 at lower pressure (bottoms temperature against 448 K steam); hot solvent (E-102 bypassed, as stream 9 was printed).",
   "6. Every adjustment in the adjustment table (README); a capability request only when no setting near the paper's works (rule F judgement included)."
  ],
  "adjustment_table": [],
@@ -252,5 +259,5 @@
  ],
  "human_review": "pending",
  "rights_review": "pending",
- "written": "2026-11-27 by a CHEPTA-Lab worker session (Claude); not reviewed by a person; no AI review session yet"
+ "written": "2026-11-27 by a CHEPTA-Lab worker session (Claude); revised 2026-12-01 after the AI review dataset/reviews/butyl-acetate-dataset-table-review.md; not reviewed by a person"
 }

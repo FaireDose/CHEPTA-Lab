@@ -210,7 +210,8 @@
    ],
    "limits": [
     "Aspen Plus simulation (NRTL), not measured.",
-    "Units of the rate law and the catalyst loading are not printed; the bed length (~2.5 m for 69.8 %) and Figures 12 and 14 (to 14 m) do not give the diameter."
+    "Units of the rate law and the catalyst loading are not printed; the bed length (~2.5 m for 69.8 %) and Figures 12 and 14 (to 14 m) do not give the diameter.",
+    "Stream 4's quotient (5.45) is above kF/kB = 5.0 at 363 K, whose equilibrium is 68.9 % conversion (Lab's arithmetic): Table 7 is slightly past the kinetics' own equilibrium."
    ],
    "legacy_origin": null,
    "keys": {
@@ -386,7 +387,7 @@
    ],
    "limits": [
     "Aspen Plus simulation (NRTL), not measured.",
-    "The stream table's enthalpy of stream 3 (V-101 outlet) equals that of the fresh feeds alone, and its temperature is theirs, although it contains the recycle."
+    "The fresh-feed rows 1 and 2 carry about -9,340 kW too much enthalpy together and sum exactly to stream 3; stream 3 itself agrees with its composition at 298.2 K (corrected 2026-12-01 after the AI review)."
    ],
    "legacy_origin": null,
    "keys": {
@@ -448,7 +449,7 @@
     }
    ],
    "limits": [
-    "The paper names no grade or customer; the specification is one supplier's (2008), not a standard. ASTM D4615 exists but was not read (paywalled)."
+    "The paper names no grade or customer; the specification is one supplier's (2008), not a standard. ASTM D4615 exists but was not read (paywalled). The specification does not state whether its % is by mass; Lab reads it as mass % (an assumption)."
    ],
    "legacy_origin": null,
    "keys": {
@@ -777,7 +778,7 @@
    "legacy_origin": null
   },
   {
-   "id": "butyl-acetate-al-rabiah-2022.plan-reactor-kinetic-then-imposed",
+   "id": "butyl-acetate-al-rabiah-2022.plan-reactor-imposed-then-kinetic",
    "evidence_ids": [
     "butyl-acetate-al-rabiah-2022.ev-reactor"
    ],
@@ -813,8 +814,8 @@
      "when": "The rate law of Eqs. 13-15 has no printed units or catalyst loading.",
      "do": "Start the plant with a conversion reactor at 363 K (extent 99.9 kmol/h from Table 7); try CHEPTA's plug flow reactor with Eqs. 13-15 as a variant once a concentration basis is chosen and stated.",
      "why": "The conversion per pass sets only the size of the recycle; an imposed conversion is not a test of the reactor.",
-     "check": "Outlet against stream 4; reactor duty reported (Al-Rabiah et al. 2022 print none).",
-     "note": "Numbers: Table 6 (363 K); p.11 and Table 7 streams 3-4 (69.8 %; extent 99.9 kmol/h, derived); Eqs. 13-15 p.10; equilibrium constant about 5.0 from kF/kB at 363 K (Lab's arithmetic) against 3.51 (Eq. 4)."
+     "check": "Outlet against stream 4; reactor duty reported (Al-Rabiah et al. 2022 print none); the kinetic variant should stop near 68.9 % and is not tuned to 69.8 %.",
+     "note": "Numbers: Table 6 (363 K); Table 7 streams 3-4 (69.8 %; extent 99.9 kmol/h, derived); Eqs. 13-15; kF/kB about 5.0 at 363 K, equilibrium 68.9 % (Lab's arithmetic) against 3.51 (Eq. 4)."
     },
     "informed_by": [
      {
@@ -847,7 +848,7 @@
     "Kinetic plug flow (variant)"
    ],
    "limits": [
-    "kF/kB gives an equilibrium constant near 5.0 at 363 K (Lab's arithmetic), against 3.51 in the membrane model.",
+    "kF/kB gives an equilibrium constant near 5.0 at 363 K (Lab's arithmetic), against 3.51 in the membrane model; at 5.0 the equilibrium from stream 3 is 68.9 %, so stream 4 (69.8 %, quotient 5.45) is slightly beyond it.",
     "Draft, written by an AI session from the case files (2026-11-27); not reviewed."
    ],
    "verification_required": [],
@@ -899,8 +900,8 @@
     "informed_by": [
      {
       "row": "al-rabiah-2022.butanol-ester-split-at-pressure",
-      "helped": "yes",
-      "note": "Explains the pressure and gives a start for the stages. Judged at planning only: the rule shaped the plan; whether it helps in CHEPTA is for the run rows."
+      "helped": "partly",
+      "note": "Explains the pressure for the other (membrane) route's column and gives a start for the stages; for this T-101 the reason is not stated. Judged at planning only: the rule shaped the plan; whether it helps in CHEPTA is for the run rows."
      },
      {
       "row": "al-rabiah-2022.acid-slip-sets-purity",
@@ -1133,11 +1134,11 @@
     },
     "plain": {
      "title": "Plan: duties from CHEPTA reported against the stream-table differences, not against the printed feed enthalpies",
-     "when": "The enthalpies of streams 1, 2 and 3 disagree with CHEPTA's formation-based reference by -142 to -192 kJ/mol; streams 3 and 9 are not adiabatic mixtures.",
-     "do": "Compare E-101, E-102 and the column net duties with the Table 7 differences (derived); report the reactor duty and the reboiler temperatures against the 448 K steam; treat Table 10 (27.3 MW steam at 8000 h/yr, derived) as reported only.",
+     "when": "The fresh-feed rows 1 and 2 disagree with CHEPTA's formation-based reference by -142 and -192 kJ/mol; stream 3 agrees; stream 9 is not an adiabatic mixture.",
+     "do": "Compare stream 3 (once V-101 has a duty), E-101, E-102 and the column net duties with the Table 7 differences, T-102 with the figure for the solvent temperature used; do not compare rows 1 and 2; treat Table 10 (27.3 MW at 8000 h/yr, derived) as reported only.",
      "why": "Only the enthalpy differences of consistent streams can be compared.",
-     "check": "E-101 -998 kW, E-102 -6143 kW, T-102 net -3246 kW, T-103 net +1245 kW (derived).",
-     "note": "Numbers: STREAM_AUDIT.md from Table 7 (streams 1, 2, 3, 9; -142, -192 kJ/mol; -998, -6143, -3246, +1245 kW, derived); p.16 (448 K); Table 10 (27.3 MW at 8000 h/yr, derived); units E-101, E-102, T-102, T-103."
+     "check": "E-101 -998 kW, E-102 -6143 kW, T-102 net -3246 kW (hot solvent) or +2897 kW (cooled), T-103 net +1245 kW, V-101 about -279 kW (derived).",
+     "note": "Numbers: STREAM_AUDIT.md from Table 7 (streams 1, 2, 3, 9; -142, -192 kJ/mol; -998, -6143, -3246, +2897, +1245, -279 kW, derived); Table 10 (27.3 MW at 8000 h/yr); units V-101, E-101, E-102, T-102, T-103."
     },
     "informed_by": [
      {

@@ -8,7 +8,7 @@
 | Process | n-butanol + acetic acid to n-butyl acetate over Amberlyst-15 in a fixed bed; ester column; extractive distillation with 1,4-butanediol; solvent recovery; 92,500 t/yr (p.11); Aspen Plus, NRTL |
 | Stage | **dataset table** (docs/HANDOVER.md): transcribed, audited, rule A checked. **No CHEPTA plant run.** |
 | Material balances | **close within rounding** at every block and over the plant (13,510 kg/h in and out) |
-| Energy balances | **do not close** at the two mixers (streams 3 and 9); the fresh feeds' enthalpies disagree with CHEPTA's reference |
+| Energy balances | **do not close**: the fresh-feed rows 1 and 2 carry about -9,340 kW too much together (stream 3 itself is consistent); stream 9 carries the uncooled solvent's enthalpy |
 | Rule A | all 5 components in chepta 0.6.3; 3 of 10 pairs estimated (allowed); the plant can start |
 | Rule D | the paper's product: 99.42 wt % ester, **0.52 wt % acetic acid** (derived) against 99.50 % min and 0.0100 % max in a supplier's sales specification |
 | Reviewed? | no; written by an AI session on 2026-11-27 |
@@ -33,15 +33,22 @@ Connections were read from Figure 11 by the AI session ([equipment.json](equipme
 - Every block's component balance closes to 0.00 kmol/h (tolerance 0.10-0.25); mass in = mass out at every block.
 - Reactor: extent 99.9 kmol/h, butanol conversion 69.81 % (text: 69.8 %); BuOH/AA 1.0028 in stream 3 (Table 6: 1:1);
   fresh acid 0.8 kmol/h above the butanol, and that excess leaves with the product (1.0 kmol/h acid in stream 7).
-- Energy, mixers: V-101's outlet enthalpy equals the fresh feeds alone (the recycle's -9060 kW is missing) and its
-  temperature is theirs (298.2 K, although the recycle is at 393.6 K). M-101's outlet (9, 507.0 K) has the enthalpy of
-  the *uncooled* solvent 13 plus make-up, exactly, not of 14 (303.2 K) plus make-up: as printed, E-102's 6143 kW of
-  cooling is not in the solvent fed to T-102.
-- Energy, molar enthalpies: streams 7, 10 and 14 agree with CHEPTA's formation-based liquid reference within the
-  sensible heat (+7, +7, -2 kJ/mol); the fresh acid (1) and butanol (2) do not (-192 and -142 kJ/mol). Stream 4 agrees
-  (Lab's check, not in the table). The error is therefore in the feed rows, not in Aspen's reference state.
-- Duties derived from Table 7 (the paper prints none): E-101 -998 kW, E-102 -6143 kW, T-101 net +2692 kW, T-102 net
-  -3246 kW, T-103 net +1245 kW. Lab's estimate of the reactor section with corrected feeds: about -205 kW (heat removed),
+- Energy, V-101 (corrected after the AI review, M1): stream 3's enthalpy agrees with its own composition at 298.2 K
+  (-31,206 kW by CHEPTA's formation-based liquid reference against -31,212 printed). The fresh-feed rows 1 and 2 do not:
+  they are -192 and -142 kJ/mol off, about -9,340 kW too much together, close to the recycle's -9,060 kW, and they sum
+  exactly to stream 3 (they look made to add up to it). With consistent feeds V-101 gives about -279 kW: it must remove
+  heat, or the printed 298.2 K is not an adiabatic mix (the recycle comes at 393.6 K). Streams 4, 7, 10 and 14 also agree
+  with the reference. **Stream 3 can be a comparison target; rows 1 and 2 cannot.**
+- Energy, M-101: stream 9 (507.0 K) has the enthalpy of the *uncooled* solvent 13 plus make-up, exactly, not of 14
+  (303.2 K) plus make-up: as printed, E-102's 6143 kW of cooling is not in the solvent fed to T-102. Its molar enthalpy
+  equals stream 13's, so a mix of 8 and 13 would be near 512 K, not 507.0 K: the reading explains the enthalpy, not quite
+  the temperature.
+- Reactor against its own kinetics (added after the AI review, m1): stream 4's quotient (ester x water)/(butanol x acid)
+  is 5.45; Eqs. 14-15 give kF/kB = 5.0 at 363 K, i.e. an equilibrium at 68.9 % conversion (extent 98.6 kmol/h) from
+  stream 3. Table 7's 69.8 % is slightly beyond it (derived).
+- Duties derived from Table 7 (the paper prints none): E-101 -998 kW, E-102 -6143 kW, T-101 net +2692 kW, T-103 net
+  +1245 kW. T-102 net: **-3246 kW with the hot stream 9 as printed, +2897 kW with the cooled solvent as drawn** (8 + 14).
+  Lab's estimate with consistent feeds: V-101 about -279 kW and the reactor 3 -> 4 +74 kW, about -205 kW together,
   against 813 kW released by the reaction.
 - Operating hours (not printed): 92,500 t/yr over stream 7's ester gives 7971 h/yr; the membrane route's utilities give
   8001 h/yr. At 8000 h/yr, Table 10 means 27.3 MW of steam and 26.9 MW of cooling water.
@@ -49,30 +56,36 @@ Connections were read from Figure 11 by the AI session ([equipment.json](equipme
 
 ### The paper's text and figures against its tables (kept, not fixed)
 
-1. Stream 3: enthalpy and temperature of the fresh feeds only (above).
-2. Stream 9: enthalpy and temperature of the uncooled solvent (above).
-3. Streams 1 and 2: molar enthalpies far from the reference (above).
-4. p.12 sends the recovered solvent "to the extractive distillation column (T-101)"; Figure 11 draws it to T-102.
-5. Figure 11 names two pumps P-102 (reactor outlet and recycle).
-6. Reactor feed pressure 284 kPa (Table 6) against 304 kPa at P-102's outlet after the reactor (p.11); P-101's outlet
-   not printed.
-7. p.11 cites "Equations (17)-(19)"; the paper has 15 equations.
-8. Reactor ~2.5 m long for 69.8 % (p.11), but Figures 12 and 14 run to 14 m; 41 m3 at 2.5 m would need about 4.6 m
+1. Fresh-feed rows 1 and 2: their enthalpies are about -9,340 kW too negative together (about the recycle's enthalpy)
+   and sum exactly to stream 3; stream 3 itself agrees with its composition at 298.2 K. With consistent feeds V-101
+   removes about 280 kW, or stream 3's 298.2 K is not an adiabatic mix (the recycle is at 393.6 K). (Corrected after
+   the AI review: the first version blamed stream 3.)
+2. Stream 9: enthalpy of the uncooled solvent 13 plus make-up; its temperature (507.0 K) is not quite that of such a
+   mix (about 512 K).
+3. p.12 sends the recovered solvent "to the extractive distillation column (T-101)"; Figure 11 draws it to T-102.
+4. Figure 11 names two pumps P-102 (reactor outlet and recycle).
+5. p.11 cites "Equations (17)-(19)"; the paper has 15 equations.
+6. Reactor ~2.5 m long for 69.8 % (p.11), but Figures 12 and 14 run to 14 m; 41 m3 at 2.5 m would need about 4.6 m
    diameter (derived). Figure 12's legend (BuOH blue, BuAc orange) does not match its curves (orange falls from 143,
    the butanol; purple rises to 100, the ester).
-9. Solvent make-up 0.375 kmol/h (Figure 11) against 0.4 (Table 7); the 34 kg/h of Table 7 matches 0.375.
-10. T-101 distillate printed as vapour (vapour fraction 1) while Figure 11 draws a reflux drum and pump.
-11. Bottoms of T-102 (462.6 K) and T-103 (512.2 K) are hotter than the medium-pressure steam named (448 K, p.16);
-    T-101's (444.9 K) is 3 K below it.
-12. The fixed-bed kinetics imply an equilibrium constant near 5.0 at 363 K (kF/kB, Lab's arithmetic), the membrane
-    model 3.51 (Eq. 4); units of Eqs. 13-15 are not printed.
+7. Solvent make-up 0.375 kmol/h (Figure 11) against 0.4 (Table 7); the 34 kg/h of Table 7 matches 0.375.
+8. Bottoms of T-102 (462.6 K) and T-103 (512.2 K) are hotter than the medium-pressure steam named (448 K, p.16);
+   T-101's (444.9 K) is 3 K below it.
+9. The fixed-bed kinetics imply an equilibrium constant near 5.0 at 363 K (kF/kB, Lab's arithmetic), the membrane
+   model 3.51 (Eq. 4); units of Eqs. 13-15 are not printed.
+10. Stream 4 is slightly beyond the equilibrium of the paper's own kinetics: quotient 5.45 against kF/kB = 5.0 at
+    363 K, whose equilibrium is 68.9 % conversion, not 69.8 % (derived; added after the AI review).
+
+Not printed, to decide (moved here from the disagreements after the AI review, m3): P-101's outlet pressure (Table 6's
+284 kPa is the reactor feed, 304 kPa is after P-102 downstream, so they do not conflict); T-101's condenser, which gives
+a vapour distillate (vapour fraction 1) with a reflux drum and pump as drawn, a normal partial-condenser arrangement.
 
 ## Rule A: components and property method ([CHEPTA_COMPONENT_REQUEST.md](CHEPTA_COMPONENT_REQUEST.md))
 
 | Item | chepta 0.6.3 |
 |---|---|
 | Components | water, acetic-acid (vapour dimer), 1-butanol, n-butyl-acetate, bdo (1,4-butanediol): **all present** |
-| Records over 298-512 K | all present; liquid heat capacity extrapolated for bdo (record to 353.15 K, used to 512.2 K), butanol (390.81 K) and acid (400 K): CHEPTA continues by the ideal-gas path and warns |
+| Records over 298-512 K | all present; liquid heat capacity extrapolated for bdo (record to 353.15 K, used to 512.2 K), butanol (390.81 K), acid (400 K) and, for a trace in stream 11, the ester (461.7 K, used to 462.6 K): CHEPTA continues by the ideal-gas path and warns |
 | NRTL pairs | 4 fitted (acid + water, acid + ester, butanol + ester, butanol + diol); 3 databank (butanol + water, ester + water, diol + water); **3 estimated** by Modified UNIFAC 2.0 (acid + butanol, acid + diol, ester + diol) |
 | Flagged by CHEPTA | NRTL diol + water: predicts two liquids at 273-323 K where measured as one liquid |
 
@@ -103,7 +116,8 @@ the diol + water split appears at their temperatures. Reasons in [record.json](r
   `eastman-butyl-acetate-salespec-56-12`): n-butyl acetate 99.50 % min; acid as acetic 0.0100 % max; water 0.0500 %
   max; isobutanol + butanol 0.25 % max. ASTM D4615 (n-butyl acetate, all grades; coatings solvents) exists but was
   not read (paywalled); a food-grade specification (JECFA no. 127) was not found.
-- **The paper's product against it (derived from Table 7):** ester 99.42 wt % (0.08 short: close); acid 0.52 wt %
+- **The paper's product against it (derived from Table 7; the specification's "%" is taken as mass %, Lab's
+  assumption, since it does not state the basis):** ester 99.42 wt % (0.08 short: close); acid 0.52 wt %
   (**52 times the limit: not close**); butanol 0.064 wt % (passes); water 0 (passes).
 - **Consequence for the runs:** match the paper's purity (98.91 mol %) for the reproduction, and report the acid
   against 0.0100 % separately. Reaching a sales grade would need a design change (the acid excess has no other exit):
@@ -122,11 +136,13 @@ Full plan and the comparisons declared before runs: [record.json](record.json) (
 | 2 | One unit at a time: V-101, P-101, R-101 (conversion reactor, extent 99.9 kmol/h, 363 K), P-102, T-101 (bottoms purity), valves, E-101, M-101 (paper's solvent as feed), T-102, T-103, E-102 |
 | 3 | Close the solvent loop when E-102 is reached (tear 14; circulation fixed, make-up free); then the reactant loop (tear 12) |
 | 4 | Whole plant against the declared comparisons; rule G on every stream; rule H timing of every run |
-| 5 | Variants: kinetic plug flow reactor; UNIQUAC; T-103 at lower pressure; hot solvent as printed |
+| 5 | Variants: kinetic plug flow reactor (expected to stop near 68.9 %, extent about 98.6 kmol/h: that is the paper's kinetics, not a CHEPTA failure; not tuned to 69.8 %); UNIQUAC; T-103 at lower pressure; hot solvent as printed |
 
 Main tolerances (declared 2026-11-27, before runs): product purity ±0.002 mole fraction; ester flow 1 %; T-101
 distillate flows 2 % or 0.5 kmol/h; wastewater purity ±0.003; recycle 12 within 5 %; bottoms temperatures 5 K;
-E-101 and E-102 duties 10 %.
+E-101 and E-102 duties 10 %. Stream 3's enthalpy and temperature are a valid comparison once V-101 has a duty or an
+outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared with +2897 kW (cooled solvent) or -3246 kW
+(hot solvent), whichever the run uses.
 
 ### Adjustment table
 

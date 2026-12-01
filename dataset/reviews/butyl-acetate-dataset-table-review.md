@@ -149,3 +149,25 @@ reaction row's "one pass stops near 70 %" should note m1). The pending maintaine
 
 Record when done: "person spot check (items, date)". If any item is wrong, the case goes back for a full recheck
 (AGENTS.md).
+
+## Follow-up by the builder (2026-12-01)
+
+Written by the session that built the case, not by the reviewer. Every finding was accepted. `audit_balances.py` now
+computes the reviewer's figures itself (stream 3 against the reference, rows 1 + 2 excess, V-101 with consistent feeds,
+T-102 both ways, the kinetic quotient and equilibrium), and they reproduce: -31,206 against -31,212 kW, -9,339 kW,
+-279 kW, +2,897 kW, quotient 5.446 against kF/kB 5.007 at 363 K, equilibrium extent 98.63 kmol/h (68.92 %).
+
+| Finding | Status | Where |
+|---|---|---|
+| M1 stream 3 consistent, rows 1 + 2 carry ≈ -9,340 kW | fixed | README one-look row, audit bullets, disagreement 1 (old 1 and 3 merged); STREAM_AUDIT; DATASET_TABLE §3; record.json (stream 3 a comparison target, rows 1 and 2 not); `ev-recycles` limit and `plan-energy-checks`; sources.json limitation |
+| m1 stream 4 past the kinetics' equilibrium | fixed | disagreement 10; STREAM_AUDIT section; run plan step 5 and DATASET_TABLE question 4 (stop near 68.9 %, not tuned); `ev-reactor` limit, `plan-reactor-imposed-then-kinetic`; register row `rxn-butanol-esterification-fixed-bed` |
+| m2 T-102 net both ways | fixed | README, STREAM_AUDIT, DATASET_TABLE units table, record.json comparison, `plan-energy-checks` |
+| m3 two "disagreements" are gaps | fixed | moved to "Not printed, to decide" (P-101 outlet; T-101 partial condenser); now 10 disagreements and 2 gaps |
+| n1 stream 9 temperature | fixed | disagreement 2 and the audit note (enthalpy explained, temperature near 512 K, not 507.0 K) |
+| n2 ester heat capacity to 461.7 K | fixed | CHEPTA_COMPONENT_REQUEST.md and the README rule A table |
+| n3 Eastman "%" basis | fixed | marked as Lab's assumption in README rule D, DATASET_TABLE and `ev-product-grade` |
+| n4 row id | fixed | renamed `plan-reactor-imposed-then-kinetic` (unmerged row rewritten in place; lock entries rebuilt from main's lock) |
+| n5 informed_by rating | fixed | `butanol-ester-split-at-pressure` now "partly" |
+| n6 heterogeneous azeotrope | fixed | register row locators cite chepta 0.6.3 known-issues/two-liquids |
+
+Checks after the fixes: validate_catalog, dataset_pipeline validate, unittest (127, OK), kb.py check (index current).

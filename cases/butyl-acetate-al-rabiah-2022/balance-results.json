@@ -224,7 +224,7 @@
    "H_out_kW": -31212,
    "H_out_minus_H_in_kW": 9060,
    "rounding_kW": 2.0,
-   "reading": "an adiabatic mixer should give 0"
+   "reading": "an adiabatic mixer should give 0 (rows 1 and 2 are not consistent: see the reference check)"
   },
   {
    "block": "V-101 without the recycle (1 + 2 -> 3)",
@@ -232,7 +232,7 @@
    "H_out_kW": -31212,
    "H_out_minus_H_in_kW": 0,
    "rounding_kW": 1.5,
-   "reading": "0 here means stream 3's enthalpy is that of the fresh feeds alone"
+   "reading": "exactly 0: rows 1 and 2 sum to stream 3 (rows 1 and 2 look made to add up to it; see the reference check)"
   },
   {
    "block": "P-101 + R-101 + P-102 (3 -> 4)",
@@ -240,7 +240,7 @@
    "H_out_kW": -31138,
    "H_out_minus_H_in_kW": 74,
    "rounding_kW": 1.0,
-   "reading": "reactor duty + pump work, if 3 were consistent"
+   "reading": "reactor duty + pump work (stream 3 is consistent with its composition)"
   },
   {
    "block": "P-101 + R-101 + P-102 (1 + 2 + 12 -> 4)",
@@ -248,7 +248,7 @@
    "H_out_kW": -31138,
    "H_out_minus_H_in_kW": 9134,
    "rounding_kW": 2.0,
-   "reading": "reactor duty + pump work with the recycle's enthalpy included"
+   "reading": "reactor section with the printed rows 1 and 2 (not consistent)"
   },
   {
    "block": "T-101 (4 -> 5 + 6)",
@@ -288,7 +288,15 @@
    "H_out_kW": -73697,
    "H_out_minus_H_in_kW": -3246,
    "rounding_kW": 2.0,
-   "reading": "Q_reboiler + Q_condenser (net)"
+   "reading": "Q_reboiler + Q_condenser (net), with the hot solvent 9 as printed"
+  },
+  {
+   "block": "T-102 with the cooled solvent as drawn (5 + 8 + 14 -> 10 + 11)",
+   "H_in_kW": -76594,
+   "H_out_kW": -73697,
+   "H_out_minus_H_in_kW": 2897,
+   "rounding_kW": 2.5,
+   "reading": "Q_reboiler + Q_condenser (net), solvent cooled in E-102 as Figure 11 draws it"
   },
   {
    "block": "T-103 (11 -> 12 + 13)",
@@ -430,8 +438,8 @@
   }
  ],
  "notes": [
-  "Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7).",
-  "Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K); 507 K lies between 13 (512.2 K) and 8.",
+  "Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7): an adiabatic V-101 would deliver it warmer, so V-101 removes heat or 298.2 K is not an adiabatic mix (see the reference check).",
+  "Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K). Its enthalpy equals 8 + 13 exactly, but its molar enthalpy (-455.0 kJ/mol) equals stream 13's (-454.9 at 512.2 K), so a mix of 8 and 13 would be near 512 K, not 507.0 K: the uncooled reading explains the enthalpy, not quite the temperature.",
   "Reaction enthalpy implied by the molar enthalpies of streams 1, 2, 7 and 10 (derived, mixed temperatures): see enthalpy_check; Eq. 1 gives -29.312 kJ/mol."
  ],
  "reactor": {
@@ -455,6 +463,15 @@
   "92500 t/yr over all of stream 7 (h/yr)": 7928.0,
   "MR steam 41668 MWh/yr over MR heat duty 5208 kW (h/yr)": 8001.0,
   "basis": "Table 10 and p.16; the paper does not print its operating hours"
+ },
+ "kinetic_check": {
+  "stream4_quotient": 5.446,
+  "K_eqs14_15_363K": 5.007,
+  "K_eqs14_15_at_T4": 4.997,
+  "equilibrium_extent_K363_kmol_h": 98.63,
+  "equilibrium_conversion_K363_pct": 68.92,
+  "equilibrium_conversion_K3.51_pct": 65.0,
+  "reading": "stream 4 lies slightly beyond the equilibrium of the paper's own fixed-bed kinetics at 363 K (derived)"
  },
  "utilities_conventional_MW_at_8000_h": {
   "steam": 27.34,
@@ -529,12 +546,28 @@
    "difference_kJ_mol": -2.0
   }
  ],
+ "stream3_check": {
+  "H3_reference_298_kW": -31206,
+  "H3_paper_kW": -31212,
+  "difference_kW": -6,
+  "H1_plus_H2_reference_kW": -21873,
+  "H1_plus_H2_paper_kW": -31212,
+  "rows_1_2_excess_kW": -9339,
+  "H12_reference_298_kW": -9333,
+  "H12_paper_kW": -9060,
+  "V101_H3_minus_consistent_inlets_kW": -279,
+  "reading": "stream 3 agrees with its own composition at 298.2 K; rows 1 and 2 together carry about the recycle's enthalpy too much; with consistent feeds V-101 removes heat (or 298.2 K is not an adiabatic mix)"
+ },
  "reactor_duty_estimate": {
   "H1_reference_kW": -12769,
   "H2_reference_kW": -9104,
   "H12_paper_kW": -9060,
   "H4_paper_kW": -31138,
   "H4_minus_inlets_kW": -205,
+  "split": {
+   "V-101": -279,
+   "P-101 + R-101 + P-102 (3 -> 4)": 74
+  },
   "status": "derived by Lab, not the paper's; the acetic acid reference is uncertain (its CHEPTA heat of vaporization is the apparent value of a dimerizing vapour), so this only shows the sign and order of magnitude"
  }
 }

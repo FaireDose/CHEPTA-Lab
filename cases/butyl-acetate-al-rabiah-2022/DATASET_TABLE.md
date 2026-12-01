@@ -27,7 +27,7 @@ by a person.
 |---|---|---|
 | R-101 fixed bed | Amberlyst-15, 363 K, 1:1, feed 284 kPa, 41 m3 (Table 6); 69.8 % conversion (p.11); kinetics Eqs. 13-15 | units of the rate law, catalyst load, diameter, duty |
 | T-101 ester column | pressures from its streams (284/324 kPa) | stages, feed stage, reflux, condenser |
-| T-102 extractive | 29 stages, solvent at the top (p.12) | feed stage (13-14 read from Figure 15), reflux |
+| T-102 extractive | 29 stages, solvent at the top (p.12) | feed stage (13-14 read from Figure 15), reflux; net duty (**derived**) -3246 kW with the hot solvent as printed, +2897 kW with the solvent cooled as drawn |
 | T-103 solvent recovery | pressures from its streams (132/142 kPa) | stages, feed stage, reflux |
 | E-101, E-102 | outlet T and P | duties (**derived**: -998 and -6143 kW) |
 | Utilities | 218,729 MWh/yr steam, 215,504 MWh/yr cooling water (Table 10) | operating hours (8000 h/yr **derived**) |
@@ -38,10 +38,10 @@ by a person.
 |---|---|
 | Material, every block and the plant | **closes** (0.00 kmol/h; 13,510 kg/h in and out) |
 | Reactor | extent 99.9 kmol/h, conversion 69.81 % (text 69.8 %) |
-| Energy at V-101 (stream 3) | **does not close**: its enthalpy and temperature are the fresh feeds' alone (recycle's -9060 kW missing) |
 | Energy at M-101 (stream 9) | **does not close**: it carries the uncooled solvent's enthalpy (E-102's 6143 kW missing), at 507 K |
-| Fresh-feed enthalpies (1, 2) | **-192 and -142 kJ/mol** from CHEPTA's reference; streams 4, 7, 10, 14 agree |
-| Text vs figures | 12 disagreements (README), e.g. solvent sent "to T-101" in the text; two pumps named P-102 |
+| Energy at V-101 | **does not close because of the fresh-feed rows 1 and 2**: -192 and -142 kJ/mol from CHEPTA's reference, about -9,340 kW too much together, and they sum exactly to stream 3. Stream 3 itself agrees with its composition at 298.2 K (-31,206 against -31,212 kW), as do 4, 7, 10, 14. With consistent feeds V-101 removes about 280 kW, or 298.2 K is not an adiabatic mix |
+| Reactor against its own kinetics | stream 4's quotient 5.45 against kF/kB = 5.0 at 363 K: Table 7's 69.8 % is slightly past the 68.9 % equilibrium (**derived**) |
+| Text vs figures | 10 disagreements and 2 gaps (README), e.g. solvent sent "to T-101" in the text; two pumps named P-102 |
 
 ## 4. Rule A (chepta 0.6.3): the plant can start
 
@@ -58,13 +58,13 @@ capacity is fitted only to 353 K but used to 512 K.
   the solvent ratio; the column pressures, with T-102 and T-103 bottoms (463, 512 K) hotter than the 448 K steam.
 - **Product grade:** butyl acetate is a coatings, adhesives, pharmaceutical and flavour solvent (p.1). A supplier
   specification (Eastman 56-12) asks 99.50 % ester and at most 0.0100 % acid. The paper's product: 99.42 wt % ester
-  (close) but **0.52 wt % acid** (52 times too much; the fresh acid excess has no other exit).
+  (close) but **0.52 wt % acid** (about 50 times too much; the fresh acid excess has no other exit). The specification's "%" is read as mass %, Lab's assumption.
 
 ## 6. Planned in CHEPTA (next task, not run)
 
 NRTL for the whole plant (butanol + water from the set fitted to its two-liquid data), UNIQUAC as a variant. Start at
 the reactor inlet with the paper's recycle as a feed; one unit at a time; the solvent loop closed first, then the
-reactant loop. Compared (declared now): product purity ±0.002, ester flow 1 %, T-101 top 2 %, wastewater purity
+reactant loop. Compared (declared now): stream 3 (once V-101 has a duty), product purity ±0.002, ester flow 1 %, T-101 top 2 %, wastewater purity
 ±0.003, recycle 5 %, bottoms temperatures 5 K, cooler duties 10 %.
 
 ## 7. Open questions for the maintainer (recommendation first)
@@ -76,7 +76,7 @@ reactant loop. Compared (declared now): product purity ±0.002, ester flow 1 %, 
 3. **Three estimated pairs:** run with Modified UNIFAC 2.0 estimates, or ask CHEPTA to fit them first (one open lead
    only, acid + butanol)? *Recommended:* run with the estimates and record CHEPTA's warning.
 4. **Reactor:** conversion imposed from Table 7, kinetic plug flow only as a variant (rate-law units not printed)?
-   *Recommended:* yes.
+   *Recommended:* yes; the kinetic variant should stop near 68.9 % and is not tuned to 69.8 %.
 5. **Register:** is butanol esterification the same register problem as the ethanol one already there? *Recommended:*
    keep separate until a CHEPTA run shows the same behaviour.
 6. **The comparison tolerances** (record.json) and **the four register rows** (proposed): approve or change.

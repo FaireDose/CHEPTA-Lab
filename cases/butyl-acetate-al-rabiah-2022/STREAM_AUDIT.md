@@ -22,20 +22,21 @@ Reactor: extent 99.9 kmol/h (derived from stream 3 -> 4); butanol conversion per
 
 | Block | H in (kW) | H out (kW) | Out - in (kW) | Reading |
 |---|---:|---:|---:|---|
-| V-101 (1 + 2 + 12 -> 3) | -40272 | -31212 | +9060 | an adiabatic mixer should give 0 |
-| V-101 without the recycle (1 + 2 -> 3) | -31212 | -31212 | +0 | 0 here means stream 3's enthalpy is that of the fresh feeds alone |
-| P-101 + R-101 + P-102 (3 -> 4) | -31212 | -31138 | +74 | reactor duty + pump work, if 3 were consistent |
-| P-101 + R-101 + P-102 (1 + 2 + 12 -> 4) | -40272 | -31138 | +9134 | reactor duty + pump work with the recycle's enthalpy included |
+| V-101 (1 + 2 + 12 -> 3) | -40272 | -31212 | +9060 | an adiabatic mixer should give 0 (rows 1 and 2 are not consistent: see the reference check) |
+| V-101 without the recycle (1 + 2 -> 3) | -31212 | -31212 | +0 | exactly 0: rows 1 and 2 sum to stream 3 (rows 1 and 2 look made to add up to it; see the reference check) |
+| P-101 + R-101 + P-102 (3 -> 4) | -31212 | -31138 | +74 | reactor duty + pump work (stream 3 is consistent with its composition) |
+| P-101 + R-101 + P-102 (1 + 2 + 12 -> 4) | -40272 | -31138 | +9134 | reactor section with the printed rows 1 and 2 (not consistent) |
 | T-101 (4 -> 5 + 6) | -31138 | -28446 | +2692 | Q_reboiler + Q_condenser (net) |
 | valve + E-101 (6 -> 7) | -13641 | -14639 | -998 | E-101 duty |
 | M-101 (8 + 14 -> 9) | -61789 | -55646 | +6143 | an adiabatic mixer should give 0 |
 | M-101 read as 8 + 13 -> 9 | -55646 | -55646 | +0 | 0 here means stream 9 was mixed from the uncooled solvent 13 |
-| T-102 (5 + 9 -> 10 + 11) | -70451 | -73697 | -3246 | Q_reboiler + Q_condenser (net) |
+| T-102 (5 + 9 -> 10 + 11) | -70451 | -73697 | -3246 | Q_reboiler + Q_condenser (net), with the hot solvent 9 as printed |
+| T-102 with the cooled solvent as drawn (5 + 8 + 14 -> 10 + 11) | -76594 | -73697 | +2897 | Q_reboiler + Q_condenser (net), solvent cooled in E-102 as Figure 11 draws it |
 | T-103 (11 -> 12 + 13) | -65897 | -64652 | +1245 | Q_reboiler + Q_condenser (net) |
 | E-102 (13 -> 14) | -55592 | -61735 | -6143 | E-102 duty |
 | Plant (1 + 2 + 8 -> 7 + 10) | -31266 | -22439 | +8827 | net heat added to the whole plant (all duties + work) |
 
-Mixer temperatures: Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7). Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K); 507 K lies between 13 (512.2 K) and 8.
+Mixer temperatures: Stream 3 is printed at 298.2 K, the temperature of the fresh feeds, although it contains the recycle 12 at 393.6 K (Table 7): an adiabatic V-101 would deliver it warmer, so V-101 removes heat or 298.2 K is not an adiabatic mix (see the reference check). Stream 9 is printed at 507.0 K, but it is mixed from 8 (298.2 K) and 14 (303.2 K). Its enthalpy equals 8 + 13 exactly, but its molar enthalpy (-455.0 kJ/mol) equals stream 13's (-454.9 at 512.2 K), so a mix of 8 and 13 would be near 512 K, not 507.0 K: the uncooled reading explains the enthalpy, not quite the temperature.
 
 ## Molar enthalpies of nearly pure streams against CHEPTA's data
 
@@ -49,9 +50,15 @@ Reference: CHEPTA 0.6.3 ideal-gas formation enthalpy minus its heat of vaporizat
 | 10 | water | 373.1 | -279.7 | -286.7 | +7.0 |
 | 14 | bdo | 303.2 | -505.2 | -503.2 | -2.0 |
 
-Streams 7, 10 and 14 agree with the reference within the sensible heat; the fresh feeds 1 and 2 do not (by -192 and -142 kJ/mol), so stream 3 (= 1 + 2 in enthalpy) and the whole-plant energy balance inherit the error. Acetic acid's reference is itself uncertain (apparent heat of vaporization of a dimerizing vapour), but not by 190 kJ/mol.
+Streams 7, 10 and 14 agree with the reference within the sensible heat; the fresh feeds 1 and 2 do not (by -192 and -142 kJ/mol). Acetic acid's reference is itself uncertain (apparent heat of vaporization of a dimerizing vapour), but not by 190 kJ/mol.
 
-Lab's estimate only: with streams 1 and 2 at the reference (-12769 and -9104 kW), the reactor section (V-101 to P-102) would give H4 - (H1 + H2 + H12) = -205 kW, i.e. a small net heat removal, against 813 kW released by the reaction (Eq. 1). The paper prints no reactor duty.
+Stream 3 against the same reference (143.1 / 142.7 / 0.9 kmol/h at 298 K): -31206 kW against -31212 printed (-6 kW): **stream 3 is consistent with its composition at 298.2 K**. Rows 1 + 2 at the reference sum to -21873 kW against -31212 printed: they carry -9339 kW too much together, about the recycle's enthalpy (-9060 kW printed; -9333 kW at 298 K by the reference). Rows 1 and 2 look made to add up to stream 3. With consistent feeds, V-101 gives H3 - (H1 + H2 + H12) = -279 kW: V-101 removes about that much heat, or the printed 298.2 K is not an adiabatic mix.
+
+Lab's estimate only: with streams 1 and 2 at the reference (-12769 and -9104 kW), V-101 to P-102 give H4 - (H1 + H2 + H12) = -205 kW, split as V-101 -279 kW and 3 -> 4 +74 kW, against 813 kW released by the reaction (Eq. 1). The paper prints no duty for either.
+
+## Reactor outlet against the paper's kinetics
+
+Stream 4's mass-action quotient (ester x water)/(butanol x acid) = 5.446; Eqs. 14-15 give kF/kB = 5.007 at 363 K (4.997 at 363.3 K); with no change in moles the basis does not matter. From stream 3, K = 5.007 gives an equilibrium extent of 98.63 kmol/h, 68.92 % conversion; the membrane model's 3.51 (Eq. 4) gives 65.0 %. Table 7's 69.8 % is slightly beyond the equilibrium of Eq. 13 at 363 K (derived).
 
 ## Streams: printed mass against the moles
 
