@@ -21,7 +21,7 @@ Agents use [problems.md](problems.md) and `python scripts/kb.py query` instead; 
 
 | Case | Lessons | Rows in the run log |
 |---|---|---|
-| [ethyl-acetate-piotrowski-2021](plants/ethyl-acetate-piotrowski-2021.md) | 16 | 64 |
+| [ethyl-acetate-piotrowski-2021](plants/ethyl-acetate-piotrowski-2021.md) | 16 | 65 |
 | [ethylene-glycol-shehata-2024](plants/ethylene-glycol-shehata-2024.md) | - | 13 |
-| [methanol-co2-campos-2022](plants/methanol-co2-campos-2022.md) | 14 | 49 |
+| [methanol-co2-campos-2022](plants/methanol-co2-campos-2022.md) | 14 | 53 |
 | [pilot](plants/pilot.md) | - | 3 |

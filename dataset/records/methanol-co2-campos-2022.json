@@ -5049,6 +5049,229 @@
       ],
       "rationale_classification": "lab_inference",
       "legacy_origin": null
+    },
+    {
+      "id": "methanol-co2-campos-2022.ph-flash-mhv1-gases-water-064",
+      "evidence_ids": [
+        "methanol-co2-campos-2022.ev-methods"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "plant-feed-effluent-heat-recovery",
+        "level": "plant",
+        "operation_type": "heat-exchange",
+        "symptom": "feed-refused",
+        "components": [
+          "carbon-dioxide",
+          "carbon-monoxide",
+          "hydrogen",
+          "methanol",
+          "nitrogen",
+          "water"
+        ],
+        "behaviours": [
+          "non-condensable-gas"
+        ],
+        "conditions": [
+          "unit-alone",
+          "paper-inlet",
+          "peng-robinson-mhv1",
+          "ph-flash"
+        ],
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/mini-ph-H2-CO2-H2O-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-mixer1-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-mixer4-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-valve1-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-he4-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-he5-dTmin2-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/u-he6-mhv1"
+          ],
+          "engine": "chepta@0.6.4"
+        }
+      },
+      "obstacle": "The units solved through a P-H flash that refused the paper's inlets on PR + MHV1 on 0.6.3 (capability request M7).",
+      "mechanism": "The 0.6.3 request files, unchanged, on 0.6.4.",
+      "operation": "HE4, HE5, HE6, MIXER1, MIXER4, VALVE1 alone; the adiabatic heater on H2 + CO2 + water.",
+      "expected_change": "Units that run as on PR.",
+      "alternatives": [],
+      "limits": [
+        "All seven ok on 0.6.4 (0.03 to 1.9 s), energy balances closed within 2e-8 kW. The adiabatic heater returns its inlet's 306.15 K. Outlets within about 3 K of PR on 0.6.2: MIXER1 300.00 K (PR 298.04), VALVE1 281.02 K (278.11), MIXER4 291.95 K (291.995).",
+        "Replaces the failed outcome of ph-flash-mhv1-gases-water-063 for chepta 0.6.4; that row stays as the 0.6.3 record.",
+        "Draft, written by an AI session on 2026-12-04 from Lab's replay on chepta 0.6.4 (reports/replay-chepta-0.6.4.md); not reviewed."
+      ],
+      "verification_required": [],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
+    },
+    {
+      "id": "methanol-co2-campos-2022.tp-flash-mhv1-two-liquids-064",
+      "evidence_ids": [
+        "methanol-co2-campos-2022.ev-methods"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "plant-gas-recycle-with-purge",
+        "level": "plant",
+        "operation_type": "flash",
+        "symptom": "wrong-phase",
+        "components": [
+          "carbon-dioxide",
+          "carbon-monoxide",
+          "hydrogen",
+          "methanol",
+          "nitrogen",
+          "water"
+        ],
+        "behaviours": [
+          "non-condensable-gas",
+          "two-liquid-phases"
+        ],
+        "conditions": [
+          "unit-alone",
+          "peng-robinson-mhv1",
+          "co2-rich-liquid-300-k-7000-kpa"
+        ],
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/mini-tp-cp3-300K-7000kPa-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/mini-tp-cp3-300K-7000kPa-pr"
+          ],
+          "engine": "chepta@0.6.4"
+        }
+      },
+      "obstacle": "A T-P flash of CP3's composition (98.2 % CO2) at 300 K and 7000 kPa refused on PR + MHV1 as a possible two-liquid split (capability request M8).",
+      "mechanism": "The 0.6.3 request file, unchanged, on 0.6.4, with the PR control.",
+      "operation": "Flash alone.",
+      "expected_change": "One liquid or a reported split.",
+      "alternatives": [],
+      "limits": [
+        "Ok on 0.6.4: two liquids, liquid 1 99.781 % of the feed (CO2-rich), liquid 2 0.219 % (water-rich), no vapour; CHEPTA's own reference gives 99.78 / 0.22 %. PR gives one liquid.",
+        "CHEPTA's diagnosis (decision 2026-12-01-03): the method predicts two liquids there, and the measured CO2 + water binary (King et al. 1992, as quoted by CHEPTA) also has a water-rich liquid at these conditions; Lab did not check that source.",
+        "Draft, written by an AI session on 2026-12-04 from Lab's replay on chepta 0.6.4 (reports/replay-chepta-0.6.4.md); not reviewed."
+      ],
+      "verification_required": [],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
+    },
+    {
+      "id": "methanol-co2-campos-2022.plant-mhv1-064",
+      "evidence_ids": [
+        "methanol-co2-campos-2022.ev-methods"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "plant-gas-recycle-with-purge",
+        "level": "plant",
+        "operation_type": "recycle",
+        "symptom": "section-fails",
+        "components": [
+          "carbon-dioxide",
+          "carbon-monoxide",
+          "hydrogen",
+          "methanol",
+          "nitrogen",
+          "water"
+        ],
+        "behaviours": [
+          "non-condensable-gas",
+          "recycle-loop"
+        ],
+        "conditions": [
+          "closed-plant",
+          "peng-robinson-mhv1"
+        ],
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/plant-mhv1",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/plant-mhv1-warm"
+          ],
+          "engine": "chepta@0.6.4"
+        }
+      },
+      "obstacle": "The closed plant on PR + MHV1, which stopped at MIXER1 or at CP3 on 0.6.3; a capability check only (PR stays the plant's method, the maintainer).",
+      "mechanism": "The 0.6.3 request files, unchanged, on 0.6.4, from the paper's start and from warm tears.",
+      "operation": "Whole plant, reboiler 374.0 K.",
+      "expected_change": "A closed plant.",
+      "alternatives": [],
+      "limits": [
+        "Ok from both starts: 51 loop iterations, 328 s (CHEPTA reports 51, 323 s); warm start 25 iterations, 276 s, the same streams. 31-MEOH 4541.9 kmol/h at 99.835 % methanol; 30-WATER 4596.2 kmol/h at 99.884 % water; separator liquid 24 CO2 2.371 % (PR 3.41 %, measured basis about 2 %); 39-REC 316 kmol/h (PR 394, paper 2786). One accelerated step bounded at iteration 3 (fraction 0.247) because CO2 in 39-REC would have gone to -615 kmol/h.",
+        "Rule G: no stream larger than the paper's; the CO2 recovery path is smaller than on PR, as the smaller CO2 in 24 predicts.",
+        "Draft, written by an AI session on 2026-12-04 from Lab's replay on chepta 0.6.4 (reports/replay-chepta-0.6.4.md); not reviewed."
+      ],
+      "verification_required": [],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
+    },
+    {
+      "id": "methanol-co2-campos-2022.column-specs-at-paper-values-064",
+      "evidence_ids": [
+        "methanol-co2-campos-2022.ev-column",
+        "methanol-co2-campos-2022.ev-products"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "sep-methanol-water-with-dissolved-gases",
+        "level": "separation",
+        "operation_type": "distillation",
+        "symptom": "slow",
+        "components": [
+          "carbon-dioxide",
+          "carbon-monoxide",
+          "hydrogen",
+          "methanol",
+          "nitrogen",
+          "water"
+        ],
+        "behaviours": [
+          "non-condensable-gas",
+          "recycle-loop"
+        ],
+        "conditions": [
+          "unit-alone",
+          "paper-feed-29-with-ppm-gases",
+          "vapour-liquid-condenser-53-c",
+          "ratio-or-recovery-at-paper-value"
+        ],
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-BF0.485",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-BF0.48672",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-recMeOH0.96115",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-recMeOH0.965",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-ratioB0.00015",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-ratioB0.0005",
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/col-mhv1-B4581"
+          ],
+          "engine": "chepta@0.6.4"
+        }
+      },
+      "obstacle": "Column specifications at and around the paper's values that ran out of time on 0.6.3 (capability request M9).",
+      "mechanism": "The 0.6.3 request files, unchanged, on 0.6.4.",
+      "operation": "Column alone on feed 29, PR + MHV1.",
+      "expected_change": "Converge or be refused with the range.",
+      "alternatives": [],
+      "limits": [
+        "All six ok at the asked value: bottoms/feed 0.48672 in 17 s (= bottoms 4581 kmol/h, 16 s as a flow), 0.485 in 47 s, recovery 0.96115 in 162 s, 0.965 in 94 s, methanol/water in the bottoms 1.5e-4 in 349 s, 5e-4 in 211 s (shared machine; upper bounds).",
+        "Products: the paper's bottoms ratio 1.5e-4 gives 30-WATER at 99.985 % water (the paper's value) with 31-MEOH at 99.830 %; the paper's recovery 0.96115 gives 31-MEOH 99.358 % methanol with 0.476 % water; recovery 0.965 is reachable but gives 93.8 % methanol. The bottoms flow remains the simplest specification.",
+        "Draft, written by an AI session on 2026-12-04 from Lab's replay on chepta 0.6.4 (reports/replay-chepta-0.6.4.md); not reviewed."
+      ],
+      "verification_required": [],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
     }
   ],
   "runs": [],
