@@ -13,7 +13,9 @@ outcome, CHEPTA's run id, run.timing.total_s and the wall time, and how many run
   python3 scripts/replay_chepta.py --case cases/methanol-co2-campos-2022 --jobs 2 --time-ms 1800000 \
       results-chepta-0.6.3/mini-ph-H2-CO2-H2O-mhv1 results-chepta-main-415da41/plant-vl-boilup ...
 
-Each run argument is <earlier results folder>/<run id> relative to the case folder.
+Each run argument is <earlier results folder>/<run id> relative to the case folder. A request written into
+results-chepta-<version>/ itself (a new variant, not a replay) is run in place; its manifest entry says so
+(replay_of names the same folder).
 """
 import argparse
 import concurrent.futures as cf
@@ -61,11 +63,14 @@ def main():
         src = case / f"{spec}.request.json"
         rid = Path(spec).name
         with LOCK:
-            run_id, k = rid, 2
-            while (out / f"{run_id}.request.json").exists():
-                run_id, k = f"{rid}-r{k}", k + 1
-            f = out / f"{run_id}.request.json"
-            shutil.copyfile(src, f)
+            if src.parent == out and not (out / f"{rid}.output.json").exists():
+                run_id, f = rid, src   # a request written for this version (not a replay): run where it is
+            else:
+                run_id, k = rid, 2
+                while (out / f"{run_id}.request.json").exists():
+                    run_id, k = f"{rid}-r{k}", k + 1
+                f = out / f"{run_id}.request.json"
+                shutil.copyfile(src, f)
         res_f = out / f"{run_id}.output.json"
         t0 = datetime.datetime.now(datetime.timezone.utc)
         cmd = [str(chepta), "request", "--time-ms", a.time_ms, "--summary", "--out", str(res_f), str(f)]
