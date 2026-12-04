@@ -17,7 +17,7 @@ Started 2026-11-12 from one paper (Piotrowski & Kubica 2021, plant S2; case
 [ethyl-acetate-piotrowski-2021](../cases/ethyl-acetate-piotrowski-2021/README.md), runs on chepta@0.6.1). Draft, written
 by an AI session; not reviewed by a person. The last five rows were added on 2026-11-20 from the methanol case
 ([methanol-co2-campos-2022](../cases/methanol-co2-campos-2022/README.md)), also a draft by an AI session. The last four rows were added on 2026-11-27 from the ethylene glycol case
-([ethylene-glycol-shehata-2024](../cases/ethylene-glycol-shehata-2024/README.md)), before any CHEPTA run; also a draft by an AI session. These four are **proposed, awaiting the maintainer's approval** (docs/HANDOVER.md, "Waiting for the maintainer").
+([ethylene-glycol-shehata-2024](../cases/ethylene-glycol-shehata-2024/README.md)), before any CHEPTA run; also a draft by an AI session. These four were **approved by the maintainer on 2026-11-27** (relayed by Lab's coordinating session).
 
 | id | level | problem | seen in (papers; simulator each used; CHEPTA) | route the paper used | other routes, with their source | can CHEPTA do it (0.6.1; 0.6.2 where it changed)? | locators |
 |---|---|---|---|---|---|---|---|
