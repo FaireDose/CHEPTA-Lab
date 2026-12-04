@@ -173,9 +173,9 @@ recorded, and a degassing step is a possible later variant.
 
 Waiting for the maintainer: the spot checks of #34 and #35 (2-3 items each, listed in each review file); topics by
 unit type (recommended) or by process; a separate private repository for held-out cases (recommended, before the first
-one is made); the speed target; Park et al. 2022's licence (Chemical Engineering Transactions terms); the 6 register
-problems proposed for ethylene glycol and butyl acetate; optionally a symptom term for "a specification met by a wrong
-root".
+one is made); the speed target; Park et al. 2022's licence (Chemical Engineering Transactions terms); optionally a symptom term for "a specification met by a wrong
+root". (The 8 register rows proposed for ethylene glycol and butyl acetate were approved on
+2026-11-27 and 2026-12-01.)
 
 ## Lessons into the skills (the maintainer, 2026-11-27)
 
