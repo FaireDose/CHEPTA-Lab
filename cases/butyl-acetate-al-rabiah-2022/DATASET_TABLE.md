@@ -67,16 +67,18 @@ the reactor inlet with the paper's recycle as a feed; one unit at a time; the so
 reactant loop. Compared (declared now): stream 3 (once V-101 has a duty), product purity ±0.002, ester flow 1 %, T-101 top 2 %, wastewater purity
 ±0.003, recycle 5 %, bottoms temperatures 5 K, cooler duties 10 %.
 
-## 7. Open questions for the maintainer (recommendation first)
+## 7. Decided by the maintainer (2026-12-01; recorded in docs/HANDOVER.md)
 
-1. **Product target:** match the paper's 98.91 mol % (acid 0.52 wt %), or aim at a sales grade (acid ≤0.01 %)?
-   *Recommended:* match the paper; report the acid against the grade; a grade-meeting variant later, as design.
-2. **Solvent temperature:** cool it in E-102 as drawn (303 K) or feed it hot as the table's stream 9 implies?
-   *Recommended:* cooled as drawn; hot as a variant.
-3. **Three estimated pairs:** run with Modified UNIFAC 2.0 estimates, or ask CHEPTA to fit them first (one open lead
-   only, acid + butanol)? *Recommended:* run with the estimates and record CHEPTA's warning.
-4. **Reactor:** conversion imposed from Table 7, kinetic plug flow only as a variant (rate-law units not printed)?
-   *Recommended:* yes; the kinetic variant should stop near 68.9 % and is not tuned to 69.8 %.
-5. **Register:** is butanol esterification the same register problem as the ethanol one already there? *Recommended:*
-   keep separate until a CHEPTA run shows the same behaviour.
-6. **The comparison tolerances** (record.json) and **the four register rows** (proposed): approve or change.
+The questions this page asked, with the maintainer's decisions (relayed by Lab's coordinating session):
+
+1. **Product target (a):** match the paper's 98.91 mol % product; report the acid (0.52 wt %) against the Eastman grade
+   (≤0.0100 %); a grade-meeting variant later, as design.
+2. **Solvent temperature (b):** cooled in E-102 as drawn (303 K); hot, as the table's stream 9 implies, only as a variant.
+3. **Three estimated pairs (c):** run with the Modified UNIFAC 2.0 estimates and record CHEPTA's warning.
+4. **Reactor (d):** conversion imposed from Table 7; the kinetic plug flow reactor as a variant, expected to stop near
+   68.9 % and not tuned to 69.8 %.
+5. **Register rows and tolerances (e):** the 4 register rows, as proposed, and the declared comparison tolerances
+   approved. The reaction row `rxn-butanol-esterification-fixed-bed` therefore stays its own row, apart from the ethanol
+   esterification row.
+
+Still open: the person's spot check of the 3 items selected in dataset/reviews/butyl-acetate-dataset-table-review.md.

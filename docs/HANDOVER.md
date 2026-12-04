@@ -151,6 +151,22 @@ simulation is not handed to Lab while a chemical it needs is missing from CHEPTA
 missing chemicals and properties with where to find them (triethylene glycol, the ethylene oxide pairs), collected by
 Lab for CHEPTA to add (the maintainer, 2026-11-27).
 
+Lab's phase on 0.6.3 ended 2026-12-01; the end-of-phase message went to CHEPTA's coordinator. Its answer: the 0.6.3
+note's "column 15" meant SCDS15 of the ethyl acetate plant (request 19), not the methanol column. Next Lab phase:
+respecify SCDS15 by what matters (not a 99.99 mass % water bottoms purity every column exceeds); in the methanol case,
+record that the reboiler-temperature variant came from a misread note (the current result, bottoms 4581 kmol/h, is the
+paper's own flow and stands).
+
+Decided for the ethylene glycol case (the maintainer, 2026-12-01): the units the paper runs at 199-203 C run at
+195 C (below ethylene oxide's critical temperature in CHEPTA), recorded as an adjustment; Wilson is the property
+method for the whole plant. The plant still waits for CHEPTA to add triethylene glycol (rule A).
+
+Decided for the butyl acetate case (the maintainer, 2026-12-01; PR #40): (a) match the paper's 98.91 mol % product,
+report the acid against the Eastman grade, a grade-meeting variant later; (b) the solvent cooled as drawn (303 K),
+hot only as a variant; (c) run with the 3 Modified UNIFAC 2.0 pair estimates and record the warning; (d) impose the
+reactor conversion from Table 7, the kinetic reactor as a variant stopping near 68.9 %; (e) the 4 register rows and
+the declared tolerances approved. All components are in CHEPTA, so the plant runs first in Lab's next phase.
+
 Decided for the methanol case (the maintainer, 2026-11-27): PR with k_ij is the plant's method; the run with the
 bottoms flow at 4581 kmol/h is the current result; the CO2 left in the product (it fails IMPCA's acidity limit) is
 recorded, and a degassing step is a possible later variant.
@@ -160,6 +176,18 @@ unit type (recommended) or by process; a separate private repository for held-ou
 one is made); the speed target; Park et al. 2022's licence (Chemical Engineering Transactions terms); the 6 register
 problems proposed for ethylene glycol and butyl acetate; optionally a symptom term for "a specification met by a wrong
 root".
+
+## Lessons into the skills (the maintainer, 2026-11-27)
+
+A plant's general lessons move into the skills' pages (docs/SIMULATION_PRACTICES.md for simulation,
+docs/PROCESS_DESIGN.md for design) only when the coordinator has confirmed all three:
+1. the process is understood: the reason for each main choice is recorded (rule C);
+2. simulations around the main equipment have been run to show why its conditions were chosen (for example a
+   pressure, a solvent, a temperature scanned and its effect downstream);
+3. the balance is closed, or the reason it is not is understood in depth.
+Each lesson keeps the plain shape it has in the knowledge base (title, When, Do, Why, Check, Result), with a link to
+the knowledge-base row and its evidence. The skills' own pages stay short and point there. One short task (Sonnet)
+per plant, after its review is merged.
 
 ## Open questions for the maintainer
 

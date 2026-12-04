@@ -1,0 +1,638 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "water",
+    "ethylene-oxide",
+    "ethylene-glycol",
+    "diethylene-glycol",
+    "user:triethylene-glycol"
+   ],
+   "thermo": {
+    "model": "WILSON"
+   },
+   "blocks": [
+    {
+     "id": "MK",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "water": 1130.0
+      },
+      "T_K": 303.15,
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "EO",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "ethylene-oxide": 1160.0
+      },
+      "T_K": 422.65,
+      "P_kPa": 3534.0
+     }
+    },
+    {
+     "id": "F11",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "water": 9684.444,
+       "ethylene-oxide": 170.751,
+       "ethylene-glycol": 14.805
+      },
+      "T_K": 274.28,
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "MIX102",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "MIX100",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "E105",
+     "type": "hx",
+     "spec": {
+      "T_hot_out_K": 307.8,
+      "dP_hot_kPa": 50.0,
+      "dP_cold_kPa": 50.0
+     }
+    },
+    {
+     "id": "E100",
+     "type": "heater",
+     "spec": {
+      "T_K": 468.15,
+      "P_kPa": 3480.0
+     }
+    },
+    {
+     "id": "RX",
+     "type": "conversion-reactor",
+     "spec": {
+      "reactions": [
+       {
+        "reaction": "R1",
+        "key": "ethylene-oxide",
+        "conversion": 0.8501891
+       },
+       {
+        "reaction": "R2",
+        "key": "ethylene-oxide",
+        "conversion": 0.09931732
+       },
+       {
+        "reaction": "R3",
+        "key": "ethylene-oxide",
+        "conversion": 0.04900841
+       }
+      ],
+      "order": "series",
+      "T_K": 468.15,
+      "P_kPa": 3480.0
+     }
+    },
+    {
+     "id": "VLV100",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 1450.0
+     }
+    },
+    {
+     "id": "EVA1",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 1450.0,
+      "T_K": 468.15
+     }
+    },
+    {
+     "id": "E102",
+     "type": "heater",
+     "spec": {
+      "T_K": 429.65,
+      "P_kPa": 1345.0
+     }
+    },
+    {
+     "id": "VLV101",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 804.5
+     }
+    },
+    {
+     "id": "EVA2",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 804.5,
+      "T_K": 447.69
+     }
+    },
+    {
+     "id": "E104",
+     "type": "heater",
+     "spec": {
+      "T_K": 416.65,
+      "P_kPa": 804.5
+     }
+    },
+    {
+     "id": "VLV102",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 400.0
+     }
+    },
+    {
+     "id": "EVA3",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 400.0,
+      "T_K": 421.91
+     }
+    },
+    {
+     "id": "E103",
+     "type": "heater",
+     "spec": {
+      "T_K": 398.95,
+      "P_kPa": 395.0
+     }
+    },
+    {
+     "id": "DEH",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 17,
+      "feed_stage": 9,
+      "P_kPa": 20.0,
+      "condenser": "total",
+      "reflux_ratio": 0.32,
+      "specifications": [
+       {
+        "kind": "purity",
+        "product": "bottoms",
+        "component": "water",
+        "value": 0.0022
+       }
+      ]
+     }
+    },
+    {
+     "id": "MEGCOL",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 28,
+      "feed_stage": 20,
+      "P_kPa": 13.0,
+      "condenser": "total",
+      "distillate_kmol_h": 5.0,
+      "condenser_duty_kW": 21513.56,
+      "side_draws": [
+       {
+        "stage": 3,
+        "phase": "liquid",
+        "flow_kmol_h": 1102.73
+       }
+      ]
+     }
+    },
+    {
+     "id": "P101",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 1900.0
+     }
+    },
+    {
+     "id": "MIX101",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 15.0
+     }
+    },
+    {
+     "id": "E101",
+     "type": "heater",
+     "spec": {
+      "T_K": 273.9206,
+      "P_kPa": 10.0
+     }
+    },
+    {
+     "id": "P100",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "PHEAVY",
+     "type": "product"
+    },
+    {
+     "id": "P11",
+     "type": "product"
+    },
+    {
+     "id": "PMEG",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "WATER-MKUP",
+     "from": "MK.out",
+     "to": "MIX102.in"
+    },
+    {
+     "id": "11",
+     "from": "F11.out",
+     "to": "MIX102.in"
+    },
+    {
+     "id": "13",
+     "from": "P100.out",
+     "to": "P11.in"
+    },
+    {
+     "id": "Water-FEED",
+     "from": "MIX102.out",
+     "to": "MIX100.in"
+    },
+    {
+     "id": "Ethylene-Oxid",
+     "from": "EO.out",
+     "to": "MIX100.in"
+    },
+    {
+     "id": "2",
+     "from": "MIX100.out",
+     "to": "E105.cold"
+    },
+    {
+     "id": "22",
+     "from": "E105.cold",
+     "to": "E100.in",
+     "tear": true,
+     "guess": {
+      "flow_kmol_h": {
+       "water": 10814.444,
+       "ethylene-oxide": 1330.751,
+       "ethylene-glycol": 14.805
+      },
+      "T_K": 314.27,
+      "P_kPa": 3450
+     }
+    },
+    {
+     "id": "21",
+     "from": "P101.out",
+     "to": "E105.hot"
+    },
+    {
+     "id": "MEG-To-Storage",
+     "from": "E105.hot",
+     "to": "PMEG.in"
+    },
+    {
+     "id": "3",
+     "from": "E100.out",
+     "to": "RX.in"
+    },
+    {
+     "id": "4",
+     "from": "RX.out",
+     "to": "VLV100.in"
+    },
+    {
+     "id": "15",
+     "from": "VLV100.out",
+     "to": "EVA1.in"
+    },
+    {
+     "id": "7",
+     "from": "EVA1.vapour",
+     "to": "E102.in"
+    },
+    {
+     "id": "17",
+     "from": "E102.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "5",
+     "from": "EVA1.liquid",
+     "to": "VLV101.in"
+    },
+    {
+     "id": "v2",
+     "from": "VLV101.out",
+     "to": "EVA2.in"
+    },
+    {
+     "id": "16",
+     "from": "EVA2.vapour",
+     "to": "E104.in"
+    },
+    {
+     "id": "20",
+     "from": "E104.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "6",
+     "from": "EVA2.liquid",
+     "to": "VLV102.in"
+    },
+    {
+     "id": "v3",
+     "from": "VLV102.out",
+     "to": "EVA3.in"
+    },
+    {
+     "id": "18",
+     "from": "EVA3.vapour",
+     "to": "E103.in"
+    },
+    {
+     "id": "19",
+     "from": "E103.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "1",
+     "from": "EVA3.liquid",
+     "to": "DEH.in"
+    },
+    {
+     "id": "Water-Rec-5",
+     "from": "DEH.distillate",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "MEG-Column-FEED",
+     "from": "DEH.bottoms",
+     "to": "MEGCOL.in"
+    },
+    {
+     "id": "MEGCOL-distillate",
+     "from": "MEGCOL.distillate",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "MEG",
+     "from": "MEGCOL.side",
+     "to": "P101.in"
+    },
+    {
+     "id": "DEG+TEG",
+     "from": "MEGCOL.bottoms",
+     "to": "PHEAVY.in"
+    },
+    {
+     "id": "WATER-REC",
+     "from": "MIX101.out",
+     "to": "E101.in"
+    },
+    {
+     "id": "12",
+     "from": "E101.out",
+     "to": "P100.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "R1",
+     "name": "EO hydration to MEG (Eq. 5)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "water": -1,
+      "ethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R2",
+     "name": "MEG + EO to DEG (Eq. 6)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "ethylene-glycol": -1,
+      "diethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R3",
+     "name": "DEG + EO to TEG (Eq. 7)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "diethylene-glycol": -1,
+      "user:triethylene-glycol": 1
+     },
+     "phase": "vapour",
+     "heatOfReaction": {
+      "dH_J_mol": -126070.0,
+      "source": "derived from ChemSep v8.3 ideal-gas heats of formation (HeatOfFormation): TEG -725.1, DEG -546.4, EO -52.63 kJ/mol; ideal-gas standard state"
+     }
+    }
+   ]
+  },
+  "user_data": {
+   "components": {
+    "user:triethylene-glycol": {
+     "name": "Triethylene glycol",
+     "formula": "C6H14O4",
+     "cas": "112-27-6",
+     "MW": 150.173,
+     "aliases": [
+      "teg",
+      "triglycol",
+      "2,2'-(ethylenedioxy)diethanol"
+     ],
+     "Tc_K": 769.5,
+     "Pc_Pa": 3320000.0,
+     "omega": 0.755952,
+     "vapourPressure": {
+      "equation": "DIPPR101",
+      "coefficients": {
+       "A": -148.0973,
+       "B": -1446.895,
+       "C": 26.95817,
+       "D": -2.66538e-05,
+       "E": 2.0
+      },
+      "units": "Pa",
+      "Tmin_K": 265.95,
+      "Tmax_K": 769.5,
+      "source": {
+       "name": "ChemSep v8.3 pure-component database",
+       "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+       "access": "Artistic License 2.0",
+       "fit": "ChemSep equation 101 coefficients taken over unchanged (Pa)"
+      }
+     },
+     "properties": {
+      "liquidDensity": {
+       "equation": "DIPPR105",
+       "coefficients": {
+        "A": 91.15050581,
+        "B": 0.26444,
+        "C": 769.5,
+        "D": 0.24805
+       },
+       "units": "kg/m3",
+       "Tmin_K": 265.95,
+       "Tmax_K": 769.5,
+       "source": {
+        "name": "ChemSep v8.3 pure-component database",
+        "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+        "access": "Artistic License 2.0",
+        "fit": "ChemSep equation 105; A converted from kmol/m3 to kg/m3 with MW 150.173"
+       }
+      },
+      "heatOfVaporization": {
+       "equation": "DIPPR106",
+       "coefficients": {
+        "A": 139289.5,
+        "B": 1.422819,
+        "C": -1.625802,
+        "D": 1.207667,
+        "E": -0.563316
+       },
+       "units": "J/mol",
+       "Tc_K": 769.5,
+       "Tmin_K": 265.95,
+       "Tmax_K": 769.0,
+       "source": {
+        "name": "ChemSep v8.3 pure-component database",
+        "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+        "access": "Artistic License 2.0",
+        "fit": "ChemSep equation 106; A converted from J/kmol to J/mol; Tmax 0.5 K below Tc"
+       }
+      },
+      "liquidHeatCapacity": {
+       "equation": "DIPPR100",
+       "coefficients": {
+        "A": 269.2693362387131,
+        "B": -0.1317272762116927,
+        "C": 0.0013663430019660147,
+        "D": -7.486370550966057e-07
+       },
+       "units": "J/mol/K",
+       "Tmin_K": 265.79,
+       "Tmax_K": 600.0,
+       "source": {
+        "name": "ChemSep v8.3 pure-component database",
+        "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+        "access": "Artistic License 2.0",
+        "fit": "refitted in the DIPPR100 form (cubic) to ChemSep equation 16 (J/kmol/K to J/mol/K), 200 points 265.79-600 K; max deviation 0.061 %"
+       }
+      },
+      "idealGasHeatCapacity": {
+       "equation": "DIPPR100",
+       "coefficients": {
+        "A": -9.223735413937517,
+        "B": 0.8557966536899135,
+        "C": -0.0007006374726466485,
+        "D": 3.209997215323561e-07,
+        "E": -6.368110157838802e-11
+       },
+       "units": "J/mol/K",
+       "Tmin_K": 265.95,
+       "Tmax_K": 1000.0,
+       "source": {
+        "name": "ChemSep v8.3 pure-component database",
+        "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+        "access": "Artistic License 2.0",
+        "fit": "refitted in the DIPPR100 form (quartic) to ChemSep equation 16 (J/kmol/K to J/mol/K), 200 points 265.95-1000 K; max deviation 0.098 %"
+       }
+      },
+      "liquidViscosity": {
+       "equation": "DIPPR101",
+       "coefficients": {
+        "A": -354.9911,
+        "B": 16471.68,
+        "C": 54.55389,
+        "D": -0.0481353,
+        "E": 1.0
+       },
+       "units": "Pa s",
+       "Tmin_K": 265.95,
+       "Tmax_K": 769.5,
+       "source": {
+        "name": "ChemSep v8.3 pure-component database",
+        "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+        "access": "Artistic License 2.0",
+        "fit": "ChemSep equation 101 coefficients taken over unchanged (Pa s)"
+       }
+      }
+     },
+     "groups": {
+      "subgroups": {
+       "2": 4,
+       "14": 2,
+       "25": 2
+      },
+      "source": {
+       "name": "Lab's assignment from the structure HOCH2CH2OCH2CH2OCH2CH2OH: 4 CH2, 2 OH (P), 2 CH2O, following CHEPTA's DEG (3 CH2, 2 OH (P), 1 CH2O); ChemSep v8.3 lists the same three Modified UNIFAC (Dortmund) groups for TEG with counts 4, 2, 2"
+      }
+     },
+     "source": {
+      "name": "ChemSep v8.3 pure-component database",
+      "reference": "Kooijman and Taylor, ChemSep v8.3, chemsep1.xml (2021), compound 'Triethylene glycol' (LibraryIndex 1203), via https://github.com/DanWBR/dwsim (DWSIM.Thermodynamics/Assets/Databases/chemsep1.xml)",
+      "access": "Artistic License 2.0",
+      "constants": "MolecularWeight 150.173, CriticalTemperature 769.5 K, CriticalPressure 3320000.0 Pa, AcentricityFactor 0.755952"
+     }
+    }
+   },
+   "pairs": {
+    "water+user:triethylene-glycol": {
+     "WILSON": {
+      "a_ij": 2.0048018007551587,
+      "a_ji": -2.0048018007551587,
+      "b_ij": -1448.074,
+      "b_ji": 1724.969
+     },
+     "source": {
+      "name": "Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+      "data": "Chouireb et al., J. Chem. Eng. Data 63 (2018) 2394 (51 T-x, 50-100 kPa) and Fluid Phase Equilib. (2015), doi:10.1016/j.fluid.2015.07.030 (T-x-y, 53.33-95.99 kPa, ThermoML data set 6); NIST TRC ThermoML Archive, NIST open licence; residual = T_calc - T_meas (K)",
+      "fit": "103 points, rms 2.64, max 14.9 (K for bubble T, relative for bubble P)",
+      "convention": "Lambda_ij = exp(a_ij + b_ij/T), i,j in the pair's order; a_ij = ln(V_j/V_i) at 298.15 K"
+     }
+    },
+    "ethylene-oxide+ethylene-glycol": {
+     "WILSON": {
+      "a_ij": 0.09103218066711304,
+      "a_ji": -0.09103218066711304,
+      "b_ij": -170.161,
+      "b_ji": -486.311
+     },
+     "source": {
+      "name": "Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+      "data": "Di Serio, Tesser, Dimiccoli, Santacesaria, Ind. Eng. Chem. Res. 41 (2002) 5196, as quoted by Huang et al., Ind. Eng. Chem. Res. 51 (2012), doi:10.1021/ie300248z, Table 7 (p_exp, two figures); residual = P_calc/P_meas - 1",
+      "fit": "4 points, rms 0.0314, max 0.0409 (K for bubble T, relative for bubble P)",
+      "convention": "Lambda_ij = exp(a_ij + b_ij/T), i,j in the pair's order; a_ij = ln(V_j/V_i) at 298.15 K"
+     }
+    }
+   }
+  }
+ }
+}

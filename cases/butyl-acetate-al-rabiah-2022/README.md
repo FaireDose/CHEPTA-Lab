@@ -13,7 +13,7 @@
 | Rule D | the paper's product: 99.42 wt % ester, **0.52 wt % acetic acid** (derived) against 99.50 % min and 0.0100 % max in a supplier's sales specification |
 | Reviewed? | no; written by an AI session on 2026-11-27 |
 
-For the maintainer: [DATASET_TABLE.md](DATASET_TABLE.md) (one page, with the open questions).
+For the maintainer: [DATASET_TABLE.md](DATASET_TABLE.md) (one page; its questions a-e were decided by the maintainer on 2026-12-01, docs/HANDOVER.md).
 
 ## Flowsheet (Figure 11, p.11; text pp.11-12; Tables 6-7)
 
@@ -154,8 +154,8 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 
 - Rows of this case: `dataset/records/butyl-acetate-al-rabiah-2022.json` (11 evidence blocks, 5 evidence rows,
   4 paper rows, 6 plan rows), all drafts. Plan rows record in `informed_by` which rules helped (planning judgement only).
-- Register rows proposed, **awaiting the maintainer** (data/ISSUES_AND_ROUTES.md): `rxn-butanol-esterification-fixed-bed`
-  (possibly the same problem as `rxn-esterification-equilibrium-limited`: the maintainer decides),
+- Register rows (data/ISSUES_AND_ROUTES.md), **approved by the maintainer on 2026-12-01** (decision e):
+  `rxn-butanol-esterification-fixed-bed` (kept apart from `rxn-esterification-equilibrium-limited`),
   `sep-ester-from-close-boiling-acid-alcohol`, `sep-alcohol-water-azeotrope-heavy-solvent`,
   `plant-solvent-recycle-hot-bottoms`.
 - Rows of the same paper already in the base (al-rabiah-2022.*) were reused, not copied.
