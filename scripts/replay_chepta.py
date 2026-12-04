@@ -103,7 +103,7 @@ def main():
             man = json.loads(mf.read_text()) if mf.exists() else {"runs": []}
             man.update({"engine": f"chepta {version} (npm, Lab's pin; integrity {lock.get('integrity')})",
                         "chepta_tag_commit": TAG_COMMIT.get(version),
-                        "reporting_note": "a result's which.engine.commit / header commit is the caller's (Lab's) HEAD, not CHEPTA's; CHEPTA's version is the line above",
+                        "reporting_note": "on chepta 0.6.4 a result's which.engine.commit is null (on 0.6.3 it named the caller's, Lab's, HEAD); CHEPTA's version is which.engine.library and the engine line above (corrected 2026-12-04 after the AI review, finding 9)",
                         "node": subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip(),
                         "interface": "chepta request --time-ms N --summary --out RESULT <file> (command line)",
                         "runner": "scripts/replay_chepta.py", "runner_sha256": sha(__file__),

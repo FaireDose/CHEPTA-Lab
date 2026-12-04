@@ -30,22 +30,50 @@ No held-out evaluation material is in any file here.
   the methanol plant then solves in the workbench in about 25 s and the ethyl acetate plant in about 25 to 35 s
   (workbench/A-meohw, A-etacs). Recommendation: take the alternative; no Lab work waits for this.
 
-## L1. An SRK flash refuses one point of a vapour + two liquids region that it solves on both sides
+## L1. Equation-of-state flashes (SRK and PR) fail at scattered points inside a vapour + two liquids region
 
-- **Input:** [probes/results-chepta-0.6.4/vll-srk-340K-200kPa.request.json](probes/results-chepta-0.6.4/vll-srk-340K-200kPa.request.json):
-  water 40, n-hexane 40, nitrogen 20 kmol/h, SRK (classical rule), a flash at 340 K and 200 kPa.
-- **Outcome:** `not_converged`, `NO_CONVERGENCE`: "Flash drum FL: SRK flash at 340.00 K and 200.000 kPa: the feed is
-  not stable as one phase (tangent-plane distance -3.4733), but no stable split into two or three phases was found."
-  `error.details.z` is [0.6596, 0.3399, 0.0005] (water, n-hexane, nitrogen): not the feed, so the test that fails is
-  on a phase of an intermediate split.
-- **Evidence the answer exists:** the same feed on SRK gives vapour + liquid 1 + liquid 2 at 338 K (vapour 0.4389,
-  hexane-rich liquid 0.2188, water 0.3422) and at 342 K (0.5313, 0.1451, 0.3235), also at 320, 335 and 345 K and at
-  340 K and 500 kPa; the feed 30/50/20 at 340 K and 200 kPa also solves. PR at 340 K and 200 kPa gives vapour 0.4923,
-  liquid 1 0.1790, liquid 2 0.3287 (runs in probes/results-chepta-0.6.4/, all 0.03 to 0.04 s).
-- **Expected:** the three-phase answer, between those at 338 and 342 K, as release 0.6.4 states for SRK (#286,
+Rewritten 2026-12-04 after the AI review (dataset/reviews/replay-064-review.md, finding 1): the first version
+described one SRK point and offered PR as the alternative; a grid shows both methods failing.
+
+- **Reduced inputs (one flash each):**
+  [probes/results-chepta-0.6.4/vll-srk-340K-200kPa.request.json](probes/results-chepta-0.6.4/vll-srk-340K-200kPa.request.json)
+  (SRK, classical rule) and
+  [probes/results-chepta-0.6.4/vll-pr-339K-200kPa.request.json](probes/results-chepta-0.6.4/vll-pr-339K-200kPa.request.json)
+  (PR): water 40, n-hexane 40, nitrogen 20 kmol/h, a flash at the feed's T and P.
+- **Outcome:** `not_converged`, `NO_CONVERGENCE`. SRK at 340 K, 200 kPa: "Flash drum FL: SRK flash at 340.00 K and
+  200.000 kPa: the feed is not stable as one phase (tangent-plane distance -3.4733), but no stable split into two or
+  three phases was found." PR at 339 K, 200 kPa: the same message with tangent-plane distance -3.6778.
+  `error.details.z` is not the feed (SRK [0.6596, 0.3399, 0.0005], PR [0.6469, 0.3526, 0.0005]; water, n-hexane,
+  nitrogen): the test that fails is on a phase of an intermediate split.
+- **The grid** ([probes/grid/grid.json](probes/grid/grid.json), made by [probes/grid/vll_grid.py](probes/grid/vll_grid.py);
+  the reviewer's grid, rerun by Lab with the same counts): the same feed at T 336, 337, 338, 338.5, 339, 339.5, 339.9,
+  339.95, 340, 340.05, 340.1, 340.2, 340.5, 341, 341.5, 342 K and P 190, 198, 200, 202, 205, 210 kPa, 96 points per
+  method. **SRK fails at 28 of 96 points, PR at 32 of 96**, all with the message above; the failures are scattered,
+  with solved points between them (x failed, . solved; columns 190, 198, 200, 202, 205, 210 kPa):
+
+  | T, K | SRK | PR |   | T, K | SRK | PR |
+  |---|---|---|---|---|---|---|
+  | 336 | `......` | `x.....` |   | 340 | `.xx.xx` | `...x..` |
+  | 337 | `..x...` | `..x...` |   | 340.05 | `x.....` | `x.....` |
+  | 338 | `......` | `.x..x.` |   | 340.1 | `.xxxxx` | `xx..x.` |
+  | 338.5 | `xx.xx.` | `..x...` |   | 340.2 | `..x..x` | `x.....` |
+  | 339 | `xx....` | `x.x.x.` |   | 340.5 | `.x...x` | `x.x.x.` |
+  | 339.5 | `.x.x..` | `x.xx..` |   | 341 | `x.....` | `....x.` |
+  | 339.9 | `......` | `.xx...` |   | 341.5 | `..x...` | `xx...x` |
+  | 339.95 | `x.x...` | `.x..xx` |   | 342 | `....x.` | `.xxx..` |
+
+  Every one of the 132 solved points is vapour + liquid 1 + liquid 2, and the answers vary smoothly between
+  neighbours (for example SRK at 338 K: vapour 0.4389, hexane-rich liquid 0.2188, water 0.3422; at 342 K: 0.5313,
+  0.1451, 0.3235).
+- **Expected:** the three-phase answer at every point of the region, as release 0.6.4 states for PR and SRK (#286,
   decision 2026-12-02-06).
-- **Rule F:** a defect (one point inside a region the same code solves; same method), likely to be fixed.
-  Alternative today: PR, or a temperature a few K away. No Lab case uses SRK now. Recommendation: do not wait.
+- **Rule F:** a defect (the same code solves the neighbouring points, with both methods), likely fixable, but not a
+  small one: the failures are frequent (about 30 % of the points) and not confined to one method. **What Lab can do
+  meanwhile:** avoid relying on an equation-of-state three-phase flash in this kind of region; where one fails, retry
+  at a slightly different T or P (in the grid, solved points lie 0.05 to 0.5 K or 2 to 5 kPa from failed ones) and
+  check that the answer is continuous with its neighbours. PR is not a safe alternative. **Lab cases affected:** none
+  today. No stream of the 0.6.4 methanol plants (PR and PR + MHV1) has a second liquid, and the ethyl acetate plant
+  uses UNIQUAC, not an equation of state. Recommendation: do not wait; report to CHEPTA.
 
 ## Notes, not requests
 
