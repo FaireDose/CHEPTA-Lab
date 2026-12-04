@@ -158,3 +158,36 @@ for N, fsf, R, D in ((29, 14, 0.5, 100.9), (40, 25, 0.3, 100.9), (29, 14, 0.5, 1
 for N, fsf, R in ((50, 35, 0.3), (60, 45, 0.3), (40, 30, 0.3)):
     RUNS.append((f"b20-t102-paper5-N{N}-fs{fsf}-R{R}-D100.9", t102(N=N, fs_feed=fsf, fs_solv=4, extra={"reflux_ratio": R, "distillate_kmol_h": 100.9, "phases": "VLL"}),
                  f"T-102 on the paper's stream 5, {N} stages, solvent 440.3 on stage 4, feed {fsf}, reflux {R}, D 100.9, phases VLL"))
+
+# ---- b21: T-103 (solvent recovery) on CHEPTA's T-102 bottoms (run b20-t102-paper5-N40-fs30-R0.3-D100.9). One pressure,
+# 142 kPa (the bottoms', stream 13). Total condenser. Stages not printed: scanned. Specifications: the distillate = the
+# feed's non-solvent flow (all acid, butanol, ester, water up) and the reflux ratio (scanned).
+T102_BASE = "b20-t102-paper5-N40-fs30-R0.3-D100.9"
+
+
+def t103(N=12, fs=6, R=1.0, P=142.0, rid_in=T102_BASE, sid="11", extra=None):
+    def build():
+        F = M.outlet_feed(load(rid_in), sid, "F11")
+        D = round(sum(v for k, v in F["spec"]["flow_kmol_h"].items() if k != "bdo"), 4)
+        sp = {"mode": "rigorous", "stages": N, "feed_stage": fs, "P_kPa": P, "condenser": "total", "reflux_ratio": R, "distillate_kmol_h": D}
+        sp.update(extra or {})
+        return M.single({"id": "T103", "type": "column", "spec": sp}, [(F, "in")], ["distillate", "bottoms"])
+    return build
+
+
+for N, fs, R in ((8, 4, 0.5), (12, 6, 0.5), (12, 6, 1.0)):
+    RUNS.append((f"b21-t103-N{N}-fs{fs}-R{R}", t103(N, fs, R), f"T-103 on CHEPTA's T-102 bottoms, {N} stages, feed {fs}, 142 kPa, reflux {R}, D = non-solvent flow"))
+for N, fs, R in ((12, 6, 2.0), (12, 6, 3.0), (20, 8, 1.0), (20, 8, 2.0)):
+    RUNS.append((f"b21-t103-N{N}-fs{fs}-R{R}", t103(N, fs, R), f"T-103 on CHEPTA's T-102 bottoms, {N} stages, feed {fs}, 142 kPa, reflux {R}, D = non-solvent flow"))
+RUNS.append(("b22-t103-N20-fs8-R2-xbdo", t103(20, 8, 2.0, extra={"distillate_kmol_h": None}),
+             "placeholder"))
+RUNS.pop()
+def t103_purity(N=20, fs=8, R=2.0, x=0.9999):
+    def build():
+        r = t103(N, fs, R)()
+        sp = r["input"]["flowsheet"]["blocks"][1]["spec"]
+        sp.pop("distillate_kmol_h")
+        sp["specifications"] = [{"kind": "purity", "product": "bottoms", "component": "bdo", "value": x}]
+        return r
+    return build
+RUNS.append(("b22-t103-N20-fs8-R2-xbdo0.9999", t103_purity(), "T-103 20 stages, feed 8, reflux 2, bottoms bdo purity 0.9999 (outer loop on the distillate)"))

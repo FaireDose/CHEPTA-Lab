@@ -1,0 +1,75 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F11",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 42.168824414682625,
+       "acetic-acid": 41.799999999999976,
+       "n-butyl-acetate": 0.0014508557066172556,
+       "water": 0.83058597383953,
+       "bdo": 440.29913875577137
+      },
+      "T_K": 476.2540905047375,
+      "P_kPa": 142
+     }
+    },
+    {
+     "id": "T103",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 8,
+      "feed_stage": 4,
+      "P_kPa": 142.0,
+      "condenser": "total",
+      "reflux_ratio": 0.5,
+      "distillate_kmol_h": 84.8009
+     }
+    },
+    {
+     "id": "P0",
+     "type": "product"
+    },
+    {
+     "id": "P1",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "in0",
+     "from": "F11.out",
+     "to": "T103.in"
+    },
+    {
+     "id": "out-distillate",
+     "from": "T103.distillate",
+     "to": "P0.in"
+    },
+    {
+     "id": "out-bottoms",
+     "from": "T103.bottoms",
+     "to": "P1.in"
+    }
+   ]
+  }
+ }
+}
