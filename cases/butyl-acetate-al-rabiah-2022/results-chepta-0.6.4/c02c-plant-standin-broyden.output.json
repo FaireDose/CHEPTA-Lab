@@ -1,0 +1,502 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "not_converged",
+  "error": {
+    "code": "NO_CONVERGENCE",
+    "message": "The loop through M101, V101, P101, R101, P102, T101SPLIT, T101TOP, VLV5, T102, T103, E102 did not converge: at iteration 76, Column T103: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 524 ms: the residual fell only from 0.327 to 0.03735 in 4 iterations); Newton from the bubble-point start, steps of at most 20 K (12 iterations, 2832 ms: the residual fell only from 1.548 to 1.533 in 12 iterations); continuation in the relative volatilities (stopped at 77.2 % of the way, after 17 steps, 11063 ms); Newton resumed from where the bubble-point start stopped, without the early stop (62 iterations in all, 11883 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 79.57 % of the way, after 16 steps, 13880 ms). Last residuals: material 65.47 mol/s, equilibrium 0.01486, energy 1381000 W, specifications 0.0008217. This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (on an accelerated guess, broyden, 14 % of the tear flows beyond the last pass's result; the last pass changed the tears by 3.20e-2. Check the specifications and the start values of the loop first; direct substitution, which never extrapolates, shows whether the guess was the cause). In the last accepted pass the tear streams together gained 0.332 kmol/h of Acetic acid (nearly steady for 36 accepted passes in a row): material that keeps accumulating or draining means the products and purges, as specified, do not take what the loop receives (a product given by its flow, a feed in excess of what reacts, a component with no way out); look at the specifications first. What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear streams (12, 14) close to the answer, another tear stream, another convergence method, or more iterations.",
+    "where": [],
+    "details": {
+      "loop": [
+        "M101",
+        "E102",
+        "T103",
+        "T102",
+        "VLV5",
+        "T101TOP",
+        "T101SPLIT",
+        "P102",
+        "R101",
+        "P101",
+        "V101"
+      ],
+      "tears": [
+        "12",
+        "14"
+      ],
+      "history": [
+        0.006631589301427638,
+        0.008368259773322806,
+        0.013540807680183897,
+        0.005225069555724284,
+        0.0018282889039595192,
+        0.0006088091659279958,
+        0.0001764953470053345,
+        0.00008468735233349936,
+        0.00011415225479668405,
+        0.00011843550797455139,
+        0.00014385430243509724,
+        0.0006318547447162742,
+        0.000968636973166837,
+        0.0034206522218109318,
+        0.004007400063050004,
+        0.007227546943416484,
+        0.007285828469631874,
+        0.0006114756052319945,
+        0.0008799837724509145,
+        0.0010810132709227047,
+        0.0012439529100304872,
+        0.0013824131085796386,
+        0.001503564026142372,
+        0.0016116886628377797,
+        0.0017095666031035552,
+        0.0017991172224697644,
+        0.036184760065540236,
+        0.0029408709097480824,
+        0.0063896447429852765,
+        0.010275948087536336,
+        0.014541228185506117,
+        0.016735509391865452,
+        0.018081023067502294,
+        0.025808229091036652,
+        0.030171255650017617,
+        0.03173725799892995,
+        0.02527659017265963,
+        0.012559050627039933,
+        0.020424295791285154,
+        0.004763857618005255,
+        0.04877131157641067,
+        0.019117155424537433,
+        0.013928486891336852,
+        0.031570398188429535,
+        0.032021330569282504
+      ],
+      "safeguards": [
+        {
+          "iteration": 2,
+          "action": "bounded",
+          "fraction": 0.12200438935754236,
+          "reason": "the Broyden step would make 4 component flows negative (acetic-acid in 12: -67.2 kmol/h, the pass gave 43.1; water in 12: -8.03 kmol/h, the pass gave 1.13; bdo in 12: -0.0466 kmol/h, the pass gave 0.0678; n-butyl-acetate in 12: -0.00172 kmol/h, the pass gave 0.00151); the step beyond the pass's result was shortened to 0.122 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "acetic-acid",
+              "step_kmol_h": -67.16843843611406,
+              "pass_kmol_h": 43.084749727403675,
+              "bounded_kmol_h": 29.633376830791477
+            },
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.0017235988786096033,
+              "pass_kmol_h": 0.0015108334788217082,
+              "bounded_kmol_h": 0.0011162185341350248
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -8.030844385080155,
+              "pass_kmol_h": 1.1288055529473728,
+              "bounded_kmol_h": 0.01128805552947365
+            },
+            {
+              "tear": "12",
+              "component": "bdo",
+              "step_kmol_h": -0.04656118700415632,
+              "pass_kmol_h": 0.0677593752057374,
+              "bounded_kmol_h": 0.05381176482230838
+            }
+          ]
+        },
+        {
+          "iteration": 3,
+          "action": "bounded",
+          "fraction": 0.5912918412178106,
+          "reason": "the Broyden step would make 1 component flow negative (acetic-acid in 14: -0.0437 kmol/h, the pass gave 0.0648); the step beyond the pass's result was shortened to 0.591 of its length",
+          "negative": [
+            {
+              "tear": "14",
+              "component": "acetic-acid",
+              "step_kmol_h": -0.0437120446854299,
+              "pass_kmol_h": 0.06482580006486098,
+              "bounded_kmol_h": 0.000648258000648605
+            }
+          ]
+        },
+        {
+          "iteration": 26,
+          "action": "Jacobian (10 passes)",
+          "reason": "the change has not halved in 8 iterations (best 8.47e-5)"
+        },
+        {
+          "iteration": 26,
+          "action": "bounded",
+          "fraction": 0.0616324302397878,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -43.5 kmol/h, the pass gave 2.89; n-butyl-acetate in 12: -0.00895 kmol/h, the pass gave 0.0028); the step beyond the pass's result was shortened to 0.0616 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.008945632770594316,
+              "pass_kmol_h": 0.0027982751760325833,
+              "bounded_kmol_h": 0.0020744695887696114
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -43.51873396164303,
+              "pass_kmol_h": 2.889120023556644,
+              "bounded_kmol_h": 0.028891200235566572
+            }
+          ]
+        },
+        {
+          "iteration": 27,
+          "action": "bounded",
+          "fraction": 0.002163004466633317,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -32.4 kmol/h, the pass gave 0.0709; n-butyl-acetate in 12: -0.0132 kmol/h, the pass gave 0.00149); the step beyond the pass's result was shortened to 0.00216 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.013201546943610578,
+              "pass_kmol_h": 0.0014877937778621688,
+              "bounded_kmol_h": 0.0014560206682697246
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -32.37772488003337,
+              "pass_kmol_h": 0.0708954653972274,
+              "bounded_kmol_h": 0.0007089546539722769
+            }
+          ]
+        },
+        {
+          "iteration": 28,
+          "action": "bounded",
+          "fraction": 0.0013961082558408755,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -24.3 kmol/h, the pass gave 0.0343; n-butyl-acetate in 12: -0.00675 kmol/h, the pass gave 0.00134); the step beyond the pass's result was shortened to 0.0014 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.006754654793839179,
+              "pass_kmol_h": 0.001337400700184501,
+              "bounded_kmol_h": 0.001326103314702572
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -24.296723031720347,
+              "pass_kmol_h": 0.03431187748474118,
+              "bounded_kmol_h": 0.0003431187748474118
+            }
+          ]
+        },
+        {
+          "iteration": 29,
+          "action": "bounded",
+          "fraction": 0.0011640235349054471,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -20.1 kmol/h, the pass gave 0.0237; n-butyl-acetate in 12: -0.00775 kmol/h, the pass gave 0.00126); the step beyond the pass's result was shortened to 0.00116 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.007747076985589397,
+              "pass_kmol_h": 0.0012642550438722593,
+              "bounded_kmol_h": 0.0012537656413091187
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -20.113621742932704,
+              "pass_kmol_h": 0.023677060339830833,
+              "bounded_kmol_h": 0.00023677060339830774
+            }
+          ]
+        },
+        {
+          "iteration": 30,
+          "action": "bounded",
+          "fraction": 0.0010377122161406033,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -17.1 kmol/h, the pass gave 0.0179; n-butyl-acetate in 12: -0.00731 kmol/h, the pass gave 0.00121); the step beyond the pass's result was shortened to 0.00104 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.007307862175199346,
+              "pass_kmol_h": 0.0012115776830938954,
+              "bounded_kmol_h": 0.0012027369562782693
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -17.08542913552102,
+              "pass_kmol_h": 0.01792763864804685,
+              "bounded_kmol_h": 0.0001792763864804682
+            }
+          ]
+        },
+        {
+          "iteration": 31,
+          "action": "bounded",
+          "fraction": 0.0009270780499099895,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -15.3 kmol/h, the pass gave 0.0144; n-butyl-acetate in 12: -0.00696 kmol/h, the pass gave 0.00117); the step beyond the pass's result was shortened to 0.000927 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.006962500656343514,
+              "pass_kmol_h": 0.0011707826801776833,
+              "bounded_kmol_h": 0.0011632424917226959
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -15.318242330382473,
+              "pass_kmol_h": 0.014358098288344657,
+              "bounded_kmol_h": 0.0001435809828834473
+            }
+          ]
+        },
+        {
+          "iteration": 32,
+          "action": "bounded",
+          "fraction": 0.0008428383356581767,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -14 kmol/h, the pass gave 0.0119; n-butyl-acetate in 12: -0.00658 kmol/h, the pass gave 0.00114); the step beyond the pass's result was shortened to 0.000843 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.0065775567426654465,
+              "pass_kmol_h": 0.0011374866207233727,
+              "bounded_kmol_h": 0.0011309840864154434
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -13.990061591705759,
+              "pass_kmol_h": 0.011920613512890801,
+              "bounded_kmol_h": 0.00011920613512890824
+            }
+          ]
+        },
+        {
+          "iteration": 33,
+          "action": "bounded",
+          "fraction": 0.0007767037339618193,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -12.9 kmol/h, the pass gave 0.0101; n-butyl-acetate in 12: -0.0062 kmol/h, the pass gave 0.00111); the step beyond the pass's result was shortened to 0.000777 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.0062018109186469305,
+              "pass_kmol_h": 0.0011093538075727055,
+              "bounded_kmol_h": 0.0011036751986302409
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -12.925225690472587,
+              "pass_kmol_h": 0.01014843776322613,
+              "bounded_kmol_h": 0.00010148437763226117
+            }
+          ]
+        },
+        {
+          "iteration": 34,
+          "action": "bounded",
+          "fraction": 0.0007239311125149245,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -12 kmol/h, the pass gave 0.0088; n-butyl-acetate in 12: -0.00584 kmol/h, the pass gave 0.00108); the step beyond the pass's result was shortened to 0.000724 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.0058413935121147805,
+              "pass_kmol_h": 0.0010849894082645664,
+              "bounded_kmol_h": 0.0010799751841713118
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -12.026762654094595,
+              "pass_kmol_h": 0.00880092821604672,
+              "bounded_kmol_h": 0.00008800928216046687
+            }
+          ]
+        },
+        {
+          "iteration": 35,
+          "action": "bounded",
+          "fraction": 0.0006810269699500257,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -11.2 kmol/h, the pass gave 0.00774; n-butyl-acetate in 12: -0.0055 kmol/h, the pass gave 0.00106); the step beyond the pass's result was shortened to 0.000681 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.005500110286938323,
+              "pass_kmol_h": 0.0010635023713331249,
+              "bounded_kmol_h": 0.0010590323740925366
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -11.246238663052326,
+              "pass_kmol_h": 0.007741680942978051,
+              "bounded_kmol_h": 0.00007741680942978044
+            }
+          ]
+        },
+        {
+          "iteration": 46,
+          "action": "Jacobian (10 passes)",
+          "reason": "the change has not halved in 8 iterations (best 6.11e-4)"
+        },
+        {
+          "iteration": 47,
+          "action": "rejected",
+          "reason": "the change grew from 1.80e-3 to 3.62e-2",
+          "limit": 0.1499451402136671
+        },
+        {
+          "iteration": 53,
+          "action": "bounded",
+          "fraction": 0.1455081207383251,
+          "reason": "the Broyden step would make 2 component flows negative (acetic-acid in 12: -7.09 kmol/h, the pass gave 1.35; acetic-acid in 14: -0.0102 kmol/h, the pass gave 0.00176); the step beyond the pass's result was shortened to 0.146 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "acetic-acid",
+              "step_kmol_h": -7.091707444999614,
+              "pass_kmol_h": 1.3502246619945555,
+              "bounded_kmol_h": 0.12185498570530484
+            },
+            {
+              "tear": "14",
+              "component": "acetic-acid",
+              "step_kmol_h": -0.010193615606816388,
+              "pass_kmol_h": 0.0017563861617870121,
+              "bounded_kmol_h": 0.000017563861617870104
+            }
+          ]
+        },
+        {
+          "iteration": 64,
+          "action": "Jacobian (10 passes)",
+          "reason": "the change has not halved in 8 iterations (best 1.80e-3)"
+        },
+        {
+          "iteration": 65,
+          "action": "bounded",
+          "fraction": 0.7891502651242878,
+          "reason": "the Broyden step would make 1 component flow negative (water in 12: -1.3 kmol/h, the pass gave 5.11); the step beyond the pass's result was shortened to 0.789 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -1.3014211060035734,
+              "pass_kmol_h": 5.113359056593191,
+              "bounded_kmol_h": 0.05113359056593225
+            }
+          ]
+        },
+        {
+          "iteration": 68,
+          "action": "bounded",
+          "fraction": 0.39083112709856627,
+          "reason": "the Broyden step would make 1 component flow negative (water in 12: -10 kmol/h, the pass gave 6.55); the step beyond the pass's result was shortened to 0.391 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -10.037220653554048,
+              "pass_kmol_h": 6.547166313846323,
+              "bounded_kmol_h": 0.06547166313846287
+            }
+          ]
+        },
+        {
+          "iteration": 69,
+          "action": "bounded",
+          "fraction": 0.0027420707234171336,
+          "reason": "the Broyden step would make 2 component flows negative (water in 12: -23.4 kmol/h, the pass gave 0.0651; n-butyl-acetate in 12: -0.00285 kmol/h, the pass gave 0.00122); the step beyond the pass's result was shortened to 0.00274 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "n-butyl-acetate",
+              "step_kmol_h": -0.0028452429228039084,
+              "pass_kmol_h": 0.0012172156979804321,
+              "bounded_kmol_h": 0.0012060761491312858
+            },
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -23.4227360283181,
+              "pass_kmol_h": 0.06505574361164282,
+              "bounded_kmol_h": 0.0006505574361164307
+            }
+          ]
+        },
+        {
+          "iteration": 71,
+          "action": "rejected",
+          "reason": "the change grew from 4.76e-3 to 4.88e-2",
+          "limit": 0.07027355924388098
+        },
+        {
+          "iteration": 73,
+          "action": "bounded",
+          "fraction": 0.9073758581516832,
+          "reason": "the Broyden step would make 1 component flow negative (water in 12: -1.35 kmol/h, the pass gave 14.9); the step beyond the pass's result was shortened to 0.907 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "water",
+              "step_kmol_h": -1.353163862042221,
+              "pass_kmol_h": 14.860405119783033,
+              "bounded_kmol_h": 0.1486040511978306
+            }
+          ]
+        }
+      ],
+      "negligibleNegative": {
+        "passes": 18,
+        "largest_kmol_h": 0.00031160359257792307
+      },
+      "cause": "Column T103: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 524 ms: the residual fell only from 0.327 to 0.03735 in 4 iterations); Newton from the bubble-point start, steps of at most 20 K (12 iterations, 2832 ms: the residual fell only from 1.548 to 1.533 in 12 iterations); continuation in the relative volatilities (stopped at 77.2 % of the way, after 17 steps, 11063 ms); Newton resumed from where the bubble-point start stopped, without the early stop (62 iterations in all, 11883 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 79.57 % of the way, after 16 steps, 13880 ms). Last residuals: material 65.47 mol/s, equilibrium 0.01486, energy 1381000 W, specifications 0.0008217. This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage.",
+      "netChange_kmol_h": {
+        "1-butanol": -0.029015106840598603,
+        "acetic-acid": 0.3318414083510706,
+        "n-butyl-acetate": -0.000018837592664269033,
+        "water": 0.01606969624822606,
+        "bdo": 0.03268848974829308
+      },
+      "warnings": [
+        {
+          "iteration": 68,
+          "components": [
+            "acetic-acid"
+          ],
+          "netChange_kmol_h": {
+            "acetic-acid": 0.7149138012886926
+          },
+          "message": "The loop through M101, V101, P101, R101, P102, T101SPLIT, T101TOP, VLV5, T102, T103, E102 has, for 30 passes in a row (to iteration 68), gained 0.715 kmol/h of Acetic acid per pass, nearly steady (the net change summed over the tear streams 12, 14, falling by less than 5.000000000000004 % in 30 passes). A steady gain or loss means the products and purges, as specified, do not take what the loop receives: check the specifications (a product given by its flow, a feed in excess of what reacts, a component with no way out). A loop that only fills very slowly looks the same; the iteration goes on."
+        }
+      ]
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "c5ce464135e6ec82"
+  },
+  "run": {
+    "id": "run-mx9aonn6-1",
+    "input_hash": "c5ce464135e6ec82",
+    "limits": {
+      "time_ms": 3000000
+    },
+    "status": "failed",
+    "elapsed_ms": 1625614.709828
+  }
+}
