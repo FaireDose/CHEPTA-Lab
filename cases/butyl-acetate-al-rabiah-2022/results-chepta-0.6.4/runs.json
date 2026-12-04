@@ -7046,5 +7046,207 @@
   "output_file": "d01-kinetic-pfr-molL-min.output.json",
   "request_sha256": "cc609afe88bb6e9420ddd0a3e815432b94ba2be2a5171c4490a29d27e5be0ebf",
   "output_sha256": "82d4f6b5e2357a055f8a42e49eb6485778a34dc03c60c49b1c0e5fd4d6180b52"
+ },
+ {
+  "id": "c01d-solvent-loop-B439.95",
+  "note": "solvent loop, T-103 bottoms 439.95 kmol/h (not the distillate), make-up 0.07, direct substitution, tol 1e-5, guess from c01b",
+  "started_at": "2026-12-04T18:02:20+00:00",
+  "exit_code": 0,
+  "outcome": "ok",
+  "error_code": null,
+  "error_message": "",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 32941.214884,
+  "timing": {
+   "total_s": 32.864,
+   "blocks": {
+    "F8": {
+     "calls": 1,
+     "s": 0.007
+    },
+    "F5": {
+     "calls": 1,
+     "s": 0.008
+    },
+    "VLV5": {
+     "calls": 1,
+     "s": 0.033
+    },
+    "M101": {
+     "calls": 1,
+     "s": 0.002
+    },
+    "T102": {
+     "calls": 1,
+     "s": 21.289
+    },
+    "T103": {
+     "calls": 1,
+     "s": 11.513
+    },
+    "E102": {
+     "calls": 1,
+     "s": 0.001
+    },
+    "P12": {
+     "calls": 1,
+     "s": 0
+    },
+    "P10": {
+     "calls": 1,
+     "s": 0
+    }
+   },
+   "loops": [
+    {
+     "blocks": [
+      "M101",
+      "T102",
+      "T103",
+      "E102"
+     ],
+     "tears": [
+      "14"
+     ],
+     "passes": [
+      {
+       "iteration": 1,
+       "s": 32.807,
+       "slowest": {
+        "block": "T102",
+        "s": 21.289
+       }
+      }
+     ]
+    }
+   ],
+   "columnRestart": "previous"
+  },
+  "wall_s": 33.25,
+  "request_file": "c01d-solvent-loop-B439.95.request.json",
+  "output_file": "c01d-solvent-loop-B439.95.output.json",
+  "request_sha256": "5563f717676cef7dc2498c6f25d993b843dd5185b30a7006783aea6378405059",
+  "output_sha256": "99237c93e9c469be334c63d72ee1fbd375ea736174234b0b2e6b8d16855084b6"
+ },
+ {
+  "id": "c02b-plant-standin",
+  "note": "WHOLE PLANT, both loops closed (tears 12, 14), T-101 STAND-IN (Table 7 splits, not a reproduction), T-103 bottoms 439.95, make-up 0.07, direct, tol 1e-5, guesses from c01d",
+  "started_at": "2026-12-04T18:03:17+00:00",
+  "exit_code": 5,
+  "outcome": "not_converged",
+  "error_code": "NO_CONVERGENCE",
+  "error_message": "The loop through M101, V101, P101, R101, P102, T101SPLIT, T101TOP, VLV5, T102, T103, E102 did not converge in 80 iterations: the tear streams still change by 1.22e-3 (relative) per iteration; the tolerance is 0.00001. In the last accepted pass the tear streams together lost 0.0088 kmol/h of Water (nearly steady for 77 accepted passes in a row): material that keeps accumulating or draining means the products and purges, as specified, do not take what the loop receives (a product given by its flow, a feed in excess of what reacts, a component with no way out); look at the specifications first. What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear streams (12, 14) close to the answer, another tear stream, another convergence method, or more iterations.",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 144316.987957,
+  "timing": null,
+  "wall_s": 144.62,
+  "request_file": "c02b-plant-standin.request.json",
+  "output_file": "c02b-plant-standin.output.json",
+  "request_sha256": "6182571bae4aae50807f76be3858534e99e87cf39da4ae4748c50c5021ab8248",
+  "output_sha256": "f6ec6fe664cba184657c9e9d75f7d39f721ffac8a18de52035b914228f9684ea"
+ },
+ {
+  "id": "d02-hot-solvent-loop",
+  "note": "VARIANT b: the solvent loop of c01d with the solvent at 507.0 K (E-102 to 507 K; stream 9 as printed), guess from c01d",
+  "started_at": "2026-12-04T18:03:24+00:00",
+  "exit_code": 5,
+  "outcome": "not_converged",
+  "error_code": "NO_CONVERGENCE",
+  "error_message": "The loop through M101, T102, T103, E102 did not converge: at iteration 2, Column T102: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 1091 ms: the residual fell only from 3.306 to 2.136 in 4 iterations); Newton from the bubble-point start, steps of at most 20 K (5 iterations, 4847 ms: the residual stopped falling); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 5968 ms); Newton resumed from where the bubble-point start stopped, without the early stop (9 iterations in all, 4053 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 0 % of the way, after 1 steps, 4027 ms). Last residuals: material 10.38 mol/s, equilibrium 0.1017, energy 262100 W, specifications 0.06742. By constant molar overflow the boil-up would be -2.754 mol/s (the vapour above the feed, 36.44, is less than the feed's own vapour, 39.19): these specifications may have no column. Take a larger distillate or a larger reflux ratio (or a feed with less vapour). This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (The same column with one liquid on each stage, phases \"VL\", as a start: not converged either.). What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear stream (14) close to the answer, anot",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 149286.683252,
+  "timing": null,
+  "wall_s": 149.59,
+  "request_file": "d02-hot-solvent-loop.request.json",
+  "output_file": "d02-hot-solvent-loop.output.json",
+  "request_sha256": "71cc4c939c2ee3089c4918441ac119bf429e7fc04d0d9a6c5178cf3bcb4faeb5",
+  "output_sha256": "5d175de07b1d3cc0880820e8d3a2dc6bebc70b914e5c40bf6fd7938466b78d0d"
+ },
+ {
+  "id": "d03-t102-hot-R0.3",
+  "note": "VARIANT b: T-102 alone, solvent 440.3 at 507 K, 40 stages, solvent 4, feed 30, reflux 0.3, D 100.9, VLL",
+  "started_at": "2026-12-04T18:16:16+00:00",
+  "exit_code": 5,
+  "outcome": "not_converged",
+  "error_code": "NO_CONVERGENCE",
+  "error_message": "Column T102: the rigorous column did not converge. Tried: Newton from the bubble-point start, steps of at most 20 K (5 iterations, 5021 ms: the residual stopped falling); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 5931 ms); Newton resumed from where the bubble-point start stopped, without the early stop (9 iterations in all, 4169 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 0 % of the way, after 1 steps, 3425 ms). Last residuals: material 10.4 mol/s, equilibrium 0.1018, energy 262100 W, specifications 0.06759. By constant molar overflow the boil-up would be -2.753 mol/s (the vapour above the feed, 36.44, is less than the feed's own vapour, 39.19): these specifications may have no column. Take a larger distillate or a larger reflux ratio (or a feed with less vapour). This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (The same column with one liquid on each stage, phases \"VL\", as a start: not converged either.)",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 34510.874182,
+  "timing": null,
+  "wall_s": 34.81,
+  "request_file": "d03-t102-hot-R0.3.request.json",
+  "output_file": "d03-t102-hot-R0.3.output.json",
+  "request_sha256": "7267a3bc5b9982491920c36a991a0260c47e1c2baabea0ec46913154a889a2c2",
+  "output_sha256": "ec11851e18d17418305ecb8ab9d2552335890d9b91d3b599378714fbd125928d"
+ },
+ {
+  "id": "d03-t102-hot-R1.0",
+  "note": "VARIANT b: T-102 alone, solvent 440.3 at 507 K, 40 stages, solvent 4, feed 30, reflux 1.0, D 100.9, VLL",
+  "started_at": "2026-12-04T18:16:51+00:00",
+  "exit_code": 5,
+  "outcome": "not_converged",
+  "error_code": "NO_CONVERGENCE",
+  "error_message": "Column T102: the rigorous column did not converge. Tried: Newton from the bubble-point start, steps of at most 20 K (12 iterations, 5928 ms: the residual fell only from 1.396 to 1.3 in 12 iterations); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 10213 ms); Newton resumed from where the bubble-point start stopped, without the early stop (100 iterations in all, 53880 ms: 88 iterations were not enough); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 87.07 % of the way, after 17 steps, 223238 ms). Last residuals: material 5.988 mol/s, equilibrium 0.2149, energy 2145000 W, specifications 0.003863. Two liquids are allowed on the stages (phases \"VLL\"); on the last iterate stage 1 held two liquids. Newton converges slowly where a stage's liquid sits at the edge of the two-liquid region. This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (The same column with one liquid on each stage, phases \"VL\", as a start: not converged either.)",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 525522.238918,
+  "timing": null,
+  "wall_s": 525.84,
+  "request_file": "d03-t102-hot-R1.0.request.json",
+  "output_file": "d03-t102-hot-R1.0.output.json",
+  "request_sha256": "f357d8cd8f8a21387b7e3aa9845c858e9d3f01a8961b6a665ddd42331174e700",
+  "output_sha256": "a97a8abc49467ead6928b9f789fb7fe2524c13b0de8e956f0a610d8f25d64fcf"
+ },
+ {
+  "id": "d03-t102-hot-R2.0",
+  "note": "VARIANT b: T-102 alone, solvent 440.3 at 507 K, 40 stages, solvent 4, feed 30, reflux 2.0, D 100.9, VLL",
+  "started_at": "2026-12-04T18:25:37+00:00",
+  "exit_code": 0,
+  "outcome": "ok",
+  "error_code": null,
+  "error_message": "",
+  "chepta_version": "0.6.4",
+  "chepta_commit": "53769a545f3960a5b9a390d2559c931db3257468",
+  "elapsed_ms": 34120.648855,
+  "timing": {
+   "total_s": 34.048,
+   "blocks": {
+    "F9": {
+     "calls": 1,
+     "s": 0.008
+    },
+    "F5": {
+     "calls": 1,
+     "s": 0.007
+    },
+    "VLV5": {
+     "calls": 1,
+     "s": 0.035
+    },
+    "T102": {
+     "calls": 1,
+     "s": 33.99
+    },
+    "P11": {
+     "calls": 1,
+     "s": 0
+    },
+    "P10": {
+     "calls": 1,
+     "s": 0
+    }
+   },
+   "loops": [],
+   "columnRestart": "previous"
+  },
+  "wall_s": 34.41,
+  "request_file": "d03-t102-hot-R2.0.request.json",
+  "output_file": "d03-t102-hot-R2.0.output.json",
+  "request_sha256": "caedd6fd55ac80821a7784c7ae9b815648e3278a928081b1b72353c4cfdf9eb1",
+  "output_sha256": "9d13871dc445096d8da6af913de81cf91e4509f1638c17510cd8805325965193"
  }
 ]

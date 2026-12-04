@@ -1,0 +1,76 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "1-butanol",
+        "acetic-acid",
+        "n-butyl-acetate",
+        "water",
+        "bdo"
+      ],
+      "thermo": {
+        "model": "NRTL",
+        "sets": {
+          "1-butanol+water": "fitted-lladosa2008"
+        }
+      },
+      "blocks": [
+        {
+          "id": "D",
+          "type": "flash",
+          "spec": {
+            "P_kPa": 101.325,
+            "VF": 0.0001
+          }
+        },
+        {
+          "id": "BoundaryFeed1",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "1-butanol": 0.235,
+              "water": 0.765
+            },
+            "T_K": 350,
+            "P_kPa": 101.325
+          }
+        },
+        {
+          "id": "BoundaryProduct1",
+          "type": "product"
+        },
+        {
+          "id": "BoundaryProduct2",
+          "type": "product"
+        },
+        {
+          "id": "BoundaryProduct3",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "in0",
+          "from": "BoundaryFeed1.out",
+          "to": "D.in"
+        },
+        {
+          "id": "out-vapour",
+          "from": "D.vapour",
+          "to": "BoundaryProduct1.in"
+        },
+        {
+          "id": "out-liquid",
+          "from": "D.liquid",
+          "to": "BoundaryProduct2.in"
+        },
+        {
+          "id": "out-liquid2",
+          "from": "D.liquid2",
+          "to": "BoundaryProduct3.in"
+        }
+      ]
+    }
+  }
+}

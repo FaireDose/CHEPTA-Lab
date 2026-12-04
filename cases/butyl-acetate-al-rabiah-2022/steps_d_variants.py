@@ -48,5 +48,22 @@ def pfr_run(scale, rid_in="b01-reactor-section"):
 # basis 2: C mol/L, r mol/(L min): r[mol/m3/s] = 1000/60 kf (C/1000)(C/1000) = kf C C / 60000
 RUNS = [("d01-kinetic-pfr-kmolm3-s", pfr_run("1/1000"), "VARIANT d: kinetic PFR, 41 m3 (2.5 m x 4.570 m), 363 K, Eqs. 13-15, basis kmol/m3 and kmol/(m3 s) (assumed)"),
         ("d01-kinetic-pfr-molL-min", pfr_run("1/60000"), "VARIANT d: kinetic PFR, as d01 with basis mol/L and mol/(L min) (assumed)")]
-RUNS.append(("d02-hot-solvent-loop", lambda: C.solvent_loop({"14": C.guess_from("c01-solvent-loop-g14", "14"), "12": C.guess_from("c01-solvent-loop-g14", "12")}, T_solv=507.0),
-             "VARIANT b: solvent loop with the solvent at 507.0 K (stream 9 as printed), guesses from c01"))
+
+
+def hot_loop():
+    C.T103_B = 439.95
+    try:
+        return C.solvent_loop({"14": C.guess_from("c01d-solvent-loop-B439.95", "14")}, T_solv=507.0, makeup=0.07,
+                              solver={"method": "direct", "tolerance": 1e-5, "maxIterations": 80})
+    finally:
+        C.T103_B = None
+
+
+RUNS.append(("d02-hot-solvent-loop", hot_loop,
+             "VARIANT b: the solvent loop of c01d with the solvent at 507.0 K (E-102 to 507 K; stream 9 as printed), guess from c01d"))
+
+# d03: T-102 alone with the hot solvent (507 K) on the paper's stream 5, to find a setting before the loop (d02 failed)
+import steps_b_build as B
+for R, D in ((0.3, 100.9), (1.0, 100.9), (2.0, 100.9)):
+    RUNS.append((f"d03-t102-hot-R{R}", B.t102(N=40, fs_feed=30, fs_solv=4, T_solv=507.0, extra={"reflux_ratio": R, "distillate_kmol_h": D, "phases": "VLL"}),
+                 f"VARIANT b: T-102 alone, solvent 440.3 at 507 K, 40 stages, solvent 4, feed 30, reflux {R}, D {D}, VLL"))

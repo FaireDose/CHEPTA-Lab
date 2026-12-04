@@ -81,14 +81,14 @@ def solvent_loop(g=None, T_solv=303.2, makeup=None, solver=None):
     return M.req(M.doc(b, s, design_specs=None if makeup is not None else ds, solver=solver))
 
 
-def plant(g=None, T_solv=303.2):
+def plant(g=None, T_solv=303.2, makeup=None, solver=None):
     """The whole plant with both loops closed (tears 12 and 14) and the T-101 STAND-IN (Table 7 splits)."""
     g = g or {}
     b = [M.paper_feed("F1", "1"), M.paper_feed("F2", "2"),
          {"id": "V101", "type": "flash", "spec": {"T_K": 298.2, "P_kPa": 111.0}},
          {"id": "P101", "type": "pump", "spec": {"P_kPa": 284.0}},
          M.reactor(), {"id": "P102", "type": "pump", "spec": {"P_kPa": 304.0}},
-         {"id": "T101SPLIT", "type": "separator", "spec": {"fractions": {c: [f, "rest"] for c, f in SPLIT5.items()}}},
+         {"id": "T101SPLIT", "type": "separator", "spec": {"fractions": dict({c: [f, "rest"] for c, f in SPLIT5.items()}, bdo=[0.0, "rest"])}},
          {"id": "T101TOP", "type": "heater", "spec": {"T_K": 411.1, "P_kPa": 284.0}},
          {"id": "T101BOT", "type": "heater", "spec": {"T_K": 444.9, "P_kPa": 324.0}},
          {"id": "VLV6", "type": "valve", "spec": {"P_kPa": 132.0}},
@@ -101,8 +101,8 @@ def plant(g=None, T_solv=303.2):
          M.st("5s", "T101SPLIT.out", "T101TOP.in"), M.st("6s", "T101SPLIT.out", "T101BOT.in"),
          M.st("5", "T101TOP.out", "VLV5.in"), M.st("6", "T101BOT.out", "VLV6.in"), M.st("6v", "VLV6.out", "E101.in"),
          M.st("7", "E101.out", "P7.in")]
-    ds = solvent_section(b, s, g, T_solv=T_solv)
-    return M.req(M.doc(b, s, reactions=M.reactions(), design_specs=ds))
+    ds = solvent_section(b, s, g, T_solv=T_solv, makeup_guess=makeup if makeup is not None else 0.5)
+    return M.req(M.doc(b, s, reactions=M.reactions(), design_specs=None if makeup is not None else ds, solver=solver))
 
 
 RUNS = [("c01-solvent-loop", solvent_loop(), "solvent loop closed (tear 14, no guess), paper's stream 5 fixed, make-up varied to 440.3 kmol/h bdo in 9")]
@@ -129,3 +129,20 @@ def _c01d():
     finally:
         T103_B = None
 RUNS.append(("c01d-solvent-loop-B439.95", _c01d, "solvent loop, T-103 bottoms 439.95 kmol/h (not the distillate), make-up 0.07, direct substitution, tol 1e-5, guess from c01b"))
+
+
+# c02b: the whole plant with the c01d settings (T-103 bottoms 439.95, make-up 0.07, direct substitution, tol 1e-5),
+# tears 12 and 14 guessed from c01d; T-101 STAND-IN (Table 7 splits; bdo to the bottoms)
+def _c02b(T_solv=303.2, rid_g="c01d-solvent-loop-B439.95", solver=None):
+    global T103_B
+    T103_B = 439.95
+    try:
+        return plant({"14": guess_from(rid_g, "14"), "12": guess_from(rid_g, "12")}, T_solv=T_solv, makeup=0.07,
+                     solver=solver or {"method": "direct", "tolerance": 1e-5, "maxIterations": 80})
+    finally:
+        T103_B = None
+RUNS.append(("c02b-plant-standin", _c02b, "WHOLE PLANT, both loops closed (tears 12, 14), T-101 STAND-IN (Table 7 splits, not a reproduction), T-103 bottoms 439.95, make-up 0.07, direct, tol 1e-5, guesses from c01d"))
+RUNS.append(("c02c-plant-standin-broyden", lambda: _c02b(solver={"tolerance": 1e-5, "maxIterations": 100}),
+             "as c02b with Broyden (CHEPTA's default) and 100 iterations: c02b's direct substitution converged linearly, 1.2e-3 after 80"))
+RUNS.append(("c02c-plant-standin-wegstein", lambda: _c02b(solver={"method": "wegstein", "tolerance": 1e-5, "maxIterations": 150}),
+             "as c02b with Wegstein and 150 iterations"))
