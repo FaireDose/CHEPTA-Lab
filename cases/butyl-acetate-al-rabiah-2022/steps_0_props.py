@@ -75,3 +75,12 @@ for xa in (0.2, 0.6, 0.8):
 for T in (362.0, 363.0, 363.5, 364.0, 365.0):
     RUNS.append((f"p10-buac-water-T{T}", flash({"n-butyl-acetate": 0.3, "water": 0.7}, {"T_K": T, "P_kPa": 101.325}),
                  f"n-butyl acetate + water, x(BuAc) 0.3, {T} K, 101.325 kPa: where the heteroazeotrope boils"))
+
+# p11: does bdo raise the volatility of water over 1-butanol? Bubble points at 142 kPa of water + butanol (1:1 and the
+# azeotrope's 0.77:0.23) with solvent mole fractions 0, 0.5, 0.7, 0.8 (rule C: the solvent; Shen et al. via p.3)
+for xw, xb in ((0.5, 0.5), (0.77, 0.23)):
+    for s in (0.0, 0.5, 0.7, 0.8):
+        fl = {"water": round(xw * (1 - s), 4), "1-butanol": round(xb * (1 - s), 4)}
+        if s:
+            fl["bdo"] = s
+        RUNS.append((f"p11-w{xw}-solv{s}", flash(fl, {"P_kPa": 142.0, "VF": 0.0001}), f"water:butanol {xw}:{xb}, bdo {s}, bubble point 142 kPa"))

@@ -94,3 +94,67 @@ def t101_uniquac(N, fs, R, P=324.0):
         return r
     return build
 RUNS.append(("b07-uniquac-t101-N40-fs20-R2-B101", t101_uniquac(40, 20, 2.0), "VARIANT UNIQUAC: T-101 40 stages, feed 20, 324 kPa, reflux 2, bottoms 101.0"))
+
+# ---- b10: T-102 (extractive, 29 stages counted with condenser and reboiler, as RadFrac counts them), on the PAPER'S
+# stream 5 as a fixed feed (rule B.3 workaround: CHEPTA's T-101 cannot make stream 5, runs b02-b07), through a valve to
+# the column pressure. Solvent: stream 14 (303.2 K, cooled as drawn, decision b) + make-up 8 = 440.3 kmol/h bdo on
+# stage 2; stream 5 on stage 14 (Figure 15: 13-14). One pressure: 142 kPa (the bottoms', stream 11), as for T-101.
+# Total condenser (stream 10 is a liquid). Specifications: distillate 100.4 kmol/h (stream 10) and the reflux ratio
+# (not printed; scanned).
+def t102(R=1.0, P=142.0, fs_feed=14, fs_solv=2, N=29, specs=None, extra=None, T_solv=303.2, s5=None, solvent=440.3):
+    def build():
+        f5 = s5() if callable(s5) else (s5 or M.paper_feed("F5", "5"))
+        b = [f5, {"id": "VLV5", "type": "valve", "spec": {"P_kPa": P}},
+             M.feed("F9", {"bdo": solvent}, T_K=T_solv, P_kPa=P),
+             {"id": "T102", "type": "column", "spec": dict({"mode": "rigorous", "stages": N, "feed_stage": [fs_solv, fs_feed], "P_kPa": P,
+                                                             "condenser": "total"}, **({"specifications": specs} if specs else {}), **(extra or {"reflux_ratio": R, "distillate_kmol_h": 100.4}))},
+             M.prod("P10"), M.prod("P11")]
+        # feed_stage is matched to the column's inlets in the order of the streams: the solvent (9) first, then 5.
+        # Runs b10-b14 had 5v first: the solvent entered stage 14 and stream 5 stage 2 (Lab's error; kept, not used)
+        s = [M.st("9", "F9.out", "T102.in"), M.st("5", f"{f5['id']}.out", "VLV5.in"), M.st("5v", "VLV5.out", "T102.in"),
+             M.st("10", "T102.distillate", "P10.in"), M.st("11", "T102.bottoms", "P11.in")]
+        return M.req(M.doc(b, s))
+    return build
+
+
+for R in (0.5, 1.0, 2.0):
+    RUNS.append((f"b10-t102-paper5-R{R}", t102(R), f"T-102 on the paper's stream 5; 29 stages, solvent stage 2, feed 14, 142 kPa; reflux {R}, distillate 100.4"))
+for R, D, fsf in ((3.0, 100.4, 14), (5.0, 100.4, 14), (3.0, 95.0, 14), (3.0, 100.4, 20), (1.0, 95.0, 20)):
+    RUNS.append((f"b11-t102-paper5-R{R}-D{D}-fs{fsf}", t102(R, fs_feed=fsf, extra={"reflux_ratio": R, "distillate_kmol_h": D}),
+                 f"T-102 on the paper's stream 5; 29 stages, solvent stage 2, feed {fsf}, 142 kPa; reflux {R}, distillate {D}"))
+RUNS.append(("b12-t102-paper5-VLL", t102(extra={"reflux_ratio": 1.0, "distillate_kmol_h": 100.4, "phases": "VLL"}),
+             "T-102 on the paper's stream 5, reflux 1, D 100.4, phases VLL (two liquids on the stages)"))
+RUNS.append(("b12-t102-paper5-purity", t102(specs=[{"kind": "purity", "product": "distillate", "component": "water", "value": round(99.9 / 100.4, 6)}],
+                                            extra={"distillate_kmol_h": 100.4}),
+             "T-102 on the paper's stream 5, distillate 100.4 and water purity 0.99502 (stream 10)"))
+RUNS.append(("b12-t102-paper5-solv400-R1", t102(R=1.0, T_solv=400.0), "T-102 on the paper's stream 5, solvent at 400 K, reflux 1, D 100.4"))
+RUNS.append(("b12-t102-paper5-R1-D80", t102(extra={"reflux_ratio": 1.0, "distillate_kmol_h": 80.0}), "T-102 on the paper's stream 5, reflux 1, D 80 (less than the water: what CHEPTA reaches)"))
+for R in (2.0, 3.0, 5.0):
+    RUNS.append((f"b13-t102-paper5-VLL-R{R}", t102(extra={"reflux_ratio": R, "distillate_kmol_h": 100.4, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, reflux {R}, D 100.4, phases VLL"))
+for N, fsf, solv in ((29, 14, 900.0), (45, 30, 440.3), (45, 30, 900.0)):
+    RUNS.append((f"b14-t102-paper5-VLL-N{N}-fs{fsf}-S{int(solv)}", t102(N=N, fs_feed=fsf, solvent=solv, extra={"reflux_ratio": 2.0, "distillate_kmol_h": 100.4, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, {N} stages, feed {fsf}, solvent {solv} kmol/h, reflux 2, D 100.4, phases VLL"))
+
+# b15: T-102 with the feeds on the intended stages (solvent 2, stream 5 on 14)
+for R, ph in ((1.0, None), (0.5, None), (1.0, "VLL")):
+    RUNS.append((f"b15-t102-paper5-R{R}{'-VLL' if ph else ''}", t102(extra=dict({"reflux_ratio": R, "distillate_kmol_h": 100.4}, **({"phases": ph} if ph else {}))),
+                 f"T-102 on the paper's stream 5, solvent on stage 2, stream 5 on 14, reflux {R}, D 100.4{', phases VLL' if ph else ''}"))
+for R in (2.0, 3.0, 5.0):
+    RUNS.append((f"b16-t102-paper5-R{R}-VLL", t102(extra={"reflux_ratio": R, "distillate_kmol_h": 100.4, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, solvent 2, feed 14, reflux {R}, D 100.4, phases VLL"))
+for R in (0.3, 0.5, 0.7):
+    RUNS.append((f"b16-t102-paper5-R{R}-VLL", t102(extra={"reflux_ratio": R, "distillate_kmol_h": 100.4, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, solvent 2, feed 14, reflux {R}, D 100.4, phases VLL"))
+for fss, D in ((4, 100.4), (4, 104.0), (2, 104.0), (6, 104.0)):
+    RUNS.append((f"b17-t102-paper5-R0.5-solv{fss}-D{D}", t102(fs_solv=fss, extra={"reflux_ratio": 0.5, "distillate_kmol_h": D, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, solvent on stage {fss}, feed 14, reflux 0.5, D {D}, phases VLL"))
+for N, fsf, solv, R in ((29, 14, 700.0, 0.5), (40, 20, 440.3, 0.5), (40, 25, 440.3, 0.3), (29, 14, 440.3, 0.2)):
+    RUNS.append((f"b18-t102-paper5-N{N}-fs{fsf}-S{int(solv)}-R{R}", t102(N=N, fs_feed=fsf, fs_solv=4, solvent=solv, extra={"reflux_ratio": R, "distillate_kmol_h": 104.0, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, {N} stages, solvent {solv} on stage 4, feed {fsf}, reflux {R}, D 104, phases VLL"))
+for N, fsf, R, D in ((29, 14, 0.5, 100.9), (40, 25, 0.3, 100.9), (29, 14, 0.5, 101.2)):
+    RUNS.append((f"b19-t102-paper5-N{N}-fs{fsf}-R{R}-D{D}", t102(N=N, fs_feed=fsf, fs_solv=4, extra={"reflux_ratio": R, "distillate_kmol_h": D, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, {N} stages, solvent 440.3 on stage 4, feed {fsf}, reflux {R}, D {D}, phases VLL"))
+for N, fsf, R in ((50, 35, 0.3), (60, 45, 0.3), (40, 30, 0.3)):
+    RUNS.append((f"b20-t102-paper5-N{N}-fs{fsf}-R{R}-D100.9", t102(N=N, fs_feed=fsf, fs_solv=4, extra={"reflux_ratio": R, "distillate_kmol_h": 100.9, "phases": "VLL"}),
+                 f"T-102 on the paper's stream 5, {N} stages, solvent 440.3 on stage 4, feed {fsf}, reflux {R}, D 100.9, phases VLL"))
