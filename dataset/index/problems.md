@@ -14,7 +14,7 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | sep-two-liquids-with-acetic-acid | separation | distillation,extraction,heat-exchange | associating-acid-vapour,azeotrope-min-boiling,two-liquid-phases | 5/3/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
 | sep-acid-stripping-from-ester-vapour | separation | absorber-column | associating-acid-vapour,azeotrope-min-boiling,equilibrium-limited-reaction,recycle-loop,trace-impurity-limit,two-liquid-phases | 5/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
 | rxn-esterification-equilibrium-limited | reaction | heat-exchange,reactor-evaporator | equilibrium-limited-reaction,recycle-loop | 4/0/0/0 | 0 | 1 | 2/0/0 | ethyl-acetate-piotrowski-2021 |
-| plant-recycles-makeup-purge | plant | distillation,purge,recycle | associating-acid-vapour,component-without-exit,purge-and-make-up,recycle-loop,trace-impurity-limit,two-liquid-phases | 6/13/0/0 | 0 | 1 | 6/0/0 | ethyl-acetate-piotrowski-2021 |
+| plant-recycles-makeup-purge | plant | distillation,purge,recycle | associating-acid-vapour,component-without-exit,purge-and-make-up,recycle-loop,trace-impurity-limit,two-liquid-phases | 6/13/0/0 | 0 | 1 | 7/0/0 | ethyl-acetate-piotrowski-2021 |
 | rxn-co2-hydrogenation-methanol | reaction | pfr | equilibrium-limited-reaction,exothermic-reaction | 3/0/0/0 | 0 | 1 | 1/0/0 | methanol-co2-campos-2022 |
 | sep-co2-dissolved-in-methanol-water | separation | flash | non-condensable-gas,purge-and-make-up,recycle-loop | 4/0/0/0 | 0 | 4 | 0/0/0 | methanol-co2-campos-2022 |
 | sep-methanol-water-with-dissolved-gases | separation | distillation | non-condensable-gas,purge-and-make-up,recycle-loop | 8/7/0/1 | 0 | 1 | 1/0/0 | methanol-co2-campos-2022 |
@@ -24,10 +24,10 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | sep-water-from-dilute-glycol | separation | distillation,flash | dilute-product,heat-sensitive | 1/0/0/3 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
 | sep-glycol-homologues-heat-sensitive | separation | distillation | heat-sensitive,side-products | 1/0/0/2 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
 | plant-large-water-recycle | plant | heat-exchange,recycle | heat-recovery-potential,purge-and-make-up,recycle-loop | 1/0/0/3 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
-| rxn-butanol-esterification-fixed-bed | reaction | pfr | equilibrium-limited-reaction,exothermic-reaction | 1/0/0/1 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
-| sep-ester-from-close-boiling-acid-alcohol | separation | distillation | associating-acid-vapour,azeotrope-min-boiling,close-boiling,trace-impurity-limit | 1/0/0/1 | 0 | 2 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
-| sep-alcohol-water-azeotrope-heavy-solvent | separation | extractive-distillation | associating-acid-vapour,azeotrope-heterogeneous,azeotrope-min-boiling,two-liquid-phases | 1/0/0/2 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
-| plant-solvent-recycle-hot-bottoms | plant | heat-exchange,recycle | heat-recovery-potential,purge-and-make-up,recycle-loop | 1/0/0/2 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
+| rxn-butanol-esterification-fixed-bed | reaction | pfr | equilibrium-limited-reaction,exothermic-reaction | 3/0/0/1 | 0 | 1 | 1/0/0 | butyl-acetate-al-rabiah-2022 |
+| sep-ester-from-close-boiling-acid-alcohol | separation | decanter,distillation | associating-acid-vapour,azeotrope-heterogeneous,azeotrope-min-boiling,close-boiling,trace-impurity-limit,two-liquid-phases | 2/1/0/1 | 0 | 2 | 0/1/1 | butyl-acetate-al-rabiah-2022 |
+| sep-alcohol-water-azeotrope-heavy-solvent | separation | extractive-distillation | associating-acid-vapour,azeotrope-heterogeneous,azeotrope-min-boiling,heat-recovery-potential,two-liquid-phases | 3/0/0/2 | 0 | 1 | 0/1/0 | butyl-acetate-al-rabiah-2022 |
+| plant-solvent-recycle-hot-bottoms | plant | heat-exchange,recycle | component-without-exit,heat-recovery-potential,purge-and-make-up,recycle-loop | 3/0/0/2 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
 
 ## Simulation: one line per operation and symptom
 
@@ -40,14 +40,14 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | azeotropic-distillation | purity-short | 0/0/1/0 | 0 | 1 | 0/0/0 | kruber-skiborowski-2022-heteroazeotropic-init |
 | azeotropic-distillation | wrong-phase | 0/0/1/0 | 0 | 1 | 0/0/0 | kruber-skiborowski-2022-heteroazeotropic-init |
 | distillation | no-convergence | 2/9/5/0 | 0 | 5 | 0/0/0 | ethyl-acetate-piotrowski-2021,henrique-2020-dwc-simulation,kruber-skiborowski-2022-heteroazeotropic-init,methanol-co2-campos-2022,steffen-2024-rd-modelling-review |
-| distillation | purity-short | 0/9/1/0 | 0 | 2 | 1/0/0 | ethyl-acetate-piotrowski-2021,kooijman-taylor-2006-chemsep-book |
+| distillation | purity-short | 0/10/1/0 | 0 | 3 | 1/0/0 | butyl-acetate-al-rabiah-2022,ethyl-acetate-piotrowski-2021,kooijman-taylor-2006-chemsep-book |
 | distillation | slow | 1/2/0/0 | 0 | 2 | 0/0/0 | ethyl-acetate-piotrowski-2021,methanol-co2-campos-2022 |
 | distillation | wrong-phase | 0/0/3/0 | 0 | 3 | 4/0/0 | jankovic-2023-ipa-acetone-recovery,palomar-2024-il-process-simulation,pasha-2021-biodiesel-process-design |
 | extraction | feed-refused | 1/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
 | extraction | no-convergence | 0/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
 | extraction | purity-short | 0/2/1/0 | 0 | 2 | 0/0/0 | ethyl-acetate-piotrowski-2021,grisales-2017-abe-extraction |
 | extraction | wrong-phase | 0/0/1/0 | 0 | 1 | 0/0/0 | fu-2021-isobutanol-recovery |
-| extractive-distillation | purity-short | 0/0/1/0 | 0 | 1 | 0/0/0 | li-2017-ed-thermo-parameters |
+| extractive-distillation | purity-short | 1/0/1/0 | 0 | 2 | 0/0/0 | butyl-acetate-al-rabiah-2022,li-2017-ed-thermo-parameters |
 | extractive-distillation | wrong-phase | 0/0/1/0 | 0 | 1 | 0/1/1 | li-2017-ed-thermo-parameters |
 | flash | feed-refused | 1/0/0/0 | 0 | 4 | 0/0/0 | methanol-co2-campos-2022 |
 | flash | no-convergence | 0/0/1/0 | 0 | 1 | 1/0/0 | andreasen-2022-dwsim-evaluation |
@@ -60,7 +60,7 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | reactive-distillation | wrong-phase | 0/0/2/0 | 0 | 2 | 1/0/1 | al-rabiah-2022,othman-2024-meg-reactive-distillation |
 | recycle | no-convergence | 0/3/2/0 | 0 | 3 | 1/1/0 | ethyl-acetate-piotrowski-2021,larsson-skogestad-2000-plantwide,palomar-2024-il-process-simulation |
 | recycle | purity-short | 0/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
-| recycle | recycle-drift | 1/1/1/0 | 0 | 2 | 4/0/0 | andreasen-2022-dwsim-evaluation,ethyl-acetate-piotrowski-2021 |
+| recycle | recycle-drift | 2/1/1/0 | 0 | 3 | 6/0/0 | andreasen-2022-dwsim-evaluation,butyl-acetate-al-rabiah-2022,ethyl-acetate-piotrowski-2021 |
 | recycle | section-fails | 0/3/0/0 | 0 | 2 | 2/0/0 | ethyl-acetate-piotrowski-2021,methanol-co2-campos-2022 |
 | recycle | slow | 1/3/0/0 | 0 | 2 | 0/0/0 | ethyl-acetate-piotrowski-2021,methanol-co2-campos-2022 |
 | recycle | wrong-phase | 0/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
@@ -76,7 +76,7 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | distillation | azeotrope-min-boiling,close-boiling,dilute-product,hazardous-component,heat-sensitive,recycle-loop,side-products,trace-impurity-limit,zeotropic-multicomponent | 0/0/19/0 | 1 | 8 | 2/3/3 | al-rabiah-2022,blahusiak-2018-separation-selection,byrne-2016-solvent-selection-guides,chen-2018-abe-distillation,henrique-2020-dwc-simulation,jankovic-2023-ipa-acetone-recovery,li-2023-distillation-sequences,shehata-2024-meg-routes |
 | equilibrium-reactor | equilibrium-limited-reaction,exothermic-reaction | 0/0/1/0 | 0 | 1 | 0/1/0 | al-rabiah-2022 |
 | extraction | associating-acid-vapour,azeotrope-heterogeneous,close-boiling,dilute-product,hazardous-component,two-liquid-phases | 0/0/8/0 | 0 | 4 | 0/0/0 | blahusiak-2018-separation-selection,byrne-2016-solvent-selection-guides,fu-2021-isobutanol-recovery,grisales-2017-abe-extraction |
-| extractive-distillation | azeotrope-min-boiling,close-boiling,dilute-product,recycle-loop | 0/0/7/0 | 0 | 5 | 3/1/1 | al-rabiah-2022,blahusiak-2018-separation-selection,jankovic-2023-ipa-acetone-recovery,li-2017-ed-thermo-parameters,mtogo-2021-ed-vs-psd |
+| extractive-distillation | azeotrope-min-boiling,close-boiling,dilute-product,recycle-loop | 0/0/7/0 | 0 | 5 | 5/1/1 | al-rabiah-2022,blahusiak-2018-separation-selection,jankovic-2023-ipa-acetone-recovery,li-2017-ed-thermo-parameters,mtogo-2021-ed-vs-psd |
 | flash | dilute-product,non-condensable-gas | 0/0/1/0 | 0 | 1 | 0/0/0 | jankovic-2023-ipa-acetone-recovery |
 | heat-integration | azeotrope-heterogeneous,azeotrope-min-boiling,close-boiling,dilute-product,exothermic-reaction,heat-recovery-potential,heat-sensitive,zeotropic-multicomponent | 0/0/15/0 | 0 | 7 | 0/1/0 | ali-2022-eg-plant-pinch,blahusiak-2018-separation-selection,jankovic-2023-ipa-acetone-recovery,kruber-skiborowski-2022-heteroazeotropic-init,li-2023-distillation-sequences,pasha-2021-biodiesel-process-design,shehata-2024-meg-routes |
 | membrane | equilibrium-limited-reaction | 0/0/3/0 | 0 | 1 | 0/1/0 | al-rabiah-2022 |

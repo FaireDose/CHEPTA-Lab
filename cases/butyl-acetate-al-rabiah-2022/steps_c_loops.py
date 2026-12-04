@@ -146,3 +146,5 @@ RUNS.append(("c02c-plant-standin-broyden", lambda: _c02b(solver={"tolerance": 1e
              "as c02b with Broyden (CHEPTA's default) and 100 iterations: c02b's direct substitution converged linearly, 1.2e-3 after 80"))
 RUNS.append(("c02c-plant-standin-wegstein", lambda: _c02b(solver={"method": "wegstein", "tolerance": 1e-5, "maxIterations": 150}),
              "as c02b with Wegstein and 150 iterations"))
+RUNS.append(("c02d-plant-standin-direct400", lambda: _c02b(solver={"method": "direct", "tolerance": 1e-5, "maxIterations": 400}),
+             "as c02b with 400 passes of direct substitution (c02b converged linearly, factor about 0.975 per pass)"))
