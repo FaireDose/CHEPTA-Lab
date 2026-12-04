@@ -1,0 +1,109 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "not_converged",
+  "error": {
+    "code": "NO_CONVERGENCE",
+    "message": "DS-makeup: the flowsheet could not be solved at the flow of 1,4-Butanediol in F8 = 0.5 kmol/h (solve 1, the start value): The loop through M101, T102, T103, E102 did not converge: at iteration 8, Column T102: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 806 ms: the residual fell only from 7.639 to 7.636 in 4 iterations); Newton from the bubble-point start, steps of at most 20 K (4 iterations, 5245 ms: the residual stopped falling); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 9744 ms); Newton resumed from where the bubble-point start stopped, without the early stop (8 iterations in all, 4681 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 26.93 % of the way, after 14 steps, 35069 ms). Last residuals: material 99750 mol/s, equilibrium 2.321e-7, energy 2686000000 W, specifications 168.9. This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (The same column with one liquid on each stage, phases \"VL\", as a start: a second liquid would form there.) (on an accelerated guess, broyden, 340000 % of the tear flows beyond the last pass's result; the last pass changed the tears by 1.00e-3. Check the specifications and the start values of the loop first; direct substitution, which never extrapolates, shows whether the guess was the cause). What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear stream (14) close to the answer, another tear stream, another convergence method, or more iterations.",
+    "where": [],
+    "details": {
+      "loop": [
+        "M101",
+        "E102",
+        "T103",
+        "T102"
+      ],
+      "tears": [
+        "14"
+      ],
+      "history": [
+        0.0009806447638717533,
+        0.0010694478119360202,
+        0.0010099237014581227,
+        0.001089400087764726,
+        0.008586839566321171,
+        0.001092822540644196,
+        0.001002938818801448
+      ],
+      "safeguards": [
+        {
+          "iteration": 2,
+          "action": "bounded",
+          "fraction": 0.6885085683598104,
+          "reason": "the Broyden step would make 2 component flows negative (acetic-acid in 14: -0.0115 kmol/h, the pass gave 0.0487; 1-butanol in 14: -0.00000112 kmol/h, the pass gave 0.00000257); the step beyond the pass's result was shortened to 0.689 of its length",
+          "negative": [
+            {
+              "tear": "14",
+              "component": "1-butanol",
+              "step_kmol_h": -0.0000011237371099248005,
+              "pass_kmol_h": 0.000002566250803739189,
+              "bounded_kmol_h": 2.5662508037391818e-8
+            },
+            {
+              "tear": "14",
+              "component": "acetic-acid",
+              "step_kmol_h": -0.011452069662137063,
+              "pass_kmol_h": 0.048676808425658795,
+              "bounded_kmol_h": 0.007277560656348894
+            }
+          ]
+        },
+        {
+          "iteration": 3,
+          "action": "bounded",
+          "fraction": 0.31954617484162756,
+          "reason": "the Broyden step would make 2 component flows negative (acetic-acid in 14: -0.0689 kmol/h, the pass gave 0.042; 1-butanol in 14: -0.00000453 kmol/h, the pass gave 0.00000216); the step beyond the pass's result was shortened to 0.32 of its length",
+          "negative": [
+            {
+              "tear": "14",
+              "component": "1-butanol",
+              "step_kmol_h": -0.000004533395902801838,
+              "pass_kmol_h": 0.0000021606697813094646,
+              "bounded_kmol_h": 2.1606697813094854e-8
+            },
+            {
+              "tear": "14",
+              "component": "acetic-acid",
+              "step_kmol_h": -0.0689148647728635,
+              "pass_kmol_h": 0.041959638353901915,
+              "bounded_kmol_h": 0.006530114992277951
+            }
+          ]
+        }
+      ],
+      "negligibleNegative": {
+        "passes": 1,
+        "largest_kmol_h": 3.0657779150301378e-12
+      },
+      "cause": "Column T102: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 806 ms: the residual fell only from 7.639 to 7.636 in 4 iterations); Newton from the bubble-point start, steps of at most 20 K (4 iterations, 5245 ms: the residual stopped falling); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 9744 ms); Newton resumed from where the bubble-point start stopped, without the early stop (8 iterations in all, 4681 ms: the residual stopped falling); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 26.93 % of the way, after 14 steps, 35069 ms). Last residuals: material 99750 mol/s, equilibrium 2.321e-7, energy 2686000000 W, specifications 168.9. This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (The same column with one liquid on each stage, phases \"VL\", as a start: a second liquid would form there.)",
+      "netChange_kmol_h": {
+        "1-butanol": -0.00036540658015380486,
+        "acetic-acid": -0.02275539969699225,
+        "n-butyl-acetate": 4.325220611896522e-15,
+        "water": 2.1670342832704833e-11,
+        "bdo": 0.4991208062554051
+      },
+      "designSpecs": [
+        "DS-makeup"
+      ],
+      "at": {
+        "DS-makeup": 0.5
+      },
+      "solves": 1,
+      "trail": []
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "9cb8d2a19b6bc241"
+  },
+  "run": {
+    "id": "run-mx9ab66d-1",
+    "input_hash": "9cb8d2a19b6bc241",
+    "limits": {
+      "time_ms": 1500000
+    },
+    "status": "failed",
+    "elapsed_ms": 336794.34402
+  }
+}
