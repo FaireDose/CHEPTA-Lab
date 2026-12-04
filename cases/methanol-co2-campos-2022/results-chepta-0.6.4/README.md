@@ -19,7 +19,7 @@ CAPABILITY_REQUESTS.md are unchanged. Draft, AI session; no review yet.
 | plant-vl-boilup (from results-chepta-main-415da41) | `NO_CONVERGENCE` on 415da41 | ok, 57 iterations | 239 s |
 | **plant-pr-B4581 (current result, PR)** | ok, 28 iterations, 750 s | ok, 57 iterations, the same streams | 507 s |
 | plant-mhv1, plant-mhv1-warm (PR + MHV1, reboiler 374.0 K) | refused at MIXER1 / CP3 | ok, 51 and 25 iterations | 328 s, 276 s |
-| plant-mhv1-B4581 (new: PR + MHV1 with the current bottoms 4581 kmol/h; written for 0.6.4, not a replay) | not run | MHV1_B4581_README | |
+| plant-mhv1-B4581 (new: PR + MHV1 with the current bottoms 4581 kmol/h; written for 0.6.4, not a replay) | not run | ok, 51 iterations; 31-MEOH 4557.1 kmol/h at 99.613 %, 30-WATER 4581.0 at 99.994 % | 942 s |
 | section-COLUMN-from-plant-pr-B4581, section-MIXER1-CP1-from-plant-mhv1 (`chepta section --verify`; the `.request.json` is the section, `.verify.txt` CHEPTA's report) | | verified: the streams and duties match the plant | |
 
 PR (k_ij) remains the plant's method (the maintainer, 2026-11-27); PR + MHV1 is a capability check here.
