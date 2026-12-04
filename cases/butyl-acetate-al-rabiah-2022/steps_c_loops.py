@@ -81,10 +81,11 @@ def solvent_loop(g=None, T_solv=303.2, makeup=None, solver=None):
     return M.req(M.doc(b, s, design_specs=None if makeup is not None else ds, solver=solver))
 
 
-def plant(g=None, T_solv=303.2, makeup=None, solver=None):
+def plant(g=None, T_solv=303.2, makeup=None, solver=None, buoh_fresh=None):
     """The whole plant with both loops closed (tears 12 and 14) and the T-101 STAND-IN (Table 7 splits)."""
     g = g or {}
-    b = [M.paper_feed("F1", "1"), M.paper_feed("F2", "2"),
+    f2 = M.paper_feed("F2", "2") if buoh_fresh is None else M.feed("F2", {"1-butanol": buoh_fresh}, T_K=298.2, P_kPa=111.0)
+    b = [M.paper_feed("F1", "1"), f2,
          {"id": "V101", "type": "flash", "spec": {"T_K": 298.2, "P_kPa": 111.0}},
          {"id": "P101", "type": "pump", "spec": {"P_kPa": 284.0}},
          M.reactor(), {"id": "P102", "type": "pump", "spec": {"P_kPa": 304.0}},
@@ -133,11 +134,11 @@ RUNS.append(("c01d-solvent-loop-B439.95", _c01d, "solvent loop, T-103 bottoms 43
 
 # c02b: the whole plant with the c01d settings (T-103 bottoms 439.95, make-up 0.07, direct substitution, tol 1e-5),
 # tears 12 and 14 guessed from c01d; T-101 STAND-IN (Table 7 splits; bdo to the bottoms)
-def _c02b(T_solv=303.2, rid_g="c01d-solvent-loop-B439.95", solver=None):
+def _c02b(T_solv=303.2, rid_g="c01d-solvent-loop-B439.95", solver=None, buoh_fresh=None):
     global T103_B
     T103_B = 439.95
     try:
-        return plant({"14": guess_from(rid_g, "14"), "12": guess_from(rid_g, "12")}, T_solv=T_solv, makeup=0.07,
+        return plant({"14": guess_from(rid_g, "14"), "12": guess_from(rid_g, "12")}, T_solv=T_solv, makeup=0.07, buoh_fresh=buoh_fresh,
                      solver=solver or {"method": "direct", "tolerance": 1e-5, "maxIterations": 80})
     finally:
         T103_B = None
@@ -148,3 +149,9 @@ RUNS.append(("c02c-plant-standin-wegstein", lambda: _c02b(solver={"method": "weg
              "as c02b with Wegstein and 150 iterations"))
 RUNS.append(("c02d-plant-standin-direct400", lambda: _c02b(solver={"method": "direct", "tolerance": 1e-5, "maxIterations": 400}),
              "as c02b with 400 passes of direct substitution (c02b converged linearly, factor about 0.975 per pass)"))
+
+# c02e: fresh butanol raised by CHEPTA's extra butanol loss in the wastewater (0.931 against the paper's 0.1, run c01d):
+# 100.1 + 0.831 = 100.931 kmol/h. c02d accumulated acid (+0.96 kmol/h per pass at pass 271): with the fresh feeds fixed
+# and more butanol lost, less acid reacts, and the stand-in lets only 1/42.8 of the loop's acid out.
+RUNS.append(("c02e-plant-standin-buoh100.931", lambda: _c02b(buoh_fresh=100.931, solver={"method": "direct", "tolerance": 1e-5, "maxIterations": 400}),
+             "WHOLE PLANT with the T-101 stand-in, fresh butanol 100.931 kmol/h (paper 100.1 + CHEPTA's extra wastewater loss), direct, tol 1e-5, 400 passes, guesses from c01d"))
