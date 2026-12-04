@@ -1,0 +1,191 @@
+{
+  "fugacity_project": 11,
+  "saved_with": "chepta 0.6.4",
+  "saved_at": "2026-12-04T12:40:05.443Z",
+  "title": "w1-time-limit",
+  "workbench": {
+    "view": "flowsheet",
+    "diagram": "txy",
+    "model": "NRTL",
+    "eos": "PR",
+    "vapour": "ideal",
+    "P_kPa": 101.325,
+    "T_K": null,
+    "units": {
+      "T": "C",
+      "P": "kPa",
+      "basis": "mass",
+      "viscosity": "mPa s",
+      "flow": "kmol/h",
+      "massFlow": "kg/h",
+      "duty": "kW"
+    },
+    "basis": "mole",
+    "inputs": {
+      "txy": [
+        null,
+        null
+      ],
+      "ternary": [
+        null,
+        null,
+        null
+      ],
+      "azeotropes": [],
+      "pxy": [
+        null,
+        null
+      ],
+      "envelope": [],
+      "flash": [],
+      "henry": {
+        "gas": "oxygen",
+        "solvent": "water"
+      },
+      "solid": [
+        "benzoic-acid",
+        "ethanol"
+      ],
+      "sle": [
+        "benzene",
+        "naphthalene"
+      ],
+      "properties": [
+        "water"
+      ],
+      "flowsheet": [],
+      "reactor": [],
+      "column": []
+    },
+    "z": {
+      "pxy": null,
+      "envelope": null
+    },
+    "flash": {
+      "spec": "PVF",
+      "T_K": 350,
+      "P_kPa": 101.325,
+      "VF": 0.5,
+      "Q_J_mol": 0,
+      "feedT_K": 298.15,
+      "feedP_kPa": 101.325,
+      "duty": false,
+      "z": null,
+      "flow": 100,
+      "flowUnit": "kmol/h"
+    },
+    "sets": {},
+    "prefer": null,
+    "henryT_K": 298.15,
+    "henryP_kPa": 101.325,
+    "compareGases": false,
+    "sleT_K": 298.15,
+    "solidUnit": "mole",
+    "property": "density",
+    "steamP_kPa": [
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "background": true,
+    "residueCurves": true,
+    "isotherms": true,
+    "grid": 40,
+    "panels": {
+      "left": true,
+      "right": true
+    },
+    "ribbon": true
+  },
+  "flowsheet": {
+    "components": [
+      "carbon-dioxide",
+      "hydrogen",
+      "carbon-monoxide",
+      "methanol",
+      "water",
+      "nitrogen"
+    ],
+    "thermo": {
+      "model": "PR",
+      "vapour": "ideal",
+      "mixing": "MHV1"
+    },
+    "blocks": [
+      {
+        "id": "F0",
+        "type": "feed",
+        "spec": {
+          "flow_kmol_h": {
+            "carbon-monoxide": 0.09412,
+            "carbon-dioxide": 120.9442,
+            "methanol": 4709.85892,
+            "water": 4580.91452,
+            "nitrogen": 0.18824
+          },
+          "T_K": 356.05,
+          "P_kPa": 100
+        }
+      },
+      {
+        "id": "COLUMN",
+        "type": "column",
+        "spec": {
+          "mode": "rigorous",
+          "stages": 30,
+          "feed_stage": 24,
+          "P_kPa": 100,
+          "condenser": "vapour_liquid",
+          "condenser_T_K": 326.15,
+          "reflux_ratio": 2,
+          "specifications": [
+            {
+              "kind": "recovery",
+              "product": "distillate",
+              "component": "methanol",
+              "value": 0.96115
+            }
+          ]
+        }
+      },
+      {
+        "id": "P0",
+        "type": "product"
+      },
+      {
+        "id": "P1",
+        "type": "product"
+      },
+      {
+        "id": "P2",
+        "type": "product"
+      }
+    ],
+    "streams": [
+      {
+        "id": "in0-29",
+        "from": "F0.out",
+        "to": "COLUMN.in"
+      },
+      {
+        "id": "31-MEOH",
+        "from": "COLUMN.distillate",
+        "to": "P0.in"
+      },
+      {
+        "id": "32",
+        "from": "COLUMN.vapour_distillate",
+        "to": "P1.in"
+      },
+      {
+        "id": "30-WATER",
+        "from": "COLUMN.bottoms",
+        "to": "P2.in"
+      }
+    ],
+    "solver": {
+      "timeLimit_s": 600
+    }
+  }
+}
