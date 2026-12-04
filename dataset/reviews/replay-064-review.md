@@ -181,3 +181,54 @@ text concludes from them.
 3. **At random (drawn from the 14 table rows): M7, MIXER1 alone on PR + MHV1.** In
    results-chepta-0.6.4/u-mixer1-mhv1.output.json the outlet `out-out` is 300.00 K (0.6.3: refused, "no physical root
    at 84.23 K").
+
+## Follow-up check (2026-12-04)
+
+**AI follow-up check (Claude, Anthropic; the same review session; 2026-12-04).** Not a person's check.
+
+Checked the builder's commit 5437511 ("fix the AI review's findings 1-9") against 05a5fa4.
+
+- **Finding 1 (L1): fixed.** CAPABILITY_REQUESTS.md L1 now covers both methods, the 96-point grid per method
+  (probes/grid/grid.json, vll_grid.py), a PR reduced case and a new rule F judgement ("PR is not a safe
+  alternative"). Re-run here: `vll-pr-339K-200kPa.request.json` gives `NO_CONVERGENCE`, tangent-plane distance
+  −3.6778, `details.z` [0.6469, 0.3526, 0.0005], as committed. Two grid points chosen from the table match it: SRK
+  338.5 K / 198 kPa and PR 341 K / 205 kPa both fail. The table's SRK and PR rows at 200 kPa and at 340 K / 339 K match
+  my own grid point for point. The claim that no 0.6.4 methanol plant stream has a second liquid is right: no stream
+  in the five plant-*.output.json files has a `liquid 2` phase.
+- **Finding 2 (iterations): fixed** in the report, the results README and KB rows: 57 = 27 passes + 30-pass Jacobian
+  (PR plant, plant-vl-boilup), 51 = 21 + 30 (PR + MHV1). The bounded step is no longer given as the cause.
+- **Findings 3 to 5: fixed.** No speed-up is claimed from different machines (PR plant, ethyl acetate). plant-vl-boilup
+  is "same as 0.6.3 (by CHEPTA's run), better than 415da41", and the quote is gone. plant-mhv1-B4581 is flagged as
+  slow (COLUMN 668 of 942 s).
+- **Finding 6: fixed.** The save-and-reopen row now rests on B, from converged starts, and says why A's P2 is not
+  evidence of recalculation.
+- **Findings 7 to 9: fixed.** The M9 limit is given as 2400 s, which matches the manifest (`--time-ms 2400000`).
+  **Correction to my finding 7:** I wrote 1800 s, which was wrong. The best-point check is credited to this review.
+  The ethyl acetate agreement is given as 1e-9 and 2.2e-5. `reporting_note` is corrected in the runner and both
+  manifests. Three KB rows were added (plant-closed-pr-064, plant-vl-boilup-064, plant-mhv1-bottoms-4581-064), with
+  numbers that agree with the outputs. The PR + MHV1 row's iteration text was corrected.
+- **No new errors found.** The record file's existing rows are unchanged except `plant-mhv1-064`, a draft row of this
+  same PR whose text was corrected (its outcome is unchanged). outcomes.lock.json has additions only. The run manifests
+  change only in `reporting_note`, and the probes manifest gains the 339 K run. No result file of 0.6.3, 0.6.2 or
+  415da41, no case README, CONVERGENCE_PRACTICES.md and nothing under docs/ is touched. Checks on 5437511:
+  `validate_catalog.py` (Catalogue OK: 46 sources), `dataset_pipeline.py validate` (`"valid": true`), unittest (OK),
+  `kb.py check` (`"index": "current"`).
+- **Nit, not blocking:** the probes manifest's earlier entries keep the old `runner_sha256`, while the runner script
+  changed (one line, the note). Old entries record the runner of their day, so this is acceptable.
+- **Suggestion for L1, not a finding:** a smaller input isolates the failing step. The intermediate liquid of the
+  error (water 66, n-hexane 34 kmol/h) flashed alone at 340 K and 200 kPa on SRK solves with nitrogen 0, 0.0001, 0.01,
+  0.046 (vapour fraction 0.0000), 0.2, 1, 3 and 10 kmol/h. It fails with nitrogen 0.001 kmol/h. The water-rich
+  liquid there is above 0.999999 water. So the failure is where a vapour is just appearing and one liquid is almost
+  pure: a hint for CHEPTA about the cause (extreme K-values with a phase fraction near zero).
+
+**Verdict: findings 1 to 9 are fixed as stated, and no new error was found.** The person's spot check is still pending.
+
+**Final spot-check items (kept, item 2 updated):**
+1. Largest effect: the PR plant gives the same answer on 0.6.3 and 0.6.4 (plant-pr-B4581.summary.json in
+   results-chepta-0.6.3/ and results-chepta-0.6.4/: 31-MEOH 4549.39 kmol/h at 99.717 %, 30-WATER 4581.0 kmol/h at
+   99.9996 %).
+2. Least sure: L1. Run `npx chepta request reports/replay-chepta-0.6.4/probes/results-chepta-0.6.4/vll-pr-339K-200kPa.request.json --summary`
+   and the vll-srk-340K-200kPa request in the same folder: both should end `not_converged`. If either solves for you,
+   L1 is wrong.
+3. Random: M7, MIXER1 alone on PR + MHV1 (results-chepta-0.6.4/u-mixer1-mhv1.output.json, outlet 300.00 K; 0.6.3
+   refused it).
