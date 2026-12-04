@@ -6,12 +6,12 @@
 |---|---|
 | Source | Al-Rabiah, Alqahtani, Al Darwish & Bin Naqyah 2022, *Processes* 10, 1801, doi 10.3390/pr10091801 (CC BY 4.0, p.1) |
 | Process | n-butanol + acetic acid to n-butyl acetate over Amberlyst-15 in a fixed bed; ester column; extractive distillation with 1,4-butanediol; solvent recovery; 92,500 t/yr (p.11); Aspen Plus, NRTL |
-| Stage | **dataset table** (docs/HANDOVER.md): transcribed, audited, rule A checked. **No CHEPTA plant run.** |
+| Stage | **plant runs on chepta 0.6.4 (2026-12-04)**: unit by unit, solvent loop closed; T-101 not reproducible in CHEPTA (pinch); whole plant closed only with a labelled T-101 stand-in. Results and every adjustment: [COMPARISON.md](COMPARISON.md); runs in [results-chepta-0.6.4/](results-chepta-0.6.4/) |
 | Material balances | **close within rounding** at every block and over the plant (13,510 kg/h in and out) |
 | Energy balances | **do not close**: the fresh-feed rows 1 and 2 carry about -9,340 kW too much together (stream 3 itself is consistent); stream 9 carries the uncooled solvent's enthalpy |
 | Rule A | all 5 components in chepta 0.6.3; 3 of 10 pairs estimated (allowed); the plant can start |
 | Rule D | the paper's product: 99.42 wt % ester, **0.52 wt % acetic acid** (derived) against 99.50 % min and 0.0100 % max in a supplier's sales specification |
-| Reviewed? | no; written by an AI session on 2026-11-27 |
+| Reviewed? | no; written by AI sessions on 2026-11-27 (dataset table) and 2026-12-04 (runs); the runs await the separate AI review |
 
 For the maintainer: [DATASET_TABLE.md](DATASET_TABLE.md) (one page; its questions a-e were decided by the maintainer on 2026-12-01, docs/HANDOVER.md).
 
@@ -125,6 +125,18 @@ the diol + water split appears at their temperatures. Reasons in [record.json](r
 - **Wastewater (stream 10):** 99.9 water, 0.1 butanol, 0.4 diol kmol/h: about 2.4 wt % organics (derived), sent to
   treatment (p.12). What a treatment plant accepts was not looked up: open.
 
+## What the chepta 0.6.4 runs found (2026-12-04; details in COMPARISON.md)
+
+- Rule A on 0.6.4: all components present; water + 1,4-butanediol is now fitted (Seo et al. 2024) and no longer splits
+  falsely; three pairs still estimated ([results-chepta-0.6.4/RULE_A_E.md](results-chepta-0.6.4/RULE_A_E.md)).
+- T-101 cannot make the paper's split in CHEPTA (ester-water heteroazeotrope; the estimated acid + butanol pair gives a
+  maximum-boiling azeotrope): every setting pinches with about half the ester overhead.
+- T-102 works with 40 stages (paper 29), solvent on stage 4, reflux 0.3, two liquids allowed; wastewater 0.982 water
+  (paper 0.995). T-103 and the solvent loop close (solvent 511.8 K, recycle 84.87 kmol/h).
+- Kinetic reactor variant: 68.92 % at the kinetics' equilibrium. Hot solvent variant: poor separation.
+- Rule C answers from the runs: no decanter (the condensed T-101 top is one liquid with the acid), 284 kPa is not
+  needed to keep the reactor liquid, the solvent must be cooled; the T-102/T-103 bottoms are hotter than 448 K steam.
+
 ## Run plan for the next task (docs/SIMULATION_PRACTICES.md, rules B, E, G, H)
 
 Full plan and the comparisons declared before runs: [record.json](record.json) (`run_plan`, `comparisons_declared`).
@@ -148,7 +160,7 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 
 | Unit | Setting | Paper | Ours | Change | Why | Runs |
 |---|---|---|---|---|---|---|
-| (none yet) | | | | | | |
+| (see [COMPARISON.md](COMPARISON.md), section 5: the adjustment table of the 0.6.4 runs) | | | | | | |
 
 ## Knowledge base
 
@@ -173,5 +185,10 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 | record.json | pre-run record: boundary, method, comparisons declared, run plan |
 | build_kb_rows.py | writes the knowledge-base rows (hashes of passages of the ignored PDF text) |
 | DATASET_TABLE.md | one page for the maintainer |
+| COMPARISON.md | the chepta 0.6.4 runs against the paper: unit by unit, loops, adjustment table, what did not help, capability requests |
+| run_chepta_0.6.4.py, model.py, steps_*.py | the runner (keeps every run with CHEPTA's version, commit and time) and the requests |
+| compare.py, summarize.py, profile.py | stream comparison with Table 7, short summaries, column profiles |
+| results-chepta-0.6.4/ | every 0.6.4 run (request, output, runs.json), RULE_A_E.md, capability-requests/ |
+| build_kb_rows_0_6_4.py | the 0.6.4 knowledge-base rows (append-only) |
 
 The PDF (sha256 9e9ccb94...) and the supplier specification are in the ignored `raw_papers/` folder, not committed.
