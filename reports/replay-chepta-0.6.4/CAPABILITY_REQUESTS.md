@@ -40,6 +40,12 @@ described one SRK point and offered PR as the alternative; a grid shows both met
   (SRK, classical rule) and
   [probes/results-chepta-0.6.4/vll-pr-339K-200kPa.request.json](probes/results-chepta-0.6.4/vll-pr-339K-200kPa.request.json)
   (PR): water 40, n-hexane 40, nitrogen 20 kmol/h, a flash at the feed's T and P.
+  A smaller input, from the AI reviewer's follow-up check:
+  [probes/results-chepta-0.6.4/vll-srk-340K-200kPa-small.request.json](probes/results-chepta-0.6.4/vll-srk-340K-200kPa-small.request.json):
+  water 66, n-hexane 34, nitrogen 0.001 kmol/h (close to the composition in `error.details.z` below), SRK, 340 K,
+  200 kPa. Lab reran it on 0.6.4: it fails already at the feed's own flash, "Feed F1: SRK flash at 340.00 K and
+  200.000 kPa: the feed is not stable as one phase (tangent-plane distance -3.4708), but no stable split into two or
+  three phases was found." (`NO_CONVERGENCE`).
 - **Outcome:** `not_converged`, `NO_CONVERGENCE`. SRK at 340 K, 200 kPa: "Flash drum FL: SRK flash at 340.00 K and
   200.000 kPa: the feed is not stable as one phase (tangent-plane distance -3.4733), but no stable split into two or
   three phases was found." PR at 339 K, 200 kPa: the same message with tangent-plane distance -3.6778.
