@@ -151,15 +151,97 @@ simulation is not handed to Lab while a chemical it needs is missing from CHEPTA
 missing chemicals and properties with where to find them (triethylene glycol, the ethylene oxide pairs), collected by
 Lab for CHEPTA to add (the maintainer, 2026-11-27).
 
+Lab's phase on 0.6.3 ended 2026-12-01; the end-of-phase message went to CHEPTA's coordinator. Its answer: the 0.6.3
+note's "column 15" meant SCDS15 of the ethyl acetate plant (request 19), not the methanol column. Next Lab phase:
+respecify SCDS15 by what matters (not a 99.99 mass % water bottoms purity every column exceeds); in the methanol case,
+record that the reboiler-temperature variant came from a misread note (the current result, bottoms 4581 kmol/h, is the
+paper's own flow and stands).
+
+Decided for the ethylene glycol case (the maintainer, 2026-12-01): the units the paper runs at 199-203 C run at
+195 C (below ethylene oxide's critical temperature in CHEPTA), recorded as an adjustment; Wilson is the property
+method for the whole plant. The plant still waits for CHEPTA to add triethylene glycol (rule A).
+
+Decided for the butyl acetate case (the maintainer, 2026-12-01; PR #40): (a) match the paper's 98.91 mol % product,
+report the acid against the Eastman grade, a grade-meeting variant later; (b) the solvent cooled as drawn (303 K),
+hot only as a variant; (c) run with the 3 Modified UNIFAC 2.0 pair estimates and record the warning; (d) impose the
+reactor conversion from Table 7, the kinetic reactor as a variant stopping near 68.9 %; (e) the 4 register rows and
+the declared tolerances approved. All components are in CHEPTA, so the plant runs first in Lab's next phase.
+
 Decided for the methanol case (the maintainer, 2026-11-27): PR with k_ij is the plant's method; the run with the
 bottoms flow at 4581 kmol/h is the current result; the CO2 left in the product (it fails IMPCA's acidity limit) is
 recorded, and a degassing step is a possible later variant.
 
 Waiting for the maintainer: the spot checks of #34 and #35 (2-3 items each, listed in each review file); topics by
 unit type (recommended) or by process; a separate private repository for held-out cases (recommended, before the first
-one is made); the speed target; Park et al. 2022's licence (Chemical Engineering Transactions terms); the 6 register
-problems proposed for ethylene glycol and butyl acetate; optionally a symptom term for "a specification met by a wrong
-root".
+one is made); the speed target; Park et al. 2022's licence (Chemical Engineering Transactions terms); optionally a symptom term for "a specification met by a wrong
+root". (The 8 register rows proposed for ethylene glycol and butyl acetate were approved on
+2026-11-27 and 2026-12-01.)
+
+## Lessons into the skills (the maintainer, 2026-11-27)
+
+A plant's general lessons move into the skills' pages (docs/SIMULATION_PRACTICES.md for simulation,
+docs/PROCESS_DESIGN.md for design) only when the coordinator has confirmed all three:
+1. the process is understood: the reason for each main choice is recorded (rule C);
+2. simulations around the main equipment have been run to show why its conditions were chosen (for example a
+   pressure, a solvent, a temperature scanned and its effect downstream);
+3. the balance is closed, or the reason it is not is understood in depth.
+Each lesson keeps the plain shape it has in the knowledge base (title, When, Do, Why, Check, Result), with a link to
+the knowledge-base row and its evidence. The skills' own pages stay short and point there. One short task (Sonnet)
+per plant, after its review is merged.
+
+## Lab's phase on CHEPTA 0.6.4 (started 2026-12-04)
+
+CHEPTA 0.6.4 was released on 2026-12-04 (tag v0.6.4, commit 53769a5). CHEPTA's notes for this phase are in
+FaireDose/CHEPTA, branch claude/trusting-euler-2prvu8, reports/lab-notes-next-phase.md. Until npm serves 0.6.4, workers
+run from a clone of the tag. The phase does, in this order (the maintainer, 2026-12-04: "don't forget"):
+1. Check CHEPTA's claims for M7, M8 and M9 and replay Lab's plants on 0.6.4, with the save-and-reopen check of a
+   workbench project (worker started 2026-12-04, branch claude/lab-064-replay). One table goes to CHEPTA's coordinator:
+   case, 0.6.3 result, 0.6.4 result, time, better/same/worse; then the plan for the phase.
+2. Run the butyl acetate plant, unit by unit under rules A-H with decisions a-e (after PR #40 merges).
+3. Ethylene glycol: TEG is in 0.6.4. First re-check Table 3 against the paper (CHEPTA's audit tool found 5 checks
+   outside the printed rounding: the evaporators remove about 29.8 % of the water against the text's "about 75 %"),
+   then rule A again (MEG + TEG and EO + TEG by Modified UNIFAC 2.0), then the plant at 195 C with Wilson.
+4. Ethyl acetate: respecify SCDS15 (CHEPTA's "column 15"); the column 11 nearest value; the faster design spec. In the
+   methanol case, record that the reboiler variant came from the misread note (the current result stands).
+5. The runs around the main equipment of methanol and ethyl acetate (rule C, condition 2); then their lessons go into
+   the skills (Sonnet, one task per plant).
+Also asked by CHEPTA for this phase: the design-specification test campaign (its notes, section 4, including the
+workbench's Design specs page) on Lab's closed plants; adopting its agent toolkit v2 into Lab (fix the audit's bare-"0"
+rounding first); judging a product flow, a trace composition and a recycle or duty, not only "converged".
+
+## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
+
+The maintainer's list "20 advanced process-design studies" (3 December 2026; screened against Lab at 8e5ef70, no
+simulations run). Each is to improve the skills and to find what CHEPTA must add. The list suggests starting with 01,
+05 and 10. Rule A applies to each one: check components, properties and pairs (and, here, unit models such as
+crystallizers, membranes, adsorption beds and solids) before any run.
+
+| # | Study | The question | Source |
+|---|---|---|---|
+| 01 | PTA purification crystallizers and heat recovery | How to split the pressure drop to recover flash heat and still get a filterable crystal size | [NIST ThermoML PTA solubility](https://trc.nist.gov/ThermoML/10.1021/je300263z.html), [Reliance PFR pp. 15-16](https://environmentclearance.nic.in/writereaddata/Online/TOR/03_Sep_2021_09590714765080425PFR.pdf#page=16), [Matsuo et al.](https://www.jstage.jst.go.jp/article/apcche/2004/0/2004_0_55/_pdf) |
+| 02 | Paracetamol crystallization with fines dissolution | When warming one stage removes enough fines to justify the yield loss | [author manuscript](https://www.sciencedirect.com/science/article/am/pii/S0263876218302685) |
+| 03 | Eutectic freeze crystallization of mixed brine | Which solid appears first; where ice and a salt are recovered separately | [Lewis et al.](https://www.coolseparations.nl/wp-content/uploads/2017/12/Lewis-Design-of-a-EFC-process-for-multi-component-waste-water-stream-2010.pdf) |
+| 04 | PTA crystallizer effluent polishing by adsorption | Which impurity limits water reuse; how to sequence two resin beds | [Khachane et al.](https://pure.rug.nl/ws/files/14537932/2003SepSciTechnolKhachane.pdf) |
+| 05 | Furfural and acetic acid recovery (MIBK column, two-liquid condenser) | Can one property model predict both distillates and the bottoms at the measured heating power | [Pokki et al.](https://www.aidic.it/cet/18/69/004.pdf) |
+| 06 | Heat-integrated pressure-swing distillation, acetone/chloroform | Can the high-pressure condenser drive the low-pressure reboiler at the purities | [Processes 12(1) 14](https://www.mdpi.com/2227-9717/12/1/14) |
+| 07 | Propionic acid dehydration with entrainer recovery | When a decanter makes a second column unnecessary | [Frolkova et al.](https://www.mdpi.com/2305-7084/6/5/83) |
+| 08 | Heat loss in a multiple dividing-wall pilot column | How far the vapour load departs from the boil-up inferred from power | [Ränger et al.](https://www.mdpi.com/2305-7084/7/4/68) |
+| 09 | Brine concentrator with mechanical vapour compression | What compression and cycle sustain evaporation as salt builds up | [Processes 13(7) 1963](https://www.mdpi.com/2227-9717/13/7/1963) |
+| 10 | Kraft black-liquor evaporation with a second vapour compressor | Where an extra compressor displaces live steam in a multi-effect train | [Eng. Proc. 37 50](https://www.mdpi.com/2673-4591/37/1/50) |
+| 11 | Seawater reverse osmosis with pressure recovery | How much reject-brine pressure recovery cuts kWh per m3 of permeate | [Kim et al.](https://www.deswater.com/DWT_articles/TDWT_I_51_4-6_J/TDWT_A_705549/TDWT_A_705549_O.pdf) |
+| 12 | Small-scale LNG with mixed refrigerants | Which refrigerant component can go with the least extra compressor work | [Hwang et al.](https://www.mdpi.com/1996-1073/14/12/3677) |
+| 13 | Dynamic MEA carbon capture at Mongstad | How circulation and holdup set the delay after a flue-gas change | [Montañés et al., TCM papers p. 106](https://gassnova.no/app/uploads/sites/5/2022/04/07-Process-modelling-Scale-up-and-Cost-reduction.pdf#page=106) |
+| 14 | Two-stage membrane cascade for biogas | High permeance or high selectivity first, for methane recovery | [Energies 19(10) 2294](https://www.mdpi.com/1996-1073/19/10/2294) |
+| 15 | Cyclic pressure/vacuum swing adsorption for biomethane | Which rinse and evacuation sequence trades methane loss against purity | [Karimi et al.](https://bibliotecadigital.ipb.pt/server/api/core/bitstreams/32520fd9-2e36-43ba-beea-bb52dddc23a3/content) |
+| 16 | Autothermal envelope of an ammonia converter | How far feed or inerts can change before three beds lose self-sufficiency | [RSC Adv. 2018](https://pubs.rsc.org/en/content/articlepdf/2018/ra/c8ra06821f) |
+| 17 | Citric acid to triethyl citrate by reactive distillation | How ethanol in the reactive zone changes conversion and selectivity | [DOE/MSU report, Tables 7.1-7.2](https://files.core.ac.uk/download/pdf/71319506.pdf#page=113) |
+| 18 | Cryogenic air separation with argon side rectifier | How the two pressures set heat exchange and purity | [ChemSep/COCO casebook](https://www.cocosimulator.org/downloads/Winter07_Taylor_ChemSep.pdf), [industrial ASU exergy](https://www.mdpi.com/1099-4300/24/2/272) |
+| 19 | Biomass fast pyrolysis and hydrotreating | How the assumed bio-oil composition sets hydrogen demand and fuel yield | [NREL design report](https://www.nrel.gov/docs/fy14osti/61178.pdf) |
+| 20 | Cement preheater, precalciner, kiln and clinker cooler | Where recovered hot air cuts fuel without moving a heat deficit elsewhere | [Egyptian dry-kiln study](https://www.aensiweb.com/old/jasr/jasr/2013/4245-4254.pdf) |
+
+Several need models CHEPTA does not have yet (population balances, dynamics, membranes, adsorption beds, solids and
+dust). For each, the first Lab task is a rule A and rule F screen: what CHEPTA 0.7 can run today, what to request,
+and the alternative available now. Licences are checked before any source enters data/sources.json.
 
 ## Open questions for the maintainer
 

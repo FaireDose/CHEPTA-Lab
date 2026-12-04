@@ -1,0 +1,983 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "water",
+      "ethylene-oxide",
+      "ethylene-glycol",
+      "diethylene-glycol",
+      "user:triethylene-glycol"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Ethylene glycol",
+        "property": "Vapour pressure",
+        "unit": "K",
+        "range": [
+          290,
+          560
+        ],
+        "at": 274.28,
+        "side": "below",
+        "distance": 15.720000000000027,
+        "how": "the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there)",
+        "kind": "vapourPressure",
+        "message": "Ethylene glycol: vapour pressure at 274.28 K is 15.72 K below its range (290-560 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data. Where: S11, MIX102.",
+        "where": [
+          "S11",
+          "MIX102"
+        ],
+        "short": "Ethylene glycol: vapour pressure extrapolated 15.72 K below its range"
+      }
+    ],
+    "streams": {
+      "in0": {
+        "id": "in0",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "water",
+          "ethylene-oxide",
+          "ethylene-glycol",
+          "diethylene-glycol",
+          "user:triethylene-glycol"
+        ],
+        "flow_kmol_h": {
+          "water": 1130,
+          "ethylene-oxide": 0,
+          "ethylene-glycol": 0,
+          "diethylene-glycol": 0,
+          "user:triethylene-glycol": 0
+        },
+        "flows": [
+          1130,
+          0,
+          0,
+          0,
+          0
+        ],
+        "F_kmol_h": 1130,
+        "mass_kg_h": 20357.2664,
+        "z": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "T_K": 303.15,
+        "P_kPa": 3500,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "fraction": 1,
+            "composition": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "h_J_mol": -43611.38777750341,
+            "F_kmol_h": 1130,
+            "flow_kmol_h": {
+              "water": 1130,
+              "ethylene-oxide": 0,
+              "ethylene-glycol": 0,
+              "diethylene-glycol": 0,
+              "user:triethylene-glycol": 0
+            }
+          }
+        ],
+        "h_J_mol": -43611.38777750341,
+        "H_kW": -13689.130052383016,
+        "MW": 18.01528,
+        "warnings": [
+          "Wilson at 3500 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "Ethylene oxide + Diethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.285 in ln gamma (root mean square; at most 1.17).",
+          "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+          "Ethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "Diethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data)."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Water",
+              "Ethylene oxide"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethylene glycol"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 19 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/water_ethylene-glycol_101kPa_kamihama2012.json); checked against the older compilation on the Wikipedia ethylene glycol data page (validation/data/water_ethylene_glycol_760mmHg.json), to which it was fitted before. AAD 0.09 K in T, 0.0005 in y (max 0.18 K, 0.0017). Check against water_ethylene_glycol_760mmHg.json: AAD 3.11 K in T, 0.0134 in y (max 7.15 K, 0.0322). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.001 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water",
+              "wikipedia-ethylene-glycol-data"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Diethylene glycol"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Triethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Ethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Diethylene glycol"
+            ],
+            "set": "fitted-yang2014",
+            "tier": "fitted",
+            "source": "Fitted to 11 bubble temperatures (T-x, Barker's method; no consistent vapour compositions) at 40.0 kPa from Yang et al., J. Chem. Eng. Data 59 (2014) 1273-1280 (data public in the NIST TRC ThermoML Archive; validation/data/vle/diethylene-glycol_ethylene-glycol_10-1021-je401020e_40.0kPa_tx.json). AAD 0.11 K in T (max 0.35 K; no vapour compositions).",
+            "source_ids": [
+              "yang2014-bdo-ethylene-glycol",
+              "nist-thermoml-archive"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Diethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 400.67, 517.67 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.285); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 416.83, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.339); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 470.31, 510.16, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00912); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Diethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 517.67, 533.84, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00117); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          }
+        ]
+      },
+      "in1": {
+        "id": "in1",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "water",
+          "ethylene-oxide",
+          "ethylene-glycol",
+          "diethylene-glycol",
+          "user:triethylene-glycol"
+        ],
+        "flow_kmol_h": {
+          "water": 9684.444,
+          "ethylene-oxide": 170.751,
+          "ethylene-glycol": 14.805,
+          "diethylene-glycol": 0,
+          "user:triethylene-glycol": 0
+        },
+        "flows": [
+          9684.444,
+          170.751,
+          14.805,
+          0,
+          0
+        ],
+        "F_kmol_h": 9870,
+        "mass_kg_h": 182908.90334807997,
+        "z": [
+          0.9812,
+          0.0173,
+          0.0015,
+          0,
+          0
+        ],
+        "T_K": 274.28,
+        "P_kPa": 3500,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.9812000000000001,
+              0.017300000000000003,
+              0.0015000000000000002,
+              0,
+              0
+            ],
+            "h_J_mol": -45509.782304072854,
+            "F_kmol_h": 9870,
+            "flow_kmol_h": {
+              "water": 9684.444000000001,
+              "ethylene-oxide": 170.75100000000003,
+              "ethylene-glycol": 14.805000000000003,
+              "diethylene-glycol": 0,
+              "user:triethylene-glycol": 0
+            }
+          }
+        ],
+        "h_J_mol": -45509.782304072854,
+        "H_kW": -124772.65315033308,
+        "MW": 18.531803784,
+        "warnings": [
+          "Wilson at 3500 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "Ethylene oxide + Diethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.285 in ln gamma (root mean square; at most 1.17).",
+          "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+          "Ethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "Diethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "Ethylene glycol: vapour pressure at 274.28 K is 15.72 K below its range (290-560 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Water",
+              "Ethylene oxide"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethylene glycol"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 19 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/water_ethylene-glycol_101kPa_kamihama2012.json); checked against the older compilation on the Wikipedia ethylene glycol data page (validation/data/water_ethylene_glycol_760mmHg.json), to which it was fitted before. AAD 0.09 K in T, 0.0005 in y (max 0.18 K, 0.0017). Check against water_ethylene_glycol_760mmHg.json: AAD 3.11 K in T, 0.0134 in y (max 7.15 K, 0.0322). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.001 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water",
+              "wikipedia-ethylene-glycol-data"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Diethylene glycol"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Triethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Ethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Diethylene glycol"
+            ],
+            "set": "fitted-yang2014",
+            "tier": "fitted",
+            "source": "Fitted to 11 bubble temperatures (T-x, Barker's method; no consistent vapour compositions) at 40.0 kPa from Yang et al., J. Chem. Eng. Data 59 (2014) 1273-1280 (data public in the NIST TRC ThermoML Archive; validation/data/vle/diethylene-glycol_ethylene-glycol_10-1021-je401020e_40.0kPa_tx.json). AAD 0.11 K in T (max 0.35 K; no vapour compositions).",
+            "source_ids": [
+              "yang2014-bdo-ethylene-glycol",
+              "nist-thermoml-archive"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Diethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 400.67, 517.67 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.285); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 416.83, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.339); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 470.31, 510.16, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00912); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Diethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 517.67, 533.84, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00117); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          }
+        ]
+      },
+      "out-out": {
+        "id": "out-out",
+        "name": null,
+        "spec": "PH",
+        "components": [
+          "water",
+          "ethylene-oxide",
+          "ethylene-glycol",
+          "diethylene-glycol",
+          "user:triethylene-glycol"
+        ],
+        "flow_kmol_h": {
+          "water": 10814.444,
+          "ethylene-oxide": 170.751,
+          "ethylene-glycol": 14.805,
+          "diethylene-glycol": 0,
+          "user:triethylene-glycol": 0
+        },
+        "flows": [
+          10814.444,
+          170.751,
+          14.805,
+          0,
+          0
+        ],
+        "F_kmol_h": 11000,
+        "mass_kg_h": 203266.16974808,
+        "z": [
+          0.9831312727272726,
+          0.015522818181818183,
+          0.001345909090909091,
+          0,
+          0
+        ],
+        "T_K": 277.221507743269,
+        "P_kPa": 3500,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.9831312727272727,
+              0.015522818181818184,
+              0.0013459090909090912,
+              0,
+              0
+            ],
+            "h_J_mol": -45314.765411780616,
+            "F_kmol_h": 11000,
+            "flow_kmol_h": {
+              "water": 10814.444,
+              "ethylene-oxide": 170.75100000000003,
+              "ethylene-glycol": 14.805000000000003,
+              "diethylene-glycol": 0,
+              "user:triethylene-glycol": 0
+            }
+          }
+        ],
+        "h_J_mol": -45314.765411780616,
+        "H_kW": -138461.783202663,
+        "MW": 18.47874270437091,
+        "warnings": [
+          "Wilson at 3500 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "Ethylene oxide + Diethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.285 in ln gamma (root mean square; at most 1.17).",
+          "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+          "Ethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "Diethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "Ethylene glycol: vapour pressure at 277.22 K is 12.78 K below its range (290-560 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Water",
+              "Ethylene oxide"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethylene glycol"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 19 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/water_ethylene-glycol_101kPa_kamihama2012.json); checked against the older compilation on the Wikipedia ethylene glycol data page (validation/data/water_ethylene_glycol_760mmHg.json), to which it was fitted before. AAD 0.09 K in T, 0.0005 in y (max 0.18 K, 0.0017). Check against water_ethylene_glycol_760mmHg.json: AAD 3.11 K in T, 0.0134 in y (max 7.15 K, 0.0322). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.001 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water",
+              "wikipedia-ethylene-glycol-data"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Diethylene glycol"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Triethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Ethylene glycol"
+            ],
+            "set": "user",
+            "tier": "user",
+            "source": "Your own data: Lab's Wilson fit (derived), fit_pairs.mjs on chepta 0.6.3",
+            "source_ids": []
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Diethylene glycol"
+            ],
+            "set": "fitted-yang2014",
+            "tier": "fitted",
+            "source": "Fitted to 11 bubble temperatures (T-x, Barker's method; no consistent vapour compositions) at 40.0 kPa from Yang et al., J. Chem. Eng. Data 59 (2014) 1273-1280 (data public in the NIST TRC ThermoML Archive; validation/data/vle/diethylene-glycol_ethylene-glycol_10-1021-je401020e_40.0kPa_tx.json). AAD 0.11 K in T (max 0.35 K; no vapour compositions).",
+            "source_ids": [
+              "yang2014-bdo-ethylene-glycol",
+              "nist-thermoml-archive"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Diethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 400.67, 517.67 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.285); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 416.83, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.339); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Ethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 470.31, 510.16, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00912); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          },
+          {
+            "pair": [
+              "Diethylene glycol",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 517.67, 533.84, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.00117); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {},
+    "blocks": {
+      "S11": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "MK": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "MIX102": {
+        "type": "mixer",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": -5.3085386753082275e-8
+        },
+        "notes": []
+      },
+      "P0": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "S11",
+      "MK",
+      "MIX102",
+      "P0"
+    ],
+    "loops": [],
+    "balance": {
+      "material_kmol_h": {
+        "water": 0,
+        "ethylene-oxide": 0,
+        "ethylene-glycol": 0,
+        "diethylene-glycol": 0,
+        "user:triethylene-glycol": 0
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 1.1,
+      "energy_kW": -5.3085386753082275e-8
+    }
+  },
+  "checks": {
+    "material_kmol_h": 0,
+    "energy_kW": -5.3085386753082275e-8,
+    "blocks": {
+      "S11": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "MK": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "MIX102": {
+        "material": 0,
+        "energy_kW": -5.3085386753082275e-8
+      },
+      "P0": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 1.1,
+    "loops": []
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Water",
+          "Ethylene oxide"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethylene glycol"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Diethylene glycol"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Water",
+          "Triethylene glycol"
+        ],
+        "set": "user",
+        "tier": "user"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Ethylene glycol"
+        ],
+        "set": "user",
+        "tier": "user"
+      },
+      {
+        "pair": [
+          "Ethylene glycol",
+          "Diethylene glycol"
+        ],
+        "set": "fitted-yang2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Diethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Ethylene glycol",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Diethylene glycol",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "missing_pairs": [],
+    "estimated_pairs": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Diethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Ethylene oxide + Diethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.285 in ln gamma (root mean square; at most 1.17).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 65.588798,
+          "b_ji": 72.482716
+        },
+        "T_K": [
+          283.66,
+          400.67,
+          517.67
+        ],
+        "rms_ln_gamma": 0.285
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 187.7697,
+          "b_ji": 65.452404
+        },
+        "T_K": [
+          283.66,
+          416.83,
+          550
+        ],
+        "rms_ln_gamma": 0.339
+      },
+      {
+        "pair": [
+          "Ethylene glycol",
+          "Triethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Ethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 356.95307,
+          "b_ji": -793.51119
+        },
+        "T_K": [
+          470.31,
+          510.16,
+          550
+        ],
+        "rms_ln_gamma": 0.00912
+      },
+      {
+        "pair": [
+          "Diethylene glycol",
+          "Triethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Diethylene glycol + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 107.98461,
+          "b_ji": -127.64867
+        },
+        "T_K": [
+          517.67,
+          533.84,
+          550
+        ],
+        "rms_ln_gamma": 0.00117
+      }
+    ],
+    "notes": [],
+    "warnings": []
+  },
+  "reproduction": {
+    "library": "0.6.3",
+    "input_hash": "d9d2853272f76f9b",
+    "method": {
+      "model": "WILSON",
+      "vapour": "ideal"
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Water",
+          "Ethylene oxide"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethylene glycol"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Diethylene glycol"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Water",
+          "Triethylene glycol"
+        ],
+        "set": "user",
+        "tier": "user"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Ethylene glycol"
+        ],
+        "set": "user",
+        "tier": "user"
+      },
+      {
+        "pair": [
+          "Ethylene glycol",
+          "Diethylene glycol"
+        ],
+        "set": "fitted-yang2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Diethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Ethylene glycol",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "Diethylene glycol",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "databank_hash": "70a88ec416755ea6",
+    "user_data_hash": "622e52dd31162cd7"
+  },
+  "run": {
+    "id": "run-mwzj54ki-1",
+    "input_hash": "d9d2853272f76f9b",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "done",
+    "elapsed_ms": 170.405205,
+    "timing": {
+      "total_s": 0.039,
+      "blocks": {
+        "S11": {
+          "calls": 1,
+          "s": 0.014
+        },
+        "MK": {
+          "calls": 1,
+          "s": 0.006
+        },
+        "MIX102": {
+          "calls": 1,
+          "s": 0.015
+        },
+        "P0": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [],
+      "columnRestart": "previous"
+    }
+  }
+}
