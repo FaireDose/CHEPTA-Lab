@@ -14,7 +14,7 @@ def fl(d):
 
 def stream_line(sid, s):
     ph = "+".join(p["type"][0] for p in s.get("phases", []))
-    return f"  {sid:>16}: {s['T_K']:.2f} K {s['P_kPa']:.1f} kPa VF {s.get('VF', 0):.4f} [{ph}] F {s.get('F_kmol_h', 0):.3f} | {fl(s['flow_kmol_h'])} | H {s.get('H_kW', 0):.0f} kW"
+    return f"  {sid:>16}: {s['T_K'] or 0:.2f} K {s['P_kPa'] or 0:.1f} kPa VF {(s.get('VF') or 0):.4f} [{ph}] F {(s.get('F_kmol_h') or 0):.3f} | {fl(s['flow_kmol_h'])} | H {(s.get('H_kW') or 0):.0f} kW"
 
 
 def summary(rid, streams=True, warn=False):

@@ -100,3 +100,15 @@ def outlet_feed(out_json, sid, bid="IN", **over):
     kw = {"T_K": s["T_K"], "P_kPa": s["P_kPa"]}
     kw.update(over)
     return feed(bid, {k: v for k, v in s["flow_kmol_h"].items() if v > 1e-12}, **kw)
+
+
+# Diagnostic only (never the base case; decision c runs the estimate): the acetic acid + 1-butanol pair taken as ideal
+# (NRTL b = 0) through CHEPTA's user data, to see whether the Modified UNIFAC 2.0 estimate alone makes T-101 pinch.
+UD_AA_BUOH_IDEAL = {"pairs": {"acetic-acid+1-butanol": {"NRTL": {"b_ij": 0.0, "b_ji": 0.0, "alpha": 0.3},
+                    "source": {"name": "CHEPTA-Lab diagnostic: the pair taken as ideal (no data); not a property claim"}}}}
+
+
+def with_user_data(r, ud):
+    r = copy.deepcopy(r)
+    r["input"]["user_data"] = ud
+    return r

@@ -56,3 +56,22 @@ for xb in (0.05, 0.235):
 # p06 stream 3 at 363 K (VF flash refused: K-values at 25.5 kPa): T-P flashes at 20-100 kPa
 for P in (20.0, 30.0, 40.0, 60.0, 100.0, 284.0):
     RUNS.append((f"p06b-s3-363-P{int(P)}", flash(M.flows("3"), {"T_K": 363.0, "P_kPa": P}), f"stream 3, T-P flash 363 K, {P} kPa (workaround for p06)"))
+
+# p08: why T-101 pinches (runs b03): binary bubble points at T-101's pressure, 324 kPa, for the pairs of the pinch
+for a, b in (("acetic-acid", "1-butanol"), ("acetic-acid", "n-butyl-acetate")):
+    for xa in (0.05, 0.2, 0.4, 0.6, 0.8, 0.95):
+        RUNS.append((f"p08-{a[:4]}-{b[:4]}-x{xa}", flash({a: xa, b: round(1 - xa, 3)}, {"P_kPa": 324.0, "VF": 0.0001}),
+                     f"{a} + {b}, x({a}) {xa}, bubble point at 324 kPa"))
+# the pinch composition of b03 (stage 20): x BuOH 0.147, AA 0.335, BuAc 0.518 at 324 kPa
+RUNS.append(("p08-pinch-b03", flash({"1-butanol": 0.1471, "acetic-acid": 0.3354, "n-butyl-acetate": 0.5175}, {"P_kPa": 324.0, "VF": 0.0001}),
+             "T-101 pinch composition of run b03 (stage 20), bubble point at 324 kPa"))
+
+# p09 (diagnostic): acid + butanol bubble points at 324 kPa with the pair ideal (user data)
+for xa in (0.2, 0.6, 0.8):
+    RUNS.append((f"p09-diag-aabuoh-ideal-x{xa}", M.with_user_data(flash({"acetic-acid": xa, "1-butanol": round(1 - xa, 3)}, {"P_kPa": 324.0, "VF": 0.0001}), M.UD_AA_BUOH_IDEAL),
+                 f"DIAGNOSTIC: acid + butanol ideal, x(acid) {xa}, bubble point 324 kPa"))
+
+# p10: n-butyl acetate + water at 101.325 kPa (the heteroazeotrope that carries the ester up T-101): T-P flashes
+for T in (362.0, 363.0, 363.5, 364.0, 365.0):
+    RUNS.append((f"p10-buac-water-T{T}", flash({"n-butyl-acetate": 0.3, "water": 0.7}, {"T_K": T, "P_kPa": 101.325}),
+                 f"n-butyl acetate + water, x(BuAc) 0.3, {T} K, 101.325 kPa: where the heteroazeotrope boils"))
