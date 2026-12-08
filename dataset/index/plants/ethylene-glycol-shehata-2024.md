@@ -145,7 +145,7 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 6, 'Direct hydration of ethylene oxide' (Fig. 3a description, Eqs. 5-7; the section starts after the p. 5 footer); Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 8, p. 14, EO-MEG rows; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Runs b03, b05 (paper T: 2112 and 2576 kmol/h vapour against 1203 and 1052), c03/c04 limiting case, e04; COMPARISON.md. <!-- ethylene-glycol-shehata-2024.effects-set-by-vapour-flow -->
 
-## recycle (4)
+## recycle (5)
 
 - **Water recycle about 8.5 times the fresh oxide, with a fresh-water make-up for the water reacted**
   - When: The reactor needs about 10 mol water per mol oxide but only 1 mol reacts.
@@ -162,6 +162,14 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Result: Baseline reproduced on the section basis. Limit: the 75 % reading was not run (not needed for the baseline).
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 6, 'Direct hydration of ethylene oxide' (Fig. 3a description, Eqs. 5-7; the section starts after the p. 5 footer); Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 8, p. 14, EO-MEG rows; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Table 3 (p.10) streams 4, 1, WATER REC; text p.8; run e04; the maintainer's boundary decision 2026-12-08. <!-- ethylene-glycol-shehata-2024.section-vs-total-water -->
+- **Fourth plant attempt (tower bottoms free, MEG side draw fixed): the MEG column fails on the first pass**
+  - When: The closed plant is retried with every component given a free exit and no free side draw (avoiding request R3).
+  - Do: Run once, as decided by the coordinator (2026-12-08), and record the failing unit; no tuning around it.
+  - Why: It asks what the saved evidence could not: does the Table 3 baseline close as a plant on this engine?
+  - Check: Exit 5, NO_CONVERGENCE: the MEG column's bubble-point start met ethylene oxide above its critical temperature (469.03 K), and both continuations stopped.
+  - Result: Not closed. Disposition: Table 3 baseline reproduced unit by unit; plant not closed on chepta 0.6.4; requests R2, R3 and the reformulation recorded.
+  - Status: failed — Lab's CHEPTA run (chepta@0.6.4) did not converge or missed its target.
+  - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Run p04 (114 s); COMPARISON.md, whole plant; CHEPTA_REQUESTS_0.6.4.md R2. <!-- ethylene-glycol-shehata-2024.plant-attempt-4-meg-column-eo-start -->
 - **Closing a large water recycle: every component needs an exit whose rate follows its inventory**
   - When: A plant's unit runs are matched with fixed product rates and the recycle is then closed.
   - Do: Before closing, list each component's exits; keep at least one exit per component free (a purity, reflux or duty specification, not a fixed rate). Here: the dehydration tower by reflux and bottoms water, not by a fixed bottoms rate.

@@ -146,6 +146,19 @@ ROWS = [
         "The closed plant did not converge.", "Component exits fixed by rate.", "Whole flowsheet with one tear and design specs.",
         "A converging loop.", ["The recommended fourth attempt was not run (the task's limit of three)."], symptom="recycle-drift",
         informed_by=[{"row": "larsson-skogestad-2000-plantwide.fix-a-recycle-flow", "helped": "partly", "note": "fixing 11 made the water inventory determinate; MEG's exits were the missing part"}]),
+    row("plant-attempt-4-meg-column-eo-start", ["ev-water-loop"], "plant-large-water-recycle", "plant", "recycle",
+        ALL5, ["recycle-loop", "hazardous-component"], ["chepta-0.6.4", "wilson", "closed-water-loop"],
+        "failed", "chepta_run", ["p04-plant-closed-deh-free-meg-side-fixed"],
+        {"title": "Fourth plant attempt (tower bottoms free, MEG side draw fixed): the MEG column fails on the first pass",
+         "when": "The closed plant is retried with every component given a free exit and no free side draw (avoiding request R3).",
+         "do": "Run once, as decided by the coordinator (2026-12-08), and record the failing unit; no tuning around it.",
+         "why": "It asks what the saved evidence could not: does the Table 3 baseline close as a plant on this engine?",
+         "check": "Exit 5, NO_CONVERGENCE: the MEG column's bubble-point start met ethylene oxide above its critical temperature (469.03 K), and both continuations stopped.",
+         "result": "Not closed. Disposition: Table 3 baseline reproduced unit by unit; plant not closed on chepta 0.6.4; requests R2, R3 and the reformulation recorded.",
+         "note": "Run p04 (114 s); COMPARISON.md, whole plant; CHEPTA_REQUESTS_0.6.4.md R2."},
+        "The closed plant did not converge.", "Free exits, fixed side draw.", "Whole flowsheet, one tear, design specs.",
+        "A converging loop.", ["CHEPTA also notes that a 307.8 mol/s side draw larger than the liquid reaching its stage has no solution; which cause dominates was not tested (one run only)."],
+        symptom="no-convergence"),
 ]
 
 if __name__ == "__main__":

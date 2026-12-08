@@ -125,9 +125,17 @@ README): the side draw meets it (water 0.004, DEG 0.045 wt %); the distillate la
 | p02 | as p01, direct substitution | NO_CONVERGENCE (exit 5) | 29.9 s | the same, same iteration: not the accelerated guess. Net change per pass MEG +3.36, water -3.34 kmol/h: MEG has only fixed-rate exits and accumulates |
 | p03 | product rates freed (tower: reflux 0.3304 + water 0.0020; MEG column: side rate free) | NO_CONVERGENCE (exit 5) | 49.0 s | MEG column at iteration 2: "a side draw whose rate is found among the MESH equations takes a product specification"; reduced in r01, r02 (request R3) |
 
+| p04 (the coordinator's decision, 2026-12-08: exactly one further attempt) | tower as p03 (bottoms free), MEG column as p01 (side draw fixed 1107.99, heavy free), Broyden | NO_CONVERGENCE (exit 5) | 114.0 s | **MEG column on the first pass**: its bubble-point start failed ("Ethylene oxide: no heat of vaporization at 469.03 K, at or above its critical temperature (468.92 K)", request R2); both continuations stopped (99.51 % and 43.93 % of the way); CHEPTA adds that a 307.8 mol/s liquid draw larger than the liquid reaching stage 4 has no solution |
+
+p04's justification (recorded as the coordinator gave it): p01/p02 failed on a specification error now understood and
+p03 on a characterised engine limit (R3); this formulation avoids both, so it asked what the saved evidence could not:
+does the Table 3 baseline close as a plant? It does not on chepta 0.6.4: the MEG column, fed by the tower specified
+by reflux and bottoms water, met a trace of EO above its critical temperature in its starting profile. Not tuned
+further (the coordinator's bound: one run). **Disposition: Table 3 baseline reproduced unit by unit; plant not closed
+on 0.6.4; R3 and the reformulation recorded.**
+
 The tear stream changed by 2.8e-3 and 3.4e-4 (relative) on the first passes of p01 and p02, so the loop itself was
-contracting; each failure was a column's. No plant number is reported as a result. Recommended next attempt (not run;
-the task allowed three): p03's tower with p01's MEG column (side-draw rate fixed, heavy product rate free).
+contracting; each failure was a column's. No plant number is reported as a result. That formulation was run as p04 (above) and failed in the MEG column.
 
 ## What is imposed and what is predicted
 

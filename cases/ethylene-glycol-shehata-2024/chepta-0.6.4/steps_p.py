@@ -1,4 +1,4 @@
-"""Step P: the whole plant with its water recycle (at most 3 attempts, the coordinator's stop condition).
+"""Step P: the whole plant with its water recycle (at most 3 attempts, the coordinator's stop condition; a fourth, p04, by the coordinator's decision of 2026-12-08).
 Settings are those found unit by unit (steps a-h; README adjustment table). The water loop (the maintainer,
 2026-11-27: fix a recycle flow, let the make-up follow): stream 13 goes to a splitter that sends a fixed 9870 kmol/h
 (Table 3 stream 11) back as 11 and the rest to a purge; a design spec varies the make-up water so the purge is 1 kmol/h

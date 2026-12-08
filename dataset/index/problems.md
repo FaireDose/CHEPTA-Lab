@@ -23,7 +23,7 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | rxn-ethylene-oxide-hydration-heavy-glycols | reaction | pfr | hazardous-component,side-products | 1/1/0/1 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
 | sep-water-from-dilute-glycol | separation | distillation,flash,reactor-evaporator | dilute-product,heat-recovery-potential,heat-sensitive,side-products | 3/1/0/3 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
 | sep-glycol-homologues-heat-sensitive | separation | distillation,process-route | heat-sensitive,side-products,trace-impurity-limit | 3/0/0/2 | 0 | 1 | 1/0/0 | ethylene-glycol-shehata-2024 |
-| plant-large-water-recycle | plant | heat-exchange,recycle | component-without-exit,dilute-product,heat-recovery-potential,purge-and-make-up,recycle-loop | 2/1/0/3 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
+| plant-large-water-recycle | plant | heat-exchange,recycle | component-without-exit,dilute-product,hazardous-component,heat-recovery-potential,purge-and-make-up,recycle-loop | 2/2/0/3 | 0 | 1 | 0/0/0 | ethylene-glycol-shehata-2024 |
 | rxn-butanol-esterification-fixed-bed | reaction | pfr | equilibrium-limited-reaction,exothermic-reaction | 1/0/0/1 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
 | sep-ester-from-close-boiling-acid-alcohol | separation | distillation | associating-acid-vapour,azeotrope-min-boiling,close-boiling,trace-impurity-limit | 1/0/0/1 | 0 | 2 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
 | sep-alcohol-water-azeotrope-heavy-solvent | separation | extractive-distillation | associating-acid-vapour,azeotrope-heterogeneous,azeotrope-min-boiling,two-liquid-phases | 1/0/0/2 | 0 | 1 | 0/0/0 | butyl-acetate-al-rabiah-2022 |
@@ -60,7 +60,7 @@ W/F/L/U: rows worked / failed / lead / untested (for CHEPTA runs, the latest eng
 | reactive-distillation | purity-short | 0/0/2/0 | 0 | 2 | 0/0/0 | othman-2024-meg-reactive-distillation,steffen-2024-rd-modelling-review |
 | reactive-distillation | slow | 0/0/1/0 | 0 | 1 | 0/0/0 | steffen-2024-rd-modelling-review |
 | reactive-distillation | wrong-phase | 0/0/2/0 | 0 | 2 | 1/0/1 | al-rabiah-2022,othman-2024-meg-reactive-distillation |
-| recycle | no-convergence | 0/3/2/0 | 0 | 3 | 1/1/0 | ethyl-acetate-piotrowski-2021,larsson-skogestad-2000-plantwide,palomar-2024-il-process-simulation |
+| recycle | no-convergence | 0/4/2/0 | 0 | 4 | 1/1/0 | ethyl-acetate-piotrowski-2021,ethylene-glycol-shehata-2024,larsson-skogestad-2000-plantwide,palomar-2024-il-process-simulation |
 | recycle | purity-short | 0/1/0/0 | 0 | 1 | 0/0/0 | ethyl-acetate-piotrowski-2021 |
 | recycle | recycle-drift | 1/2/1/0 | 0 | 3 | 4/0/0 | andreasen-2022-dwsim-evaluation,ethyl-acetate-piotrowski-2021,ethylene-glycol-shehata-2024 |
 | recycle | section-fails | 1/2/0/0 | 0 | 2 | 2/0/0 | ethyl-acetate-piotrowski-2021,methanol-co2-campos-2022 |

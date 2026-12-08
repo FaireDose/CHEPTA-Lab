@@ -27,7 +27,7 @@ is met by 0.6.4 ([RULE_A.md](RULE_A.md)).
 | Conditions | 199-203 C (472-476 K), 1600-3480 kPa; EO 1.5-10.9 mol % in water and glycols; Wilson |
 | Smallest input | [chepta-0.6.4/reduced/r2-eo-water-200C.request.json](chepta-0.6.4/reduced/r2-eo-water-200C.request.json): 90 kmol/h water and 10 kmol/h ethylene oxide, 473.15 K, 3480 kPa, Wilson |
 | Expected | a liquid (the mixture is far below its bubble pressure at 3480 kPa) with EO as a dissolved supercritical component, as Henry's law or an equation-of-state liquid would give |
-| Observed | exit 2, `invalid_input`, `OUT_OF_RANGE`: "Ethylene oxide: no heat of vaporization at 473.15 K, at or above its critical temperature (468.92 K): there is no liquid there (its record covers 160.65-445.47 K)." (runs a03, a05) |
+| Observed | exit 2, `invalid_input`, `OUT_OF_RANGE`: "Ethylene oxide: no heat of vaporization at 473.15 K, at or above its critical temperature (468.92 K): there is no liquid there (its record covers 160.65-445.47 K)." (runs a03, a05). Also in the whole plant (run p04): the MEG column's bubble-point start met it at 469.03 K, although the column runs at 13 kPa, and its continuations then stopped |
 | Decision needed | whether CHEPTA should treat a dilute supercritical component in an activity-model liquid (Henry's constant, or a liquid enthalpy path that does not need its heat of vaporization above Tc) |
 | Today's alternative | the maintainer's cap (2026-12-01): those units run at 195 C, recorded as an adjustment; EVA_1's pressure is then lowered to 1453 kPa to keep the paper's vapour |
 | Likely solved? | uncertain (a modelling choice; Lab's judgement) |

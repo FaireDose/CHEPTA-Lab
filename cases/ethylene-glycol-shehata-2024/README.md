@@ -7,7 +7,7 @@
 | Transcribed | the 14 streams of Table 3 (mass t/yr, kmol/h, 8 mole fractions) and the T and P printed on Fig. 5 for 30 streams in [streams.json](streams.json); every block, connection, setting of Table 1 and p.8, and the 15 energy streams of Table 8 in [equipment.json](equipment.json); each value with its locator and as printed |
 | Paper's own balances | **close within rounding except in three places**: the water recycle (11 is 3 kmol/h above WATER REC), and so the plant's water (+3.5 kmol/h); the MEG column, whose feed has no water (0.0) while its products carry 0.0023 (2.6 kmol/h). Two streams' mole fractions do not sum to 1 (MEG Column FEED 0.9978, DEG+TEG 1.0023). Everything else, reactor atoms included, closes ([STREAM_AUDIT.md](STREAM_AUDIT.md)) |
 | Text against tables | 11 disagreements kept (below), among them the feed heater (4.446 MW in the text, 44,462.57 kW in Table 8), the evaporators' share of the water (75 % in the text, 29.8 % from Table 3) and the reactor selectivity (85/15 in Table 1, 98/2 from Table 3) |
-| Simulated | **chepta 0.6.4, branch-pinned (stacked on PR #43), 2026-12-08**: rule A met (TEG released); the Table 3 baseline reproduced unit by unit (reactor imposed; effects, dehydration tower and MEG column predicted, within 1 % on flows); plant **not closed** after the 3 allowed attempts (p01-p03: each failed in a column at loop iteration 2-3; cause found, next attempt recommended). See "Stage on chepta 0.6.4" below. The 0.6.3 runs in before-rule-a-stop/ stay quarantined and void |
+| Simulated | **chepta 0.6.4, branch-pinned (stacked on PR #43), 2026-12-08**: rule A met (TEG released); the Table 3 baseline reproduced unit by unit (reactor imposed; effects, dehydration tower and MEG column predicted, within 1 % on flows); plant **not closed** in 4 attempts (p01-p03, and p04 by the coordinator's decision): each failed in a column. Disposition: Table 3 baseline reproduced unit by unit; plant not closed on 0.6.4; R3 and the reformulation recorded. See "Stage on chepta 0.6.4" below. The 0.6.3 runs in before-rule-a-stop/ stay quarantined and void |
 | For the maintainer | [DATASET_TABLE.md](DATASET_TABLE.md): one page with streams, units, what is known and missing, the planned blocks and method, open questions |
 | Reviewed | AI full check (Claude Opus 5.5, 2026-11-27): [dataset/reviews/eg-dataset-table-review.md](../../dataset/reviews/eg-dataset-table-review.md), 2 major, 8 minor, 7 nits, fixed or answered in its "Follow-up by the builder". **Person spot check: not yet** (the maintainer records it). Draft, written by an AI session on 2026-11-27 |
 
@@ -72,8 +72,12 @@ replaces the water the reaction consumes.
     **MEG column** was refused at iteration 2: "a side draw whose rate is found among the MESH equations takes a
     product specification". Reduced (r01, r02): inside a loop the side-draw rate's search is bracketed to 80 % of the
     feed and misses the answer (97 %, found alone in h07): **request R3**.
-  - **Recommended next attempt (not run, beyond the limit):** p03's tower (free bottoms rate) with p01's MEG column
-    (side-draw rate fixed, heavy rate free: MEG then leaves by the heavy product and the tower's bottoms, both free).
+  - **p04** (the coordinator's decision, 2026-12-08, exactly one further run: the formulation recommended after p03,
+    avoiding both the specification error and R3): p03's tower (free bottoms) with p01's MEG column (side draw fixed,
+    heavy free). Failed on the first pass in the **MEG column**: its bubble-point start met EO above its critical
+    temperature (469.03 K; request R2) and both continuations stopped. Not tuned further.
+  - **Disposition:** Table 3 baseline reproduced unit by unit; plant not closed on 0.6.4; R3 and the reformulation
+    recorded. The 75 % sensitivity case was not run.
 
 ### Adjustment table
 
@@ -93,8 +97,8 @@ replaces the water the reaction consumes.
 | MEG column | trays, pressure | 26 trays, 12.5 / 13 kPa | 28 stages, 13 kPa | one pressure | as above | h06, h07 |
 | MEG column | draw | side draw (text p.8; the maintainer) | liquid side draw on stage 4 + distillate 5 kmol/h | - | the side draw sends the water overhead | h07 |
 | MEG column | specifications | heavy 20.43 kmol/h with 0.472 MEG | heavy rate free; MEG 0.472 in heavy + condenser 21,513.56 kW (unit); side rate 1107.99 + D 5 + condenser (plant) | heavy -0.31 kmol/h | 20.43 with 0.472 MEG is infeasible (DEG + TEG fed = 19.94 kmol/h) | h01, h04, h06, h07 |
-| E-105 | exchanger | feed / product exchanger | open: a heater (cold side to 41.12 C) and a cooler (hot side to 34.65 C) | not coupled | keeps one recycle loop; duties compared | p01, p02 |
-| Water loop | recycle and make-up | 11 = 9870 kmol/h, make-up 1130 | splitter fixes 11 at 9870, make-up by design spec, purge 1 kmol/h | +1 kmol/h purge | the loop's water needs an exit that depends on its inventory; Table 3's own water balance is 3.5 kmol/h off (audit) | p01, p02 |
+| E-105 | exchanger | feed / product exchanger | open: a heater (cold side to 41.12 C) and a cooler (hot side to 34.65 C) | not coupled | keeps one recycle loop; duties compared | p01-p04 |
+| Water loop | recycle and make-up | 11 = 9870 kmol/h, make-up 1130 | splitter fixes 11 at 9870, make-up by design spec, purge 1 kmol/h | +1 kmol/h purge | the loop's water needs an exit that depends on its inventory; Table 3's own water balance is 3.5 kmol/h off (audit) | p01-p04 |
 
 ## Why this plant
 
