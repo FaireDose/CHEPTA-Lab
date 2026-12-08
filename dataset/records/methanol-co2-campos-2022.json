@@ -5431,6 +5431,77 @@
       "verification_required": [],
       "rationale_classification": "lab_inference",
       "legacy_origin": null
+    },
+    {
+      "id": "methanol-co2-campos-2022.lesson-fair-speed-comparison",
+      "evidence_ids": [
+        "methanol-co2-campos-2022.ev-methods"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "plant-gas-recycle-with-purge",
+        "level": "plant",
+        "operation_type": "recycle",
+        "symptom": "slow",
+        "components": [
+          "carbon-dioxide",
+          "carbon-monoxide",
+          "hydrogen",
+          "methanol",
+          "nitrogen",
+          "water"
+        ],
+        "behaviours": [
+          "non-condensable-gas",
+          "recycle-loop"
+        ],
+        "conditions": [
+          "lesson",
+          "applies-beyond-plant",
+          "engine-replay",
+          "closed-plant"
+        ],
+        "objective": {
+          "product": "methanol",
+          "judged_on": "The same streams as the previous release's accepted run (31-MEOH 4549.39 kmol/h at 99.717 %, 30-WATER 4581.0 kmol/h at 99.9996 %); time on the same machine and inputs."
+        },
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/methanol-co2-campos-2022/results-chepta-0.6.4/plant-pr-B4581"
+          ],
+          "engine": "chepta@0.6.4"
+        },
+        "summarises": [
+          "methanol-co2-campos-2022.plant-closed-pr-064",
+          "methanol-co2-campos-2022.plant-mhv1-bottoms-4581-064"
+        ],
+        "plain": {
+          "title": "Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted",
+          "when": "A new engine release solves a closed plant faster or in a different number of iterations than the last accepted run.",
+          "do": "Compare only runs with the same request file (same input hash) on the same machine; read what the iteration count counts; keep the previous accepted result as the baseline until every product, recycle and duty agrees.",
+          "why": "Timings from different machines or with other runs sharing the cores are not comparable, and an iteration count can include a Jacobian built in extra passes, so a converged answer says nothing yet about speed or correctness.",
+          "check": "Input hash equal; largest relative difference in any component flow; the counted iterations split into loop passes and Jacobian passes.",
+          "result": "On 0.6.4 the PR plant gives the same streams as 0.6.3 (largest component-flow difference 3.1e-5) in 507 s against 750 s, but on another machine, so no speed-up is claimed; its 57 counted iterations are 27 loop passes plus a 30-pass Jacobian."
+        }
+      },
+      "obstacle": "A release replay reports a faster or different-looking solve of an accepted plant.",
+      "mechanism": "Like-for-like comparison of inputs, machine and what the counter counts.",
+      "operation": "Lesson over the 0.6.4 replay of the closed methanol plant.",
+      "expected_change": "A speed or iteration claim that holds.",
+      "alternatives": [],
+      "limits": [
+        "The 0.6.3 baseline run is cases/methanol-co2-campos-2022/results-chepta-0.6.3/plant-pr-B4581 (750 s, 28 iterations), the same input hash 9f0bf35e6a062a2b.",
+        "Times on 0.6.4 were measured with up to three runs sharing 4 cores; they are upper bounds (reports/replay-chepta-0.6.4.md).",
+        "Draft, written by the Lab coordinator (an AI session) on 2026-12-08 from the rows it summarises; not reviewed by a person."
+      ],
+      "verification_required": [
+        "An AI review session checks each number against the summarised rows and their runs."
+      ],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
     }
   ],
   "runs": [],
