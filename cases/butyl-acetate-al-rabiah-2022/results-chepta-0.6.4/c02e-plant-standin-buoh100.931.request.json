@@ -1,0 +1,362 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F1",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "acetic-acid": 100.9
+      },
+      "T_K": 298.2,
+      "P_kPa": 111
+     }
+    },
+    {
+     "id": "F2",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 100.931
+      },
+      "T_K": 298.2,
+      "P_kPa": 111.0
+     }
+    },
+    {
+     "id": "V101",
+     "type": "flash",
+     "spec": {
+      "T_K": 298.2,
+      "P_kPa": 111.0
+     }
+    },
+    {
+     "id": "P101",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 284.0
+     }
+    },
+    {
+     "id": "R101",
+     "type": "conversion-reactor",
+     "spec": {
+      "reactions": [
+       {
+        "reaction": "est",
+        "key": "1-butanol",
+        "conversion": 0.698113
+       }
+      ],
+      "T_K": 363.0,
+      "P_kPa": 284.0
+     }
+    },
+    {
+     "id": "P102",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 304.0
+     }
+    },
+    {
+     "id": "T101SPLIT",
+     "type": "separator",
+     "spec": {
+      "fractions": {
+       "1-butanol": [
+        0.997685185,
+        "rest"
+       ],
+       "acetic-acid": [
+        0.976635514,
+        "rest"
+       ],
+       "n-butyl-acetate": [
+        0.008928571,
+        "rest"
+       ],
+       "water": [
+        1.0,
+        "rest"
+       ],
+       "bdo": [
+        0.0,
+        "rest"
+       ]
+      }
+     }
+    },
+    {
+     "id": "T101TOP",
+     "type": "heater",
+     "spec": {
+      "T_K": 411.1,
+      "P_kPa": 284.0
+     }
+    },
+    {
+     "id": "T101BOT",
+     "type": "heater",
+     "spec": {
+      "T_K": 444.9,
+      "P_kPa": 324.0
+     }
+    },
+    {
+     "id": "VLV6",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 132.0
+     }
+    },
+    {
+     "id": "E101",
+     "type": "heater",
+     "spec": {
+      "T_K": 308.2,
+      "P_kPa": 132.0
+     }
+    },
+    {
+     "id": "PV",
+     "type": "product"
+    },
+    {
+     "id": "P7",
+     "type": "product"
+    },
+    {
+     "id": "F8",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "bdo": 0.07
+      },
+      "T_K": 298.2,
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "M101",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "VLV5",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "T102",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 40,
+      "feed_stage": [
+       4,
+       30
+      ],
+      "P_kPa": 142.0,
+      "condenser": "total",
+      "reflux_ratio": 0.3,
+      "distillate_kmol_h": 100.9,
+      "phases": "VLL"
+     }
+    },
+    {
+     "id": "T103",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 20,
+      "feed_stage": 8,
+      "P_kPa": 142.0,
+      "condenser": "total",
+      "reflux_ratio": 2.0,
+      "bottoms_kmol_h": 439.95
+     }
+    },
+    {
+     "id": "E102",
+     "type": "heater",
+     "spec": {
+      "T_K": 303.2,
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "P10",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "1",
+     "from": "F1.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "2",
+     "from": "F2.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "12",
+     "from": "T103.distillate",
+     "to": "V101.in",
+     "tear": true,
+     "guess": {
+      "flow_kmol_h": {
+       "1-butanol": 42.16876675771007,
+       "acetic-acid": 41.79747444341854,
+       "n-butyl-acetate": 0.0014565137367917094,
+       "water": 0.8330898020213475,
+       "bdo": 0.065212483153012
+      },
+      "T_K": 408.00491133330405,
+      "P_kPa": 142
+     }
+    },
+    {
+     "id": "V101-vap",
+     "from": "V101.vapour",
+     "to": "PV.in"
+    },
+    {
+     "id": "3",
+     "from": "V101.liquid",
+     "to": "P101.in"
+    },
+    {
+     "id": "3p",
+     "from": "P101.out",
+     "to": "R101.in"
+    },
+    {
+     "id": "4r",
+     "from": "R101.out",
+     "to": "P102.in"
+    },
+    {
+     "id": "4",
+     "from": "P102.out",
+     "to": "T101SPLIT.in"
+    },
+    {
+     "id": "5s",
+     "from": "T101SPLIT.out",
+     "to": "T101TOP.in"
+    },
+    {
+     "id": "6s",
+     "from": "T101SPLIT.out",
+     "to": "T101BOT.in"
+    },
+    {
+     "id": "5",
+     "from": "T101TOP.out",
+     "to": "VLV5.in"
+    },
+    {
+     "id": "6",
+     "from": "T101BOT.out",
+     "to": "VLV6.in"
+    },
+    {
+     "id": "6v",
+     "from": "VLV6.out",
+     "to": "E101.in"
+    },
+    {
+     "id": "7",
+     "from": "E101.out",
+     "to": "P7.in"
+    },
+    {
+     "id": "8",
+     "from": "F8.out",
+     "to": "M101.in"
+    },
+    {
+     "id": "14",
+     "from": "E102.out",
+     "to": "M101.in",
+     "tear": true,
+     "guess": {
+      "flow_kmol_h": {
+       "1-butanol": 2.269950405551571e-06,
+       "acetic-acid": 0.04386035627663556,
+       "bdo": 439.90613737377083
+      },
+      "T_K": 303.2,
+      "P_kPa": 142
+     }
+    },
+    {
+     "id": "9",
+     "from": "M101.out",
+     "to": "T102.in"
+    },
+    {
+     "id": "5v",
+     "from": "VLV5.out",
+     "to": "T102.in"
+    },
+    {
+     "id": "10",
+     "from": "T102.distillate",
+     "to": "P10.in"
+    },
+    {
+     "id": "11",
+     "from": "T102.bottoms",
+     "to": "T103.in"
+    },
+    {
+     "id": "13",
+     "from": "T103.bottoms",
+     "to": "E102.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "est",
+     "name": "esterification of 1-butanol (Eq. 1)",
+     "stoichiometry": {
+      "acetic-acid": -1,
+      "1-butanol": -1,
+      "n-butyl-acetate": 1,
+      "water": 1
+     },
+     "phase": "liquid"
+    }
+   ],
+   "solver": {
+    "method": "direct",
+    "tolerance": 1e-05,
+    "maxIterations": 400
+   }
+  }
+ }
+}
