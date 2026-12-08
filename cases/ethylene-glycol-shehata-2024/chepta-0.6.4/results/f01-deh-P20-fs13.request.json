@@ -1,0 +1,123 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "water",
+    "ethylene-oxide",
+    "ethylene-glycol",
+    "diethylene-glycol",
+    "triethylene-glycol"
+   ],
+   "thermo": {
+    "model": "WILSON"
+   },
+   "blocks": [
+    {
+     "id": "F1",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "water": 6797.9145,
+       "ethylene-oxide": 5.5545,
+       "ethylene-glycol": 1110.9,
+       "diethylene-glycol": 11.109,
+       "triethylene-glycol": 8.7285
+      },
+      "T_K": 423.15,
+      "P_kPa": 400.0
+     }
+    },
+    {
+     "id": "VLV",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 20.0
+     }
+    },
+    {
+     "id": "DEH",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 17,
+      "feed_stage": 13,
+      "P_kPa": 20.0,
+      "condenser": "total",
+      "bottoms_kmol_h": 1133.0,
+      "specifications": [
+       {
+        "kind": "purity",
+        "product": "bottoms",
+        "component": "water",
+        "value": 0.0023
+       }
+      ]
+     }
+    },
+    {
+     "id": "P-Water-Rec-5",
+     "type": "product"
+    },
+    {
+     "id": "P-MEG-Column-FEED",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "in-F1",
+     "from": "F1.out",
+     "to": "VLV.in"
+    },
+    {
+     "id": "1v",
+     "from": "VLV.out",
+     "to": "DEH.in"
+    },
+    {
+     "id": "Water-Rec-5",
+     "from": "DEH.distillate",
+     "to": "P-Water-Rec-5.in"
+    },
+    {
+     "id": "MEG-Column-FEED",
+     "from": "DEH.bottoms",
+     "to": "P-MEG-Column-FEED.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "R1",
+     "name": "EO hydration to MEG (Eq. 5)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "water": -1,
+      "ethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R2",
+     "name": "MEG + EO to DEG (Eq. 6)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "ethylene-glycol": -1,
+      "diethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R3",
+     "name": "DEG + EO to TEG (Eq. 7)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "diethylene-glycol": -1,
+      "triethylene-glycol": 1
+     },
+     "phase": "liquid"
+    }
+   ]
+  }
+ }
+}

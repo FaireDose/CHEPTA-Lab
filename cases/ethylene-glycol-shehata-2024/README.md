@@ -7,12 +7,94 @@
 | Transcribed | the 14 streams of Table 3 (mass t/yr, kmol/h, 8 mole fractions) and the T and P printed on Fig. 5 for 30 streams in [streams.json](streams.json); every block, connection, setting of Table 1 and p.8, and the 15 energy streams of Table 8 in [equipment.json](equipment.json); each value with its locator and as printed |
 | Paper's own balances | **close within rounding except in three places**: the water recycle (11 is 3 kmol/h above WATER REC), and so the plant's water (+3.5 kmol/h); the MEG column, whose feed has no water (0.0) while its products carry 0.0023 (2.6 kmol/h). Two streams' mole fractions do not sum to 1 (MEG Column FEED 0.9978, DEG+TEG 1.0023). Everything else, reactor atoms included, closes ([STREAM_AUDIT.md](STREAM_AUDIT.md)) |
 | Text against tables | 11 disagreements kept (below), among them the feed heater (4.446 MW in the text, 44,462.57 kW in Table 8), the evaporators' share of the water (75 % in the text, 29.8 % from Table 3) and the reactor selectivity (85/15 in Table 1, 98/2 from Table 3) |
-| Simulated | **no valid run**: stopped at rule A, TEG missing from chepta 0.6.3 (see "Status after the maintainer's answers"); runs made before that decision are kept in before-rule-a-stop/, not results |
+| Simulated | **chepta 0.6.4, branch-pinned (stacked on PR #43), 2026-12-08**: rule A met (TEG released); the Table 3 baseline reproduced unit by unit (reactor imposed; effects, dehydration tower and MEG column predicted, within 1 % on flows); plant **not closed** after the 3 allowed attempts (p01-p03: each failed in a column at loop iteration 2-3; cause found, next attempt recommended). See "Stage on chepta 0.6.4" below. The 0.6.3 runs in before-rule-a-stop/ stay quarantined and void |
 | For the maintainer | [DATASET_TABLE.md](DATASET_TABLE.md): one page with streams, units, what is known and missing, the planned blocks and method, open questions |
 | Reviewed | AI full check (Claude Opus 5.5, 2026-11-27): [dataset/reviews/eg-dataset-table-review.md](../../dataset/reviews/eg-dataset-table-review.md), 2 major, 8 minor, 7 nits, fixed or answered in its "Follow-up by the builder". **Person spot check: not yet** (the maintainer records it). Draft, written by an AI session on 2026-11-27 |
 
 The paper's numbers are an Aspen HYSYS 11 simulation ("glycol package", conversion reactors; Table 1, p.3), not
 measurements: agreement with CHEPTA, later, will be two models agreeing.
+
+## Stage on chepta 0.6.4 (2026-12-08): rule A met, Table 3 baseline unit by unit, plant not closed (3 attempts)
+
+Written by an AI worker session (Claude Opus 5.5), 2026-12-08. **Every run: chepta 0.6.4, branch-pinned (stacked on
+PR #43)** (npm `chepta@0.6.4`, tag v0.6.4, commit 53769a5), Wilson for the whole plant. Draft: no person has checked
+it, no human review is recorded. Runs, failures included, with CHEPTA's code, message and time:
+[chepta-0.6.4/results/runs.json](chepta-0.6.4/results/runs.json); the request builders are
+[chepta-0.6.4/](chepta-0.6.4/) (`model.py`, `steps_*.py`, `run.py`). The 49 runs in
+[before-rule-a-stop/](before-rule-a-stop/README.md) stay **quarantined and void**; no number from them is used here.
+
+**Decisions recorded for this stage**
+
+| Date | Who | Decision |
+|---|---|---|
+| 2026-12-08 | the maintainer | Boundary: stream 4 feeds the first effect; stream 1 leaves the third effect to the dehydration tower; WATER REC also collects the dehydration water. **Table 3 is the baseline**: the three effects remove about 2,885 of 9,683 kmol/h water (29.8 %). The text's "about 75 %" is a sensitivity case, only after the baseline (not run here) |
+| 2026-12-01 | the maintainer | Units the paper runs at 199-203 C run at 195 C (below EO's critical temperature in CHEPTA), as an adjustment; Wilson for the whole plant |
+| 2026-12-08 | the coordinator, relaying | Evaporator duty compared with 17.8 MW = Q1+Q2+Q3 (17,757 kW, Table 8), heat passed between effects not counted twice; heat integration and costing are 0.8 work |
+
+### The plant in plain words
+
+Fresh ethylene oxide and recycled water (about 9 mol water per mol oxide) are mixed, pumped to 3.5 MPa, warmed against
+the MEG product and heated to reaction temperature. In the reactor nearly all the oxide reacts: mostly with water to
+MEG, a little with MEG to DEG and with DEG to TEG; the large water excess keeps the heavy glycols down. The reactor
+outlet (stream 4: 88 % water) then loses part of its water in **three evaporator effects** at falling pressure (1600,
+804.5, 400 kPa): each is a valve and a heated flash, and each vapour is cooled. They remove 29.8 % of the water
+(Table 3). The remaining 86 % water solution (stream 1) goes to a **vacuum dehydration tower** (15-20 kPa) that
+boils off the rest of the water overhead and leaves crude glycol (98 % MEG) at the bottom. A second **vacuum MEG
+column** (12.5-13 kPa) separates the MEG product from a heavy DEG + TEG stream; MEG is drawn as a side stream so that
+the little water left leaves in a small top stream. All the water (the effects' condensed vapours, the dehydration
+distillate, the MEG column's top) is mixed (WATER REC), chilled, pumped and sent back to the reactor; a make-up
+replaces the water the reaction consumes.
+
+### Results (details in [COMPARISON.md](COMPARISON.md); rule A in [RULE_A.md](RULE_A.md); requests in [CHEPTA_REQUESTS_0.6.4.md](CHEPTA_REQUESTS_0.6.4.md))
+
+- **Rule A met**: TEG is a released component of 0.6.4; every pair exists (5 fitted or databank, 5 estimated by
+  Modified UNIFAC 2.0); no unit stopped by TEG's data.
+- **Reactor**: stream 4 reproduced (conversions imposed from Table 3's extents, so by construction); duty -40.5 MW
+  predicted vs Q-100 -32.9 MW.
+- **Feed heater**: 51.8 MW predicted (to 195 C) vs 44.46 MW (Table 8) and 4.446 MW (text): supports Table 8.
+- **Three effects**: matched by their vapour flows; water removed 2,875 vs 2,885 kmol/h (29.7 vs 29.8 %);
+  EVA_2 174.43 C (paper 175), EVA_3 148.71 C (150), EVA_1 at 195 C needs 1453 kPa (paper 202.8 C, 1600 kPa).
+  **Duty 19,336 kW vs 17,757 kW (+8.9 %).** Dissolved EO sets most of the vapour (limiting case c01-c04).
+- **Dehydration tower**: streams reproduced (distillate 6801 vs 6802 kmol/h; bottoms 149.3 vs 149 C); at the paper's
+  condenser duty the reboiler is 94,772 vs 94,108 kW (+0.7 %).
+- **MEG column**: MEG as a side draw: 1107.99 vs 1113 kmol/h (-0.45 %), 99.951 wt % MEG, 0.004 wt % water, 0.045 wt %
+  DEG (meets polyester grade; the paper's own product does not on water); reboiler 21,017 vs 20,870 kW (+0.7 %).
+  Table 3's heavy product (20.43 kmol/h with 0.472 MEG) is infeasible by mass balance (h01, h04).
+- **Plant: not closed** (stop condition: at most 3 whole-plant attempts). Water loop closed with one tear (11),
+  a splitter fixing 11 at 9870 kmol/h, the make-up by design spec (purge 1 kmol/h), the effects by design specs on
+  their vapours. The loop was converging (tear change 2.8e-3 then 3.4e-4 per pass) when a column failed:
+  - p01 (Broyden) and p02 (direct substitution), identical: the **dehydration tower** (bottoms fixed 1133 kmol/h +
+    the paper's condenser duty) did not converge at iteration 3. Same failure without acceleration, so not the guess.
+    The loop's net change per pass (MEG +3.36, water -3.34 kmol/h) shows why: with the tower's bottoms and the MEG
+    side draw both at fixed rates, the MEG made (about 1111.6 kmol/h net, Table 3 extents) has fixed exits (about
+    1108) and accumulates in the water recycle. A specification error of Lab's, not CHEPTA's.
+  - p03 (rates freed: tower by reflux 0.3304 + water 0.0020 in bottoms; MEG column with its side-draw rate free): the
+    **MEG column** was refused at iteration 2: "a side draw whose rate is found among the MESH equations takes a
+    product specification". Reduced (r01, r02): inside a loop the side-draw rate's search is bracketed to 80 % of the
+    feed and misses the answer (97 %, found alone in h07): **request R3**.
+  - **Recommended next attempt (not run, beyond the limit):** p03's tower (free bottoms rate) with p01's MEG column
+    (side-draw rate fixed, heavy rate free: MEG then leaves by the heavy product and the tower's bottoms, both free).
+
+### Adjustment table
+
+| Unit | Setting | Paper | Ours | Change | Why | Runs |
+|---|---|---|---|---|---|---|
+| Fresh EO | state | 149.6 C, 3534 kPa (bubble point) | 149.5 C, 3534 kPa | -0.1 K, given by T | a P + VF = 0 feed is refused when a glycol is listed (request R1); CHEPTA's bubble temperature is 149.54 C | a01, reduced/r1-control-eo-only |
+| E-100, reactor | outlet T | 200 / 199 C | 195 C | -5 / -4 K | the maintainer's cap (2026-12-01): EO's critical temperature 195.77 C | a02-a05 |
+| E-100, reactor | pressure | 3450 to 3480 kPa | 3450 kPa in the plant (3480 alone) | -30 kPa | a heater does not raise pressure | a02, p01 |
+| Reactor | model | conversion reactor (Table 1) | conversion reactor, extents from Table 3 imposed as series conversions | none | Table 1's 85/15 selectivity disagrees with Table 3 (98/2); Table 3 is the baseline | a04 |
+| EVA_1 | P, T | 1600 kPa, 202.8 C | **1452.6 kPa**, 195 C | -147 kPa | the cap; P set by a design spec on the paper's vapour (810 kmol/h) | b01, d01, e01, e04 |
+| EVA_2 | T | 175 C | **174.43 C** | -0.57 K | design spec on the vapour (1203 kmol/h); P + VF refused at 804.5 kPa (R1) | b03, b04, d02, e02, e04 |
+| EVA_3 | T | 150 C | **148.71 C** | -1.29 K | design spec on the vapour (1052 kmol/h) | b05, b06, e04 |
+| E-104 | outlet P | 895 kPa | 804.5 kPa | -90.5 kPa | outlet kept at the effect's pressure (a cooler) | e04 |
+| Dehydration tower | trays, pressure | 15 trays, 15 / 20 kPa | 17 equilibrium stages, 20 kPa | one pressure | a CHEPTA column has no pressure drop; 20 kPa (reboiler) kept, 15 kPa checked | f01, f02 |
+| Dehydration tower | feed stage | not printed | 5 | - | 5, 9, 13 give the same products; 5 is fastest | f01 |
+| Dehydration tower | specifications | not printed | unit: bottoms 1133 + water 0.0023; plant: bottoms 1133 + the paper's condenser duty 107,392.75 kW | - | the separation first; the paper's duty reproduces its reboiler within 0.7 % | f01, g01, g02 |
+| MEG column | trays, pressure | 26 trays, 12.5 / 13 kPa | 28 stages, 13 kPa | one pressure | as above | h06, h07 |
+| MEG column | draw | side draw (text p.8; the maintainer) | liquid side draw on stage 4 + distillate 5 kmol/h | - | the side draw sends the water overhead | h07 |
+| MEG column | specifications | heavy 20.43 kmol/h with 0.472 MEG | heavy rate free; MEG 0.472 in heavy + condenser 21,513.56 kW (unit); side rate 1107.99 + D 5 + condenser (plant) | heavy -0.31 kmol/h | 20.43 with 0.472 MEG is infeasible (DEG + TEG fed = 19.94 kmol/h) | h01, h04, h06, h07 |
+| E-105 | exchanger | feed / product exchanger | open: a heater (cold side to 41.12 C) and a cooler (hot side to 34.65 C) | not coupled | keeps one recycle loop; duties compared | p01, p02 |
+| Water loop | recycle and make-up | 11 = 9870 kmol/h, make-up 1130 | splitter fixes 11 at 9870, make-up by design spec, purge 1 kmol/h | +1 kmol/h purge | the loop's water needs an exit that depends on its inventory; Table 3's own water balance is 3.5 kmol/h off (audit) | p01, p02 |
 
 ## Why this plant
 
@@ -86,7 +168,7 @@ against the first effect's condenser 8,348 kW); the text names chilled water for
 streams on both sides. Table 8 matches the text where the text names it: the signed total (323 MW), the evaporators
 (17.76 MW), the MEG column (20.87 / 21.51 MW).
 
-## Components and property method (no run yet)
+## Components and property method (written 2026-11-27 for chepta 0.6.2/0.6.3; TEG is now in 0.6.4, see RULE_A.md)
 
 | Paper | CHEPTA | Note |
 |---|---|---|
@@ -117,7 +199,7 @@ glycol package, whose model is not printed. Reason, from chepta 0.6.2's own data
 Fig. 5 only the pressure carries the asterisk, and chepta 0.6.2's EO vapour pressure at 149.6 C is 3537.8 kPa (derived),
 0.11 % from 3534 kPa: the stream is saturated, so T and P would not fix its phase.
 
-## Status after the maintainer's answers (2026-11-27): stopped at rule A
+## Status after the maintainer's answers (2026-11-27): stopped at rule A (lifted on chepta 0.6.4, 2026-12-08)
 
 **TEG is missing from chepta 0.6.3 and is for CHEPTA to add** (the maintainer, 2026-11-27). Under rule A no plant run
 starts until it is there. The list of what is missing, with values, sources and licences, is
@@ -183,9 +265,7 @@ The full plan, fixed inputs, adjustable settings and the comparison criteria dec
 
 ### Adjustment table
 
-| Unit | Setting | Paper | Ours | Change | Why | Runs |
-|---|---|---|---|---|---|---|
-| (none yet) | | | | | | |
+Superseded: the adjustment table of the 0.6.4 runs is in "Stage on chepta 0.6.4" above.
 
 ## Knowledge base
 
@@ -217,6 +297,10 @@ plant-large-water-recycle. The maintainer approved them on 2026-11-27.
 | [streams.json](streams.json) | Table 3 (14 streams) and Fig. 5's T and P (30 streams), as printed |
 | [equipment.json](equipment.json) | Fig. 5 blocks and connections, Table 1, p.6, p.8 and p.13 settings, Table 8 |
 | [audit_balances.py](audit_balances.py) | the audit; writes [balance-results.json](balance-results.json) and [STREAM_AUDIT.md](STREAM_AUDIT.md) |
+| [RULE_A.md](RULE_A.md) | rule A on chepta 0.6.4: components, property ranges, pairs against every unit |
+| [COMPARISON.md](COMPARISON.md) | the Table 3 / Table 8 comparison, unit by unit, chepta 0.6.4 |
+| [CHEPTA_REQUESTS_0.6.4.md](CHEPTA_REQUESTS_0.6.4.md) | three reduced requests (R1-R3), written, not sent |
+| [chepta-0.6.4/](chepta-0.6.4/) | request builders (`model.py`, `steps_a.py` to `steps_r.py`), runner `run.py`, readers `show.py`, `compare.py`; `results/` every run with `runs.json` (code, message, time); `reduced/` the requests' smallest inputs; `kb_rows.py` the knowledge-base rows |
 | [record.json](record.json) | the pre-run case record: boundary, components, method, fixed and adjustable inputs, comparisons declared before runs, run plan. A study record (proposal 0002) needs a run; the first run task writes it |
 | [DATASET_TABLE.md](DATASET_TABLE.md) | the one-page dataset table for the maintainer |
 

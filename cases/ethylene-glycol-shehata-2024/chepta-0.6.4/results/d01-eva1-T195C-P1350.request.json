@@ -1,0 +1,111 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "water",
+    "ethylene-oxide",
+    "ethylene-glycol",
+    "diethylene-glycol",
+    "triethylene-glycol"
+   ],
+   "thermo": {
+    "model": "WILSON"
+   },
+   "blocks": [
+    {
+     "id": "F",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "water": 9683.3,
+       "ethylene-oxide": 170.5,
+       "ethylene-glycol": 1126.4,
+       "diethylene-glycol": 11.0,
+       "triethylene-glycol": 8.8
+      },
+      "T_K": 468.15,
+      "P_kPa": 3480.0
+     }
+    },
+    {
+     "id": "VLV",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 1350.0
+     }
+    },
+    {
+     "id": "EVA1",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 1350.0,
+      "T_K": 468.15
+     }
+    },
+    {
+     "id": "P-V",
+     "type": "product"
+    },
+    {
+     "id": "P-L",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "in-F",
+     "from": "F.out",
+     "to": "VLV.in"
+    },
+    {
+     "id": "v",
+     "from": "VLV.out",
+     "to": "EVA1.in"
+    },
+    {
+     "id": "V",
+     "from": "EVA1.vapour",
+     "to": "P-V.in"
+    },
+    {
+     "id": "L",
+     "from": "EVA1.liquid",
+     "to": "P-L.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "R1",
+     "name": "EO hydration to MEG (Eq. 5)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "water": -1,
+      "ethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R2",
+     "name": "MEG + EO to DEG (Eq. 6)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "ethylene-glycol": -1,
+      "diethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R3",
+     "name": "DEG + EO to TEG (Eq. 7)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "diethylene-glycol": -1,
+      "triethylene-glycol": 1
+     },
+     "phase": "liquid"
+    }
+   ]
+  }
+ }
+}

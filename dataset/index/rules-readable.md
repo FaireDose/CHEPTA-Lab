@@ -23,6 +23,6 @@ Agents use [problems.md](problems.md) and `python scripts/kb.py query` instead; 
 |---|---|---|
 | [butyl-acetate-al-rabiah-2022](plants/butyl-acetate-al-rabiah-2022.md) | - | 10 |
 | [ethyl-acetate-piotrowski-2021](plants/ethyl-acetate-piotrowski-2021.md) | 16 | 65 |
-| [ethylene-glycol-shehata-2024](plants/ethylene-glycol-shehata-2024.md) | - | 13 |
+| [ethylene-glycol-shehata-2024](plants/ethylene-glycol-shehata-2024.md) | - | 21 |
 | [methanol-co2-campos-2022](plants/methanol-co2-campos-2022.md) | 14 | 56 |
 | [pilot](plants/pilot.md) | - | 3 |
