@@ -112,3 +112,27 @@ def plant3():
 
 RUNS.append(("p03-plant-closed-free-rates", plant3,
              "whole plant, attempt 3 (last): DEH by reflux 0.3304 + water 0.0020 in bottoms (g02), MEG column side rate free (h07 specs); Broyden"))
+
+# Attempt 4 (the coordinator's decision, 2026-12-08: exactly one further attempt, no tuning around it). Justification:
+# p01/p02 failed on a specification error now understood (MEG with fixed-rate exits only) and p03 on a characterised
+# engine limit (R3); this formulation avoids both, so it answers what the saved evidence cannot: does the Table 3
+# baseline close as a plant? Tower as p03 (reflux 0.3304 + water 0.0020 in bottoms: bottoms rate free); MEG column
+# as p01 (side draw fixed 1107.99, distillate 5, condenser 21,513.56 kW: heavy product rate free).
+
+
+def plant4():
+    r = plant(MEG_SPEC, guess11=guess11(), solver={"timeLimit_s": 3200})
+    fs = r["input"]["flowsheet"]
+    for b in fs["blocks"]:
+        if b["id"] == "DEH":
+            b["spec"] = copy.deepcopy(DEH3)
+    for d in fs["designSpecs"]:
+        if d["id"] == "DS-EVA1":
+            d["vary"]["guess"] = 1452.61
+        if d["id"] == "DS-makeup":
+            d["vary"]["guess"] = 1132.5
+    return r
+
+
+RUNS.append(("p04-plant-closed-deh-free-meg-side-fixed", plant4,
+             "whole plant, attempt 4 (coordinator's decision): DEH bottoms free (p03), MEG side draw fixed and heavy free (p01); Broyden"))
