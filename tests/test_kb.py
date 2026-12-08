@@ -106,8 +106,24 @@ class KnowledgeBaseTests(unittest.TestCase):
         front = pages[kb.INDEX_READABLE]
         self.assertLessEqual(len(front.splitlines()), 40)
         for path in pages:
-            if path != kb.INDEX_READABLE:
+            if path == kb.INDEX_READABLE:
+                continue
+            if path.parent == kb.INDEX_READABLE.parent:  # a page beside the front page, e.g. lessons by topic
+                self.assertIn(f"({path.name})", front)
+            else:
                 self.assertIn(f"({path.parent.name}/{path.name})", front)
+
+    def test_lessons_by_topic_lists_each_current_lesson_once_with_its_status(self):
+        pages = self.pages()
+        if kb.LESSONS_BY_TOPIC not in pages:
+            self.skipTest("no plant lessons in the test corpus")
+        text = pages[kb.LESSONS_BY_TOPIC]
+        self.assertIn("Reviewed guidance", text)
+        rows, _ = kb.visible_decisions(self.corpus)
+        withdrawn = kb.corrected_by(rows)
+        for d in rows:
+            if kb.is_lesson(d) and d["id"] not in withdrawn:
+                self.assertEqual(text.count(f"[{d['keys']['plain']['title']}]("), 1, d["id"])
 
     def test_every_rule_on_exactly_one_topic_page_and_pages_stay_short(self):
         pages = self.pages()

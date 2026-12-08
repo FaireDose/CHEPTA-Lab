@@ -813,6 +813,7 @@ TOPICS = [
     ("other", "Other rules", "Rules no other topic takes yet", lambda k: True),
 ]
 RULES_DIR = INDEX_READABLE.parent / "rules"
+LESSONS_BY_TOPIC = INDEX_READABLE.parent / "lessons-by-topic.md"
 PLANTS_DIR = INDEX_READABLE.parent / "plants"
 NOT_PLAIN = ("not-yet-plain", "Rules not yet in plain words",
              "Literature rules still in their one-line form, until they are rewritten")
@@ -829,6 +830,30 @@ def topic_of(d):
 
 def is_lesson(d):
     return "summarises" in d["keys"]
+
+
+LESSON_TOPICS = ["Product grades", "Property selection and phase checks", "Column convergence and specifications",
+                 "Recycles and plant closure", "Exchangers and heat", "Reactors", "Other units"]
+
+
+def lesson_topic(d):
+    """The topic of a plant lesson on the front page (a coarse grouping for readers, not a key)."""
+    k = d["keys"]
+    op = k["operation_type"]
+    if "product-grade" in k["conditions"]:
+        return "Product grades"
+    if k.get("symptom") == "wrong-phase" or op == "flash" or "property-method" in k["conditions"]:
+        return "Property selection and phase checks"
+    if op in ("distillation", "absorber-column", "extractive-distillation", "azeotropic-distillation",
+              "pressure-swing-distillation"):
+        return "Column convergence and specifications"
+    if op in ("recycle", "purge"):
+        return "Recycles and plant closure"
+    if op in ("heat-exchange", "heat-integration"):
+        return "Exchangers and heat"
+    if op in ("pfr", "cstr", "equilibrium-reactor", "reactor-evaporator"):
+        return "Reactors"
+    return "Other units"
 
 
 def is_general_lesson(d):
@@ -948,6 +973,40 @@ def build_pages(corpus, origins, sources=None):
              "Agents use [problems.md](problems.md) and `python scripts/kb.py query` instead; the plants' run logs "
              "are listed at the end.", "",
              "| Topic | What it covers | Rules |", "|---|---|---|"] + toc
+    lessons_all = [d for d in rows if is_lesson(d) and d["id"] not in withdrawn]
+    reviewed = lambda group: sum(1 for d in group if d["keys"].get("record_status") not in (None, "draft"))
+    literature = [d for d in rules if d["id"] not in withdrawn]
+    by_topic = {}
+    for d in lessons_all:
+        by_topic.setdefault(lesson_topic(d), []).append(d)
+    if by_topic:
+        page = ["# Lessons across the plants, by topic (generated; do not edit)", "",
+                "What Lab's plants taught, gathered across cases by topic. Each lesson links to its plant page, which "
+                "keeps When / Do / Why / Check / Result, its source and the runs behind it. Reviewed guidance is a row "
+                "whose review is recorded; every other line is an observation from Lab's runs, labelled with its "
+                "status. [All topics](rules-readable.md)", "",
+                "| Kind | Rows | Reviewed guidance | Observations or leads |", "|---|---|---|---|",
+                f"| Plant lessons (Lab's runs) | {len(lessons_all)} | {reviewed(lessons_all)} | "
+                f"{len(lessons_all) - reviewed(lessons_all)} |",
+                f"| Literature rules (topic pages) | {len(literature)} | {reviewed(literature)} | "
+                f"{len(literature) - reviewed(literature)} |", ""]
+        for title in LESSON_TOPICS:
+            group = by_topic.get(title, [])
+            if not group:
+                continue
+            page += [f"## {title} ({len(group)})", ""]
+            for d in sorted(group, key=lambda d: (origins.get(d["id"], ""), d["id"])):
+                case = origins.get(d["id"], "unknown")
+                page.append(f"- [{d['keys']['plain']['title']}](plants/{case}.md) ({case}; "
+                            f"{d['keys']['outcome']['status']}, {d['keys'].get('record_status', 'draft')})")
+            page.append("")
+        pages[LESSONS_BY_TOPIC] = "\n".join(page).rstrip("\n") + "\n"
+        topics_named = ", ".join(t.lower() for t in LESSON_TOPICS if t in by_topic)
+        front += ["", "## Lessons across the plants", "",
+                  f"[Lessons by topic](lessons-by-topic.md): {len(lessons_all)} plant lessons from Lab's runs "
+                  f"({topics_named}). Reviewed guidance so far: {reviewed(lessons_all)} of {len(lessons_all)} plant "
+                  f"lessons and {reviewed(literature)} of {len(literature)} literature rules; every other line is an "
+                  f"observation or a lead, labelled with its status."]
     if plant_toc:
         front += ["", "## The plants: lessons, then their run logs", "",
                   "| Case | Lessons | Rows in the run log |", "|---|---|---|"] + plant_toc

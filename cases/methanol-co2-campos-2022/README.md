@@ -1,5 +1,21 @@
 # CO2 + H2 to methanol plant (Lacerda de Oliveira Campos et al. 2022): one-step process, prepared for CHEPTA
 
+> **Disposition (the maintainer, 2026-12-08): accepted for comparison with the paper.** Plain-language brief:
+> [docs/plants/methanol.md](../../docs/plants/methanol.md). Method: Peng–Robinson with binary interaction coefficients;
+> the water-rich bottoms 30-WATER fixed at 4,581 kmol/h (**imposed**, the paper's own flow). Predicted against the
+> paper: methanol product 31-MEOH 4,549.4 against 4,542 kmol/h (+0.16 %) at 99.717 against 99.667 mol %; water
+> 99.9996 against 99.985 mol %; CO2 compression CP1–CP3 23.52 against a paper-derived 32.35 MW (−27.3 %), because
+> the measured-solubility check gives a much smaller CO2 recovery recycle (39-REC 394.4 against 2,786 kmol/h), which
+> also redistributes the exchanger duties. Same answer on chepta 0.6.3 and 0.6.4 (replay in PR #43; its pending spot
+> check belongs to the replay, not to this acceptance). The PR + MHV1 run is a capability demonstration, not the plant
+> result. The commercial acidity estimate (dissolved CO2 as an acetic-acid equivalent) stays qualified: it was not
+> checked against the analytical test method. **Closed; no further runs.**
+>
+> **Correction (2026-12-08, knowledge-base item K5):** the "Reactor heat transfer" row of the adjustment table below
+> says U is "not printed". Campos et al. 2022 print U 155 W/m2/K (pp. 13-14). The case's assumed U 300 W/m2/K stays:
+> U from 150 to 1000 W/m2/K moves the reactor outlet by at most 0.4 K and 0.04 mol % points (runs u-reactor-U*), so
+> the result does not change. The row is kept as written.
+
 | In one look | |
 |---|---|
 | Paper | Lacerda de Oliveira Campos, John, Beeskow, Herrera Delgado, Pitter, Dahmen & Sauer 2022, *Processes* 10, 1535, doi 10.3390/pr10081535 (CC BY 4.0). The **one-step process** (conventional synthesis loop); the paper's three-step process with intermediate condensation is a later variant |

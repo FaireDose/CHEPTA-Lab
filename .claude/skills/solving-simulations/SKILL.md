@@ -6,7 +6,24 @@ description: Use before running any unit or plant in CHEPTA for CHEPTA-Lab (a co
 # Solving simulations in CHEPTA
 
 The full practice, with its reasons, is [docs/SIMULATION_PRACTICES.md](../../../docs/SIMULATION_PRACTICES.md). Read it
-the first time you run a case.
+the first time you run a case. Where everything else is: [docs/README.md](../../../docs/README.md); your plant's
+decision and brief: [docs/plants/](../../../docs/plants/); the current turn, pin and worker brief:
+[docs/HANDOVER.md](../../../docs/HANDOVER.md).
+
+**Before you run** (the plants taught these; rules and evidence in
+[SIMULATION_PRACTICES, "Lessons from the plants"](../../../docs/SIMULATION_PRACTICES.md#lessons-from-the-plants-turn-1-2026-12-08)):
+- Start from the last valid result and the case's adjustment table. Search the saved runs for the setting you are
+  about to try; if it was scanned, do not repeat it.
+- Localise first: run the unit on the paper's own inlet before tuning it inside the loop.
+- Use CHEPTA flashes at stated temperatures and pressures for simple units; name the pressure or duty behind every
+  temperature change.
+- Track which splits are imposed and which are calculated, which phase returns as reflux, and the first failing
+  calculation. `feed_stage` follows the order of the inlet streams.
+- Check simple alternatives on fixed feeds before reconnecting a recycle.
+- Label the engine: a run on a version not yet pinned on main is "branch-pinned".
+- When the same failure recurs or another adjustment is unlikely to teach anything, stop tuning and follow
+  [the interim worker instruction](../../../docs/HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction)
+  (until CHEPTA's shared `developing-process-options` skill is linked in Turn 3).
 
 **The principle (the maintainer).** The paper's settings belong to the paper's thermodynamics:
 - Match purities, recoveries and the balances. The plant must converge, even with small deviations from the paper.
@@ -27,7 +44,7 @@ the first time you run a case.
 
 1. Read the engine pin. Declare the boundary, fixed inputs, adjustable settings, target streams, units and tolerances. Check that the release covers the components, phases and parameter ranges.
 2. Audit the source balances. Run each unit on the paper’s inlets and settings. Keep the result or refusal as the baseline.
-3. Connect the units in sections. Count independent specifications for the plant. Close each cycle with a tear (a stream whose inlet is guessed and recomputed). Use the pinned solver’s automatic selection or supply a tear set with defensible guesses. Start with its default, Broyden on 0.6.2.
+3. Connect the units in sections. Count independent specifications for the plant. Close each cycle with a tear (a stream whose inlet is guessed and recomputed). Use the pinned solver’s automatic selection or supply a tear set with defensible guesses. Start with its default (Broyden on 0.6.2 and later releases unless the release notes say otherwise).
 4. When a unit fails, capture its actual inlet from the loop. Reproduce the failure alone. Check phase, units, bounds and specifications before varying a setting inside its justified range. Record the smallest successful adjustment and every failed run.
 5. Tighten the recycle tolerance from the saved state. Compare each tear’s component flows, external balances, duties, purity and recovery. Report solve status, target verdicts and agreement with independent evidence separately.
 6. Pair a design target with a free variable and justified bounds. On 0.6.2, run a series of explicit requests and keep each result. Flowsheet-wide `designSpecs` is documented on [upstream commit 415da41](https://github.com/FaireDose/CHEPTA/blob/415da41d531cd5b5701d0d13550f98c9888abced/docs/models/flowsheet.md). Label any test of that commit separately from the release.
@@ -49,6 +66,7 @@ old results.
 | For | Go to |
 |---|---|
 | A worked example with every run (the ethyl acetate plant) | [cases/ethyl-acetate-piotrowski-2021/CONVERGENCE_PRACTICES.md](../../../cases/ethyl-acetate-piotrowski-2021/CONVERGENCE_PRACTICES.md) |
-| What the pinned CHEPTA can do | CHEPTA's docs at the pinned tag (the npm package has none): [v0.6.2/docs](https://github.com/FaireDose/CHEPTA/tree/v0.6.2/docs), `models/` and `decisions/`; the pin is in [package.json](../../../package.json) |
+| What the pinned CHEPTA can do | CHEPTA's docs at the pinned tag (the npm package has none): [v0.6.2/docs](https://github.com/FaireDose/CHEPTA/tree/v0.6.2/docs) (read the same path at the tag of the current pin, v0.6.4 once PR #43 merges), `models/` and `decisions/`; the pin is in [package.json](../../../package.json) |
+| What every plant taught, by topic (property selection, columns, recycles, exchangers, grades) | [lessons by topic](../../../dataset/index/lessons-by-topic.md) |
 | How a case compares with its paper | a case's README or COMPARISON.md, e.g. [methanol](../../../cases/methanol-co2-campos-2022/README.md) |
 | The case sheet (CHEPTA's own drawing and tables) | [docs/HANDOVER.md](../../../docs/HANDOVER.md), queue item 0 |
