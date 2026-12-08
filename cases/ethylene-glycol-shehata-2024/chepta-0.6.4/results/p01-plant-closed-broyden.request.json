@@ -1,0 +1,547 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "water",
+    "ethylene-oxide",
+    "ethylene-glycol",
+    "diethylene-glycol",
+    "triethylene-glycol"
+   ],
+   "thermo": {
+    "model": "WILSON"
+   },
+   "blocks": [
+    {
+     "id": "MK",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "water": 1135.0
+      },
+      "T_K": 303.15,
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "EO",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "ethylene-oxide": 1160.0
+      },
+      "T_K": 422.65,
+      "P_kPa": 3534.0
+     }
+    },
+    {
+     "id": "MIX102",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "MIX100",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "E105C",
+     "type": "heater",
+     "spec": {
+      "T_K": 314.27,
+      "P_kPa": 3450.0
+     }
+    },
+    {
+     "id": "E100",
+     "type": "heater",
+     "spec": {
+      "T_K": 468.15,
+      "P_kPa": 3450.0
+     }
+    },
+    {
+     "id": "RX",
+     "type": "conversion-reactor",
+     "spec": {
+      "reactions": [
+       {
+        "reaction": "R1",
+        "key": "ethylene-oxide",
+        "conversion": 0.8501891
+       },
+       {
+        "reaction": "R2",
+        "key": "ethylene-oxide",
+        "conversion": 0.09931732
+       },
+       {
+        "reaction": "R3",
+        "key": "ethylene-oxide",
+        "conversion": 0.04900841
+       }
+      ],
+      "order": "series",
+      "T_K": 468.15,
+      "P_kPa": 3450.0
+     }
+    },
+    {
+     "id": "VLV100",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 1453.0
+     }
+    },
+    {
+     "id": "EVA1",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 1453.0,
+      "T_K": 468.15
+     }
+    },
+    {
+     "id": "E102",
+     "type": "heater",
+     "spec": {
+      "T_K": 429.65,
+      "P_kPa": 1348.0
+     }
+    },
+    {
+     "id": "VLV101",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 804.5
+     }
+    },
+    {
+     "id": "EVA2",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 804.5,
+      "T_K": 447.58
+     }
+    },
+    {
+     "id": "E104",
+     "type": "heater",
+     "spec": {
+      "T_K": 416.65,
+      "P_kPa": 804.5
+     }
+    },
+    {
+     "id": "VLV102",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 400.0
+     }
+    },
+    {
+     "id": "EVA3",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 400.0,
+      "T_K": 421.86
+     }
+    },
+    {
+     "id": "E103",
+     "type": "heater",
+     "spec": {
+      "T_K": 398.95,
+      "P_kPa": 395.0
+     }
+    },
+    {
+     "id": "VLV103",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 20.0
+     }
+    },
+    {
+     "id": "DEH",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 17,
+      "feed_stage": 5,
+      "P_kPa": 20.0,
+      "condenser": "total",
+      "bottoms_kmol_h": 1133.0,
+      "condenser_duty_kW": 107392.75
+     }
+    },
+    {
+     "id": "VLV104",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 13.0
+     }
+    },
+    {
+     "id": "MEGCOL",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 28,
+      "feed_stage": 14,
+      "P_kPa": 13.0,
+      "condenser": "total",
+      "distillate_kmol_h": 5.0,
+      "condenser_duty_kW": 21513.56,
+      "side_draws": [
+       {
+        "stage": 4,
+        "phase": "liquid",
+        "flow_kmol_h": 1107.99
+       }
+      ]
+     }
+    },
+    {
+     "id": "P101",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 1900.0
+     }
+    },
+    {
+     "id": "E105H",
+     "type": "heater",
+     "spec": {
+      "T_K": 307.8,
+      "P_kPa": 1850.0
+     }
+    },
+    {
+     "id": "MIX101",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 15.0
+     }
+    },
+    {
+     "id": "E101",
+     "type": "heater",
+     "spec": {
+      "T_K": 273.9206,
+      "P_kPa": 10.0
+     }
+    },
+    {
+     "id": "P100",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 3500.0
+     }
+    },
+    {
+     "id": "SPL",
+     "type": "splitter",
+     "spec": {
+      "flow_kmol_h": [
+       9870.0,
+       "rest"
+      ]
+     }
+    },
+    {
+     "id": "PURGE",
+     "type": "product"
+    },
+    {
+     "id": "HEAVY",
+     "type": "product"
+    },
+    {
+     "id": "MEGSTORE",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "WATER-MKUP",
+     "from": "MK.out",
+     "to": "MIX102.in"
+    },
+    {
+     "id": "11",
+     "from": "SPL.out",
+     "to": "MIX102.in",
+     "tear": true,
+     "guess": {
+      "T_K": 274.28,
+      "P_kPa": 3500.0,
+      "flow_kmol_h": {
+       "water": 9684.444,
+       "ethylene-oxide": 170.751,
+       "ethylene-glycol": 14.805
+      }
+     }
+    },
+    {
+     "id": "purge",
+     "from": "SPL.out",
+     "to": "PURGE.in"
+    },
+    {
+     "id": "Water-FEED",
+     "from": "MIX102.out",
+     "to": "MIX100.in"
+    },
+    {
+     "id": "Ethylene-Oxid",
+     "from": "EO.out",
+     "to": "MIX100.in"
+    },
+    {
+     "id": "2",
+     "from": "MIX100.out",
+     "to": "E105C.in"
+    },
+    {
+     "id": "22",
+     "from": "E105C.out",
+     "to": "E100.in"
+    },
+    {
+     "id": "3",
+     "from": "E100.out",
+     "to": "RX.in"
+    },
+    {
+     "id": "4",
+     "from": "RX.out",
+     "to": "VLV100.in"
+    },
+    {
+     "id": "15",
+     "from": "VLV100.out",
+     "to": "EVA1.in"
+    },
+    {
+     "id": "7",
+     "from": "EVA1.vapour",
+     "to": "E102.in"
+    },
+    {
+     "id": "17",
+     "from": "E102.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "5",
+     "from": "EVA1.liquid",
+     "to": "VLV101.in"
+    },
+    {
+     "id": "v2",
+     "from": "VLV101.out",
+     "to": "EVA2.in"
+    },
+    {
+     "id": "16",
+     "from": "EVA2.vapour",
+     "to": "E104.in"
+    },
+    {
+     "id": "20",
+     "from": "E104.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "6",
+     "from": "EVA2.liquid",
+     "to": "VLV102.in"
+    },
+    {
+     "id": "v3",
+     "from": "VLV102.out",
+     "to": "EVA3.in"
+    },
+    {
+     "id": "18",
+     "from": "EVA3.vapour",
+     "to": "E103.in"
+    },
+    {
+     "id": "19",
+     "from": "E103.out",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "1",
+     "from": "EVA3.liquid",
+     "to": "VLV103.in"
+    },
+    {
+     "id": "1v",
+     "from": "VLV103.out",
+     "to": "DEH.in"
+    },
+    {
+     "id": "Water-Rec-5",
+     "from": "DEH.distillate",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "MEG-Column-FEED",
+     "from": "DEH.bottoms",
+     "to": "VLV104.in"
+    },
+    {
+     "id": "fv",
+     "from": "VLV104.out",
+     "to": "MEGCOL.in"
+    },
+    {
+     "id": "MEGCOL-top",
+     "from": "MEGCOL.distillate",
+     "to": "MIX101.in"
+    },
+    {
+     "id": "DEG+TEG",
+     "from": "MEGCOL.bottoms",
+     "to": "HEAVY.in"
+    },
+    {
+     "id": "WATER-REC",
+     "from": "MIX101.out",
+     "to": "E101.in"
+    },
+    {
+     "id": "12",
+     "from": "E101.out",
+     "to": "P100.in"
+    },
+    {
+     "id": "13",
+     "from": "P100.out",
+     "to": "SPL.in"
+    },
+    {
+     "id": "MEG",
+     "from": "MEGCOL.side",
+     "to": "P101.in"
+    },
+    {
+     "id": "21",
+     "from": "P101.out",
+     "to": "E105H.in"
+    },
+    {
+     "id": "MEG-To-Storage",
+     "from": "E105H.out",
+     "to": "MEGSTORE.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "R1",
+     "name": "EO hydration to MEG (Eq. 5)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "water": -1,
+      "ethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R2",
+     "name": "MEG + EO to DEG (Eq. 6)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "ethylene-glycol": -1,
+      "diethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R3",
+     "name": "DEG + EO to TEG (Eq. 7)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "diethylene-glycol": -1,
+      "triethylene-glycol": 1
+     },
+     "phase": "liquid"
+    }
+   ],
+   "solver": {
+    "timeLimit_s": 3000
+   },
+   "designSpecs": [
+    {
+     "id": "DS-EVA1",
+     "vary": {
+      "block": "EVA1",
+      "key": "P_kPa",
+      "min": 1300.0,
+      "max": 1600.0,
+      "guess": 1453.0
+     },
+     "target": {
+      "stream": "7",
+      "quantity": "flow_kmol_h",
+      "value": 810.0
+     }
+    },
+    {
+     "id": "DS-EVA2",
+     "vary": {
+      "block": "EVA2",
+      "key": "T_K",
+      "min": 438.15,
+      "max": 453.15,
+      "guess": 447.58
+     },
+     "target": {
+      "stream": "16",
+      "quantity": "flow_kmol_h",
+      "value": 1203.0
+     }
+    },
+    {
+     "id": "DS-EVA3",
+     "vary": {
+      "block": "EVA3",
+      "key": "T_K",
+      "min": 413.15,
+      "max": 428.15,
+      "guess": 421.86
+     },
+     "target": {
+      "stream": "18",
+      "quantity": "flow_kmol_h",
+      "value": 1052.0
+     }
+    },
+    {
+     "id": "DS-makeup",
+     "vary": {
+      "block": "MK",
+      "key": "flow_kmol_h",
+      "component": "water",
+      "min": 1100.0,
+      "max": 1200.0,
+      "guess": 1135.0
+     },
+     "target": {
+      "stream": "purge",
+      "quantity": "flow_kmol_h",
+      "value": 1.0
+     }
+    }
+   ]
+  }
+ }
+}
