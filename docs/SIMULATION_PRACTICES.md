@@ -167,11 +167,16 @@ Result, limit, runs) lives once, in the knowledge base; follow the links. All ar
 3. **Choose a column specification by the products it gives at both ends**, among reachable ones, not by its name.
    Rules: `methanol-co2-campos-2022.lesson-column-bottoms-flow-spec`, `…lesson-column-spec-by-purities-063`.
 4. **Same split from two formulations, ending on a flat stripping profile, means a physical pinch, not the solver.**
-   A purity specification that times out says nothing by itself. Butyl acetate T-101 (b03–b07; branch
-   `claude/lab-butyl-acetate-plant`, [brief](plants/butyl-acetate.md)).
+   A purity specification that times out says nothing by itself. Butyl acetate T-101 (b03–b07). Rule:
+   `butyl-acetate-al-rabiah-2022.lesson-pinch-not-solver-064` (PR #45; [brief](plants/butyl-acetate.md)).
 5. **`feed_stage` follows the order of the inlet streams** (butyl acetate b10–b14, a Lab error caught by the balance).
+   Rule: `butyl-acetate-al-rabiah-2022.lesson-feed-stage-order-064`.
 6. **Ask for two liquids (`phases: "VLL"`) where a condenser splits**, and only where two liquids are measured or
-   predicted (butyl acetate T-102, b15).
+   predicted (butyl acetate T-102, b15). Rule: `butyl-acetate-al-rabiah-2022.lesson-vll-where-two-liquids-064`.
+8. **In a closed loop, give every component an exit before tuning.** A column fixed by a distillate flow that also
+   carries other components can leave a product (here water) with no way out: open the tears for one pass and read
+   each component's change per pass. Butyl acetate T-102 (e04, e05): fixing its bottoms flow closed the loop. Rule:
+   `butyl-acetate-al-rabiah-2022.case-q1-whole-plant-standin-064` (PR #45).
 7. **Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted.** Rule:
    `methanol-co2-campos-2022.lesson-fair-speed-comparison` (PR #43 replay).
 

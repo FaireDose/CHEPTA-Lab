@@ -14,7 +14,7 @@ engine revision and any dated correction beside the result, and links the raw ru
 |---|---|---|---|
 | Methanol from CO2 and H2 (Campos et al. 2022) | **Accepted** for comparison with the paper (2026-12-08) | [methanol.md](plants/methanol.md) | [cases/methanol-co2-campos-2022](../cases/methanol-co2-campos-2022/README.md) |
 | Ethyl acetate, design S2 (Piotrowski & Kubica 2021) | **Closed**; 99.90 % missed under the tested plant conditions; target parked (2026-12-08) | [ethyl-acetate.md](plants/ethyl-acetate.md) | [cases/ethyl-acetate-piotrowski-2021](../cases/ethyl-acetate-piotrowski-2021/README.md) |
-| n-Butyl acetate (Al-Rabiah 2022) | Units and solvent loop documented; whole plant open; bounded check in Turn 1 | [butyl-acetate.md](plants/butyl-acetate.md) | `cases/butyl-acetate-al-rabiah-2022` (branch `claude/lab-butyl-acetate-plant` until merged) |
+| n-Butyl acetate (Al-Rabiah 2022) | Close at the unit level (recommended); one stand-in loop check closed; T-101 not reproducible in CHEPTA (2026-12-08; PR #45) | [butyl-acetate.md](plants/butyl-acetate.md) | `cases/butyl-acetate-al-rabiah-2022` ([PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) until merged) |
 | Ethylene glycol (Shehata et al. 2024) | Table 3 baseline in work on chepta 0.6.4; 75 % water removal is a sensitivity | [ethylene-glycol.md](plants/ethylene-glycol.md) | [cases/ethylene-glycol-shehata-2024](../cases/ethylene-glycol-shehata-2024/README.md) |
 
 ## Instructions: who does what

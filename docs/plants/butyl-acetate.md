@@ -1,7 +1,10 @@
 # n-Butyl acetate (Al-Rabiah 2022, conventional route): reactor, units and solvent loop documented; whole plant open
 
-**Status (2026-12-08, Turn 1 in progress).** The units and the solvent loop are documented; the whole plant is open.
-The maintainer accepted two documented adjustments and allowed one bounded stand-in loop check (below). The case
+**Recommended disposition (Turn 1, 2026-12-08): close at the unit level.** The reactor is imposed; T-102 and T-103 run
+with documented adjustments; the solvent loop is closed (c01d); one whole-plant run with a labelled Table 7 stand-in for
+T-101 closed (c03a) as a **loop check only**. T-101 stays "not reproducible in CHEPTA: a simulated pinch in the tested
+region; independent mixture data could revise its interpretation". This is not a reproduced plant. Pull request
+[#45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) awaits its AI review and the person's spot check. The case
 record owns the result: [cases/butyl-acetate-al-rabiah-2022/](../../cases/butyl-acetate-al-rabiah-2022/README.md)
 (on branch `claude/lab-butyl-acetate-plant` until its pull request merges; runs on chepta 0.6.4, branch-pinned).
 
@@ -44,11 +47,43 @@ reactor (recycle 12) and the cleaned solvent, cooled, to T-102.
 | CR1 (vapour-fraction flash refused) and CR2 (estimated acid + butanol pair) | two separate public reduced requests, sent through the maintainer; CR2 alone will not make T-101 reproducible |
 | Ester and water overhead to a decanter | a labelled **design variant**, not a fix to the paper's case |
 
-**Turn 1 outcome:** filled in when the worker reports (see the handoff in
-[reports/lab-turn1-handoff.md](../../reports/lab-turn1-handoff.md)).
+## Turn 1 outcome: the bounded stand-in loop check
+
+One of the two allowed whole-plant attempts was used; it **converged** (run c03a, 191 passes, 699 s, balance within
+CHEPTA's limit). The second was not run: another balance choice could not change the disposition.
+
+- **Why the earlier attempts drifted.** T-102's distillate was fixed at 100.9 kmol/h, but CHEPTA's distillate also
+  carries ester and butanol, so about 0.83 kmol/h of the water made had no exit (one pass with the tears opened: +0.82
+  kmol/h water per pass, e04). With T-102 given its **bottoms flow, 524.82 kmol/h** (the closed solvent loop's value;
+  paper 525.6) instead, every component changes by at most 0.03 kmol/h per pass (e05). This is a third documented
+  adjustment, accepted by the coordinator as a routine choice and flagged for the AI review.
+- **The failed outlet flash** (c02e, 363 K) could not be reproduced on reconstructed inlets; it was removed by giving
+  the stand-in's outlets the printed states of streams 5 and 6. Lost by that bypass: any state of the cuts at 363 K
+  (T-101's equilibrium was already replaced by the stand-in).
+- **Acid inventory** in the recycle: 41.80 kmol/h at the start, +0.0235 per pass at pass 31, 72.28 at convergence
+  (paper 41.8). CHEPTA 0.6.4 reports no per-pass tear composition, so this is the full record available.
+
+| c03a against Table 7 | Paper | CHEPTA | Deviation |
+|---|---:|---:|---:|
+| Product: ester flow | 99.9 kmol/h | 78.49 kmol/h | −21.4 % |
+| Product purity (mol % ester) | 98.91 | 97.10 | −1.81 points |
+| Acid in product (wt %) | 0.52 | 1.42 | +0.90 points |
+| Wastewater water (mole fraction) | 0.995 | 0.654 | −0.341 |
+| Recycle 12: acid | 41.8 kmol/h | 72.28 kmol/h | +73 % |
+| Recycle 12: n-butanol | 43.0 kmol/h | 12.52 kmol/h | −71 % |
+
+The closed loop proves only the chosen balance: T-101 is imposed and both column bottoms flows are fixed. Its large
+deviations (a wet, acid- and butanol-laden wastewater, an acid-rich recycle) are what CHEPTA's T-102 does with that
+imposed feed, not a test of the paper's plant.
+
+Engine requests, written in the case and not sent: **BA-CR1** (a vapour-fraction flash refused) and **BA-CR2** (the
+acid + n-butanol pair estimated by Modified UNIFAC 2.0; it alone will not make T-101 reproducible).
 
 ## Evidence, one link deeper
 
-On branch `claude/lab-butyl-acetate-plant`: `COMPARISON.md`, `HANDOFF-HOLD.md`, `results-chepta-0.6.4/`,
-`runs.json`. The dataset table review on main: [butyl-acetate-dataset-table-review.md](../../dataset/reviews/butyl-acetate-dataset-table-review.md).
+In [PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) (branch `claude/lab-butyl-acetate-plant`, head 67e97c7):
+`COMPARISON.md` (section 4: the whole plant), `CAPABILITY_REQUESTS.md`, the adjustment table, `results-chepta-0.6.4/`,
+`runs.json`. Lessons: `lesson-pinch-not-solver-064`, `lesson-feed-stage-order-064`,
+`lesson-vll-where-two-liquids-064`; the decision row `case-q1-whole-plant-standin-064`; the design variant
+`design-variant-inverted-ester-column` (a lead, not run). The dataset table review on main: [butyl-acetate-dataset-table-review.md](../../dataset/reviews/butyl-acetate-dataset-table-review.md).
 Plant lessons: [run log page](../../dataset/index/plants/butyl-acetate-al-rabiah-2022.md).

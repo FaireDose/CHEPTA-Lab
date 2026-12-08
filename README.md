@@ -44,7 +44,7 @@ flowchart TD
 
 - **Methanol from CO2 (Campos et al. 2022): accepted** for comparison with the paper (the maintainer, 2026-12-08).
 - **Ethyl acetate (Piotrowski & Kubica 2021): closed**, the paper's 99.90 % missed under the tested plant conditions; the gap is upstream of the product column.
-- **n-Butyl acetate (Al-Rabiah 2022):** reactor, units and solvent loop documented; whole plant open (one bounded check in Turn 1).
+- **n-Butyl acetate (Al-Rabiah 2022):** close at the unit level (recommended); the first column is not reproducible in CHEPTA; one whole-plant loop check with a labelled stand-in closed.
 - **Ethylene glycol (Shehata et al. 2024):** Table 3 baseline being built on chepta 0.6.4 (TEG now released).
 - Each plant's decision in plain words: [docs/plants/](docs/plants/). Every case with its review state: [cases/README.md](cases/README.md).
 - **Dataset:** questions with answers are drafts; **0 accepted** (accepted means reviewed) ([dataset/](dataset/README.md)).
