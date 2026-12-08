@@ -1,5 +1,8 @@
 # Handoff at the maintainer's hold (2026-12-08)
 
+> **Superseded (2026-12-08, later the same day):** the maintainer lifted the hold for Lab and decided Q1-Q4; the
+> whole plant closed with the stand-in in run c03a. See COMPARISON.md section 4. Kept as written below.
+
 Work stopped on the maintainer's instruction, relayed by the coordinator (2026-12-08 11:34 UTC). No run was started
 after it; run c02e had already returned. Everything is committed and pushed to `claude/lab-butyl-acetate-plant`.
 **No pull request was opened, and no report was sent.** Written by the worker session (Claude); nothing here has been

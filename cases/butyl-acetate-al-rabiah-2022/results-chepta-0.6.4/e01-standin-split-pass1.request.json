@@ -1,0 +1,201 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F1",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "acetic-acid": 100.9
+      },
+      "T_K": 298.2,
+      "P_kPa": 111
+     }
+    },
+    {
+     "id": "F2",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 100.931
+      },
+      "T_K": 298.2,
+      "P_kPa": 111.0
+     }
+    },
+    {
+     "id": "F12",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 42.16876675771007,
+       "acetic-acid": 41.79747444341854,
+       "n-butyl-acetate": 0.0014565137367917094,
+       "water": 0.83309,
+       "bdo": 0.065212483153012
+      },
+      "T_K": 408.00491133330405,
+      "P_kPa": 142
+     }
+    },
+    {
+     "id": "V101",
+     "type": "flash",
+     "spec": {
+      "T_K": 298.2,
+      "P_kPa": 111.0
+     }
+    },
+    {
+     "id": "P101",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 284.0
+     }
+    },
+    {
+     "id": "R101",
+     "type": "conversion-reactor",
+     "spec": {
+      "reactions": [
+       {
+        "reaction": "est",
+        "key": "1-butanol",
+        "conversion": 0.698113
+       }
+      ],
+      "T_K": 363.0,
+      "P_kPa": 284.0
+     }
+    },
+    {
+     "id": "P102",
+     "type": "pump",
+     "spec": {
+      "P_kPa": 304.0
+     }
+    },
+    {
+     "id": "T101SPLIT",
+     "type": "separator",
+     "spec": {
+      "fractions": {
+       "1-butanol": [
+        0.997685185,
+        "rest"
+       ],
+       "acetic-acid": [
+        0.976635514,
+        "rest"
+       ],
+       "n-butyl-acetate": [
+        0.008928571,
+        "rest"
+       ],
+       "water": [
+        1.0,
+        "rest"
+       ],
+       "bdo": [
+        0.0,
+        "rest"
+       ]
+      }
+     }
+    },
+    {
+     "id": "PV",
+     "type": "product"
+    },
+    {
+     "id": "P5",
+     "type": "product"
+    },
+    {
+     "id": "P6",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "1",
+     "from": "F1.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "2",
+     "from": "F2.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "12",
+     "from": "F12.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "V101-vap",
+     "from": "V101.vapour",
+     "to": "PV.in"
+    },
+    {
+     "id": "3",
+     "from": "V101.liquid",
+     "to": "P101.in"
+    },
+    {
+     "id": "3p",
+     "from": "P101.out",
+     "to": "R101.in"
+    },
+    {
+     "id": "4r",
+     "from": "R101.out",
+     "to": "P102.in"
+    },
+    {
+     "id": "4",
+     "from": "P102.out",
+     "to": "T101SPLIT.in"
+    },
+    {
+     "id": "5",
+     "from": "T101SPLIT.out",
+     "to": "P5.in"
+    },
+    {
+     "id": "6",
+     "from": "T101SPLIT.out",
+     "to": "P6.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "est",
+     "name": "esterification of 1-butanol (Eq. 1)",
+     "stoichiometry": {
+      "acetic-acid": -1,
+      "1-butanol": -1,
+      "n-butyl-acetate": 1,
+      "water": 1
+     },
+     "phase": "liquid"
+    }
+   ]
+  }
+ }
+}

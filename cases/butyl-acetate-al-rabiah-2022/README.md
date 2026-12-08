@@ -6,12 +6,12 @@
 |---|---|
 | Source | Al-Rabiah, Alqahtani, Al Darwish & Bin Naqyah 2022, *Processes* 10, 1801, doi 10.3390/pr10091801 (CC BY 4.0, p.1) |
 | Process | n-butanol + acetic acid to n-butyl acetate over Amberlyst-15 in a fixed bed; ester column; extractive distillation with 1,4-butanediol; solvent recovery; 92,500 t/yr (p.11); Aspen Plus, NRTL |
-| Stage | **plant runs on chepta 0.6.4 (2026-12-04)**: unit by unit, solvent loop closed; T-101 not reproducible in CHEPTA (pinch); whole plant closed only with a labelled T-101 stand-in. Results and every adjustment: [COMPARISON.md](COMPARISON.md); runs in [results-chepta-0.6.4/](results-chepta-0.6.4/) |
+| Stage | **plant runs on chepta 0.6.4 (branch-pinned; 2026-12-04, completed 2026-12-08)**: unit by unit, solvent loop closed (c01d); T-101 not reproducible in CHEPTA (a simulated pinch); the whole plant closed once (c03a, 191 passes, 699 s) **only with a labelled Table 7 stand-in for T-101**, which proves only the chosen balance (product 78.49 against 99.9 kmol/h ester; acid in the recycle 72.28 against 41.8). Results and every adjustment: [COMPARISON.md](COMPARISON.md); runs in [results-chepta-0.6.4/](results-chepta-0.6.4/); capability requests: [CAPABILITY_REQUESTS.md](CAPABILITY_REQUESTS.md) |
 | Material balances | **close within rounding** at every block and over the plant (13,510 kg/h in and out) |
 | Energy balances | **do not close**: the fresh-feed rows 1 and 2 carry about -9,340 kW too much together (stream 3 itself is consistent); stream 9 carries the uncooled solvent's enthalpy |
-| Rule A | all 5 components in chepta 0.6.3; 3 of 10 pairs estimated (allowed); the plant can start |
+| Rule A | all 5 components in chepta 0.6.3 and 0.6.4; 3 of 10 pairs estimated (allowed); the plant can start |
 | Rule D | the paper's product: 99.42 wt % ester, **0.52 wt % acetic acid** (derived) against 99.50 % min and 0.0100 % max in a supplier's sales specification |
-| Reviewed? | no; written by AI sessions on 2026-11-27 (dataset table) and 2026-12-04 (runs); the runs await the separate AI review |
+| Reviewed? | no; written by AI sessions on 2026-11-27 (dataset table), 2026-12-04 and 2026-12-08 (runs); the runs await the separate AI review |
 
 For the maintainer: [DATASET_TABLE.md](DATASET_TABLE.md) (one page; its questions a-e were decided by the maintainer on 2026-12-01, docs/HANDOVER.md).
 
@@ -134,6 +134,13 @@ the diol + water split appears at their temperatures. Reasons in [record.json](r
 - T-102 works with 40 stages (paper 29), solvent on stage 4, reflux 0.3, two liquids allowed; wastewater 0.982 water
   (paper 0.995). T-103 and the solvent loop close (solvent 511.8 K, recycle 84.87 kmol/h).
 - Kinetic reactor variant: 68.92 % at the kinetics' equilibrium. Hot solvent variant: poor separation.
+- Whole plant (2026-12-08, maintainer's Q1: at most two attempts): c02b-c02e had no steady state because T-102's
+  fixed distillate left 0.83 kmol/h of the water made with no exit (e04); with T-102's bottoms fixed instead and the
+  stand-in's cuts set at their printed states, c03a converged. The stand-in imposes T-101's split, so the closed plant
+  proves only the chosen balance; one attempt used, the second not run (it could not change the disposition).
+- Decisions of the maintainer (2026-12-08): T-102 40 stages, solvent on 4, reflux 0.3 accepted (Q2); fresh butanol
+  100.931 accepted (Q3); two separate capability requests BA-CR1 and BA-CR2 (Q4); the inverted ester column with a
+  decanter is a labelled design variant, not run.
 - Rule C answers from the runs: no decanter (the condensed T-101 top is one liquid with the acid), 284 kPa is not
   needed to keep the reactor liquid, the solvent must be cooled; the T-102/T-103 bottoms are hotter than 448 K steam.
 
@@ -189,6 +196,9 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 | run_chepta_0.6.4.py, model.py, steps_*.py | the runner (keeps every run with CHEPTA's version, commit and time) and the requests |
 | compare.py, summarize.py, profile.py | stream comparison with Table 7, short summaries, column profiles |
 | results-chepta-0.6.4/ | every 0.6.4 run (request, output, runs.json), RULE_A_E.md, capability-requests/ |
-| build_kb_rows_0_6_4.py | the 0.6.4 knowledge-base rows (append-only) |
+| build_kb_rows_0_6_4.py, build_kb_rows_q1.py | the 0.6.4 knowledge-base rows and those of the 2026-12-08 decisions (append-only) |
+| steps_e_bounded.py, q1_outcome.json | the bounded whole-plant attempt (Q1) and its knowledge-base summary |
+| CAPABILITY_REQUESTS.md | BA-CR1 and BA-CR2, the two reduced requests (not sent by the worker) |
+| HANDOFF-HOLD.md | the handoff at the 2026-12-08 hold (superseded by COMPARISON.md section 4) |
 
 The PDF (sha256 9e9ccb94...) and the supplier specification are in the ignored `raw_papers/` folder, not committed.

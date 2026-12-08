@@ -2,7 +2,7 @@
 
 Run log of the plant, not yet written as lessons. One line per decision or CHEPTA run, grouped by unit, best-supported first; the row id is in an HTML comment for `kb.py show`. A struck-through line was corrected by a later row and no longer counts; the correcting row gives its reason. [All topics](../rules-readable.md)
 
-## decanter (1)
+## decanter (2)
 
 - **Why no decanter on the first column's top: with the acid in it, the condensed top is one liquid**
   - When: The first column of [Al-Rabiah et al. 2022](https://doi.org/10.3390/pr10091801) sends water, butanol and acid overhead; their reactive distillation route uses a decanter.
@@ -11,9 +11,25 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Check: Condensed stream 5 at 313-353 K: one liquid in CHEPTA.
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 5, p.7 (Figure 9), membrane-reactor route; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. p05: Table 7 stream 5 (43.1 butanol, 41.8 acid, 0.9 ester, 99.9 water kmol/h) condensed at 313.15, 333.15, 353.15 K and 284 kPa: one liquid. The paper does not state this reason (unresolved in the README's rule C table). <!-- butyl-acetate-al-rabiah-2022.design-no-decanter-064 -->
+- **Design variant, not run: take the ester and water overhead to a decanter instead of the ester as bottoms**
+  - When: CHEPTA's first column pinches because the water carries the ester up (the heteroazeotrope).
+  - Do: Treat the inverted column (ester-water-butanol top to a decanter, water phase out, organic phase refluxed, acid to the bottoms) as a separate design variant, never as a fix of the reproduction.
+  - Why: It uses the heteroazeotrope that defeats the published split; it is a different process from the one [Al-Rabiah et al. 2022](https://doi.org/10.3390/pr10091801) drew.
+  - Check: Not run. A first test would be the decanter split of the condensed top and the acid left in the bottoms.
+  - Result: None yet; recorded on the maintainer's decision of 2026-12-08.
+  - Status: lead — a suggestion, not yet tested.
+  - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 5, p.7 (Figure 9), membrane-reactor route; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. Basis: the T-101 pinch (runs b03-b07) and p05-s5-dew (K ester 0.65 above K acid 0.51 at the paper's stream 5). Industrial practice of a decanter on the top is Lab's understanding, not checked against a source. <!-- butyl-acetate-al-rabiah-2022.design-variant-inverted-ester-column -->
 
-## distillation (3)
+## distillation (4)
 
+- **Two formulations that reach the same split, with a flat stripping profile, point to a physical pinch, not the solver**
+  - When: A column misses its purity, and the run with the purity specification ran out of time.
+  - Do: Rerun it with plain flow and reflux specifications over a wide range of stages and reflux; if every case ends at the same bottoms with flat stage compositions, stop tuning and look at the phase equilibrium.
+  - Why: A timed-out purity specification says nothing by itself: it may be a slow search or an unreachable target. A pinch gives the same end composition whatever the column; the solver would not.
+  - Check: Bottoms composition and the stripping-section profile across the scan; then one diagnostic that changes only the suspected property.
+  - Result: The purity run stopped after 600 s; every flow-specified run (20 to 60 stages, reflux 0.3 to 6) ended near 15 butanol, 34 acid, 52 ester kmol/h at 439.6 K. With the acid + butanol pair made ideal, 25 of 100.8 ester still went up.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 5, p.7 (Figure 9), membrane-reactor route; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md. <!-- butyl-acetate-al-rabiah-2022.lesson-pinch-not-solver-064 -->
 - **Ester from its reactants: one column at about 300 kPa, ester as bottoms, acid, butanol and water overhead**
   - When: The reactor effluent holds butyl acetate (Tb 399 K) with close-boiling acetic acid (391 K) and butanol (391 K) and water.
   - Do: Take the ester as bottoms of T-101 at 284/324 kPa and everything else overhead as a vapour (Table 7).
@@ -36,7 +52,7 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: untested — Lab's idea, not yet tested.
   - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 5, p.7 (Figure 9), membrane-reactor route; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 1, p.1; Company 2008, *Eastman Butyl Acetate, Sales Specification No. 56-12* (https://www.eastman.com/supplemental/salespecs/71001046.pdf), Sales Specification No. 56-12, p.1 (single table). Numbers: Table 7 streams 4-6 (T-101 at 284/324 kPa; acid 1.0 kmol/h in the bottoms; purity 98.91 mol %, derived); Table 5 p.10 (membrane route T-101: 42 stages, feed stage 21); azeotrope checks at 101.3 and 300 kPa (p.7 gives 304 kPa). <!-- butyl-acetate-al-rabiah-2022.plan-ester-column-purity-spec -->
 
-## extractive distillation (5)
+## extractive distillation (7)
 
 - **Why the solvent is cooled before the extractive column: hot solvent hardly separates**
   - When: The recovered 1,4-butanediol leaves its column near 511.8 K and could be fed hot.
@@ -45,6 +61,22 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Check: Hot solvent: 19.0 kmol/h butanol in the wastewater, converged only at reflux 2; cooled: 0.931.
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 2, p.3 (Figure 2); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md. <!-- butyl-acetate-al-rabiah-2022.design-cooled-solvent-064 -->
+- **In a column with two inlets, the feed_stage list follows the order in which the inlet streams are listed**
+  - When: A column takes a solvent and a feed, and its feed_stage is given as a list.
+  - Do: List the inlet streams in the order of the feed_stage list (here the solvent first), and check the stage of each feed in the result before reading the separation.
+  - Why: The stages are matched to the inlet streams in their order; with the streams listed the other way the solvent entered low and the feed at the top.
+  - Check: The stage each inlet enters, and whether the solvent is in the top section's liquid.
+  - Result: With the feed listed first, the solvent entered stage 14 and the feed stage 2; the wastewater held 16.3 butanol and 4.97 acid kmol/h. Listed the right way at the same 29 stages: 2.6 butanol, no acid.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 2, p.3 (Figure 2); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md. <!-- butyl-acetate-al-rabiah-2022.lesson-feed-stage-order-064 -->
+- **Ask for two liquids on the stages only where two liquids are measured or predicted**
+  - When: A column refuses because a second liquid would form (here butanol + water in the condenser of the extractive column).
+  - Do: Set phases to VLL for that column if the pair is known to split (measured data or the property method's prediction); do not set it everywhere by default.
+  - Why: The refusal is correct for a vapour-liquid column; a VLL column costs more time and should model a split that is real.
+  - Check: The refused run's stage and the pair that splits, against measured two-liquid data for that pair.
+  - Result: With phases VL the column was refused on stage 1 near 367.3 K (butanol and water split); with VLL it converged in about 26 s.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 2, p.3 (Figure 2); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. b15 (VL, reflux 1 and 0.5): PHASE_SPLIT, a second liquid on stage 1 at 367.3 K. b15-VLL: converged, 25.6 s; b16-VLL reflux 0.5: 25.8 s (about 26 s). CHEPTA's data list 1-butanol + water as measured two liquids (RULE_A_E.md). <!-- butyl-acetate-al-rabiah-2022.lesson-vll-where-two-liquids-064 -->
 - **Butanol-water azeotrope with acetic acid present: extractive distillation with 1,4-butanediol, then solvent recovery**
   - When: Water must leave a mixture of water, n-butanol and acetic acid, where butanol and water form an azeotrope (91.6 C at 101.3 kPa, Aspen).
   - Do: Feed 1,4-butanediol at the top of a 29-stage column (about 2.4 mol per mol of feed), take water overhead, recover the solvent in a second column and recycle the acid and butanol ([Al-Rabiah et al. 2022](https://doi.org/10.3390/pr10091801), after Shen et al.).
@@ -122,8 +154,16 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: untested — Lab's idea, not yet tested.
   - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6 and 6.1, Eqs. 13-15, p.10; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 6, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14. Numbers: Table 6 (363 K); Table 7 streams 3-4 (69.8 %; extent 99.9 kmol/h, derived); Eqs. 13-15; kF/kB about 5.0 at 363 K, equilibrium 68.9 % (Lab's arithmetic) against 3.51 (Eq. 4). <!-- butyl-acetate-al-rabiah-2022.plan-reactor-imposed-then-kinetic -->
 
-## recycle (3)
+## recycle (4)
 
+- **The whole plant closed with a labelled stand-in for the first column once every component had an exit; it proves only the chosen balance**
+  - When: A plant whose first column CHEPTA cannot reproduce is closed with a stand-in that imposes the published split fractions, and the recycle drifts.
+  - Do: Read each component's net change over one pass with the tears opened; give a column its bottoms flow instead of its distillate where the distillate cannot take what the plant makes; set a black-box separator's outlet states directly.
+  - Why: With the extractive column's distillate fixed, part of the water made had no exit and the loop had no steady state; the separator also flashed its cuts at the reactor outlet's temperature, where one failed.
+  - Check: One open pass per specification: water gain per pass, then the closed plant's balance and every stream against the published table.
+  - Result: Fixed distillate: +0.82 kmol/h water a pass. Bottoms fixed: converged in 191 passes, but the acid in the recycle settled at 72.28 against 41.8 kmol/h and the product at 78.49 against 99.9 kmol/h ester.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.11 (text overlaid with figure captions in the extraction); Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 6.1, p.12; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Table 7, p.14; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 7.1 and Table 10, p.16; Al-Rabiah et al. 2022, *Novel Process for Butyl Acetate Production via…* (https://doi.org/10.3390/pr10091801), Section 5, p.7 (Figure 9), membrane-reactor route. Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md. <!-- butyl-acetate-al-rabiah-2022.case-q1-whole-plant-standin-064 -->
 - **Two recycles (reactants 85.7, solvent 440 kmol/h) and recovery-column bottoms at 512 K**
   - When: The plant recycles unreacted acid and butanol to the feed vessel and 1,4-butanediol to the extractive column.
   - Do: Close both loops; make up the solvent lost in the wastewater (0.4 kmol/h, stream 8).
