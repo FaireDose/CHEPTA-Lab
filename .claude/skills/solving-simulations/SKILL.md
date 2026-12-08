@@ -15,6 +15,13 @@ decision and brief: [docs/plants/](../../../docs/plants/); the current turn, pin
 - Start from the last valid result and the case's adjustment table. Search the saved runs for the setting you are
   about to try; if it was scanned, do not repeat it.
 - Localise first: run the unit on the paper's own inlet before tuning it inside the loop.
+- Before building or tuning a distillation column, run the azeotrope screen on its feed's components at the
+  column's pressure and at pressures 1–2 bar above and below (`node scripts/azeotrope_screen.mjs --components … --pressures …
+  --models <plant model>,MOD-UNIFAC-2 --heavy|--light <product>`; method in
+  [PROCESS_DESIGN](../../../docs/PROCESS_DESIGN.md#screen-the-azeotropes-and-boiling-points-at-several-pressures-before-any-distillation-column)).
+  A column that "will not make its split" at every stage count and reflux is usually sitting on a flagged azeotrope
+  or near-equal volatility. That is not a solver problem: change the split, the pressure or the sequence, or question
+  the estimated pair. Keep the screen's output in the case's results folder.
 - Use CHEPTA flashes at stated temperatures and pressures for simple units; name the pressure or duty behind every
   temperature change.
 - Track which splits are imposed and which are calculated, which phase returns as reflux, and the first failing

@@ -102,6 +102,66 @@ Use each row as a candidate mechanism. The last column gives the first discrimin
 
 **From screening to development.** Compare feasible routes at the same feed, saleable product rate or explicit normalization, impurity limit, recovery and utility basis. Record solvent makeup, waste, utility temperature levels and excluded equipment. Vary the uncertain input most likely to change the ranking. When two inputs plausibly interact, test their combinations. If the ranking reverses, identify the decision-changing datum to measure next. For a capacity change, identify the transfer or equipment constraint that needs a sizing calculation or pilot measurement. [Douglas (1985)](https://doi.org/10.1002/aic.690310302) · [NIST, design of experiments](https://itl.nist.gov/div898/handbook/pmd/section3/pmd31.htm)
 
+## Screen the azeotropes and boiling points at several pressures (before any distillation column)
+
+Added 2026-12-08 at the maintainer's direction, after the butyl acetate ester column. Do this **first**, before
+choosing a column sequence, its pressures or its products, and before tuning a column that will not make its split.
+
+**The method**
+
+1. **Run the screen.** Give it every component that reaches the column, the candidate pressures (at least the paper's
+   and one or two above and below it, for example 1, 3, 4 and 5 bar) and two property models (the plant's model and
+   Modified UNIFAC 2.0 as an independent check):
+   `node scripts/azeotrope_screen.mjs --components A,B,C,D --pressures 101.325,304,405,506 --models NRTL,MOD-UNIFAC-2 --heavy PRODUCT`
+   (`--light PRODUCT` for a top product, `--sets pair=set` for a named parameter set, `--json` to keep the result).
+   It reports, per pressure and model, from the pinned CHEPTA:
+   - pure boiling points;
+   - every binary azeotrope, with its type: minimum-boiling, maximum-boiling, or heterogeneous (two liquids, found
+     with the T-P flash);
+   - every ternary azeotrope;
+   - for each triple of components, how close the volatilities come to equal;
+   - where each pair's parameters come from;
+   - flags.
+2. **Put the product among the singular points.** In a column the bottom goes to the hottest stable point the feed
+   region allows, and the top to the coldest.
+   - A **maximum-boiling** azeotrope (binary or ternary) at or above the heavy product's boiling point will collect in
+     the bottom with it.
+   - A **minimum-boiling** one near or below a light product will leave the top with it.
+   - A **heterogeneous** one can be crossed with a decanter.
+   - **No azeotrope, but volatilities within 1–2 %** of each other in a region the column crosses: a pinch is still
+     likely (a "tangent pinch").
+3. **Use pressure.** Follow each azeotrope and near-pinch across the pressures. Pressure is a design variable when
+   it moves an azeotrope's composition, makes one vanish, or widens the gap to the product's boiling point. Note the
+   utility it costs: higher pressure means a hotter reboiler.
+4. **Choose the split and sequence from the map**, not from the paper's settings alone.
+   - Which components can leave together (for example water with an alcohol, overhead, then a decanter)?
+   - Which pairs must be kept apart (an acid and an alcohol that form a maximum-boiling azeotrope)?
+   - Which column must leave almost none of a component, so that the next column works?
+5. **Question the data before the design.** A flag that rests on an **estimated** pair (tier "predicted"), or on a pair
+   fitted at another pressure, is a hypothesis. Run the screen with the second model. Look for measured data for that
+   pair. Test the flag's weight with a labelled diagnostic: the pair made ideal through `user_data`.
+6. **Confirm in a column run.** Use the same pressures, and allow two liquids on the stages (`phases: "VLL"`) where a
+   heterogeneous azeotrope sits in the column. Keep the screen's output with the case.
+
+**What the screen does not do.**
+- Its azeotrope search assumes one liquid. Heterogeneous azeotropes are then found with the T-P flash, but a ternary
+  heteroazeotrope may be missed.
+- Reactions are not included: reactive azeotropes need a reactive study.
+- Its ternary search starts from a grid, so a very narrow azeotrope can be missed.
+- For a quaternary mixture, read every triple.
+
+**Worked example: butyl acetate T-101.** The screen at 1 atm with CHEPTA's NRTL gives:
+- an acid + n-butanol **maximum-boiling** azeotrope at 126.0 °C, above the ester's 125.9 °C;
+- two acid + butanol + ester ternary azeotropes (126.2 and 124.6 °C).
+
+At 3 bar the ternary ones are gone, but the three volatilities stay within 0.8 % of each other. The acid + butanol pair
+is the one estimated pair. This explains the column's pinch (acid and butanol held in the bottom). It also points to
+the split CHEPTA can make: water + butanol overhead, then ester from acid in a second column with almost no butanol.
+See [T101_DIAGNOSIS.md](../cases/butyl-acetate-al-rabiah-2022/T101_DIAGNOSIS.md) and the
+[screen output](../cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/t101-diagnosis/azeotropes/screen.md).
+For the theory of singular points and distillation regions, see Doherty & Malone, *Conceptual Design of Distillation
+Systems* (McGraw-Hill, 2001), the chapters on residue curve maps and azeotropic distillation.
+
 ## Capacity and normalization
 
 ```mermaid

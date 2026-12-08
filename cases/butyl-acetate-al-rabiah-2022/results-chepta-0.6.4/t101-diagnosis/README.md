@@ -61,6 +61,7 @@ unless named.
 | `scan.mjs` → `scan.txt` | ternary azeotropes on a grid of starts at 1.013–7 bar, and the point of the triangle where the three volatilities are closest to equal |
 | `ae.mjs` → `acid-ester-alpha.txt` | relative volatility of acid to ester across composition |
 | `kb.mjs` | K values at the paper's bottom, at CHEPTA's pinch and at 5 % acid |
+| `screen.md`, `screen.json` | the reusable screen `scripts/azeotrope_screen.mjs` on this mixture: NRTL and Mod. UNIFAC 2.0, 1.013 / 3.04 / 4.05 / 5.06 bar, the ester as heavy product; it also places the two-liquid azeotropes (butanol + water 93.3 °C, ester + water 91.0 °C at 1 atm) |
 
 These call engine-internal functions (`createSystem`, `bubbleT`, `findAzeotrope`, `binaryAzeotropes`,
 `ternaryAzeotropes`) of chepta 0.6.4 directly.

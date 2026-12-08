@@ -13,6 +13,17 @@ from papers" first.
 1. Define the feed (composition, state), the products (purity, recovery), the constraints and the capacity.
 2. Identify the physical obstacle: an azeotrope, two liquids, an associating acid, a heat-sensitive product, an
    equilibrium-limited reaction, a component with no exit.
+   **For any distillation, first run the azeotrope and boiling-point screen at several pressures**
+   ([PROCESS_DESIGN, "Screen the azeotropes…"](../../../docs/PROCESS_DESIGN.md#screen-the-azeotropes-and-boiling-points-at-several-pressures-before-any-distillation-column)):
+   `node scripts/azeotrope_screen.mjs --components A,B,C --pressures 101.325,304,405,506 --models NRTL,MOD-UNIFAC-2 --heavy PRODUCT`.
+   - Place the product among the boiling points and the binary and ternary azeotropes (minimum-boiling,
+     maximum-boiling, two-liquid). A maximum-boiling azeotrope at or above a bottom product's boiling point collects
+     with it. Volatilities within 1–2 % of each other mean a pinch even without an azeotrope.
+   - Follow each azeotrope across the pressures, and use pressure where it moves, removes or clears one.
+   - Choose which components leave together and which must be kept apart.
+   - Treat any flag resting on an estimated pair as a hypothesis to test (second model, measured data, an
+     ideal-pair diagnostic).
+   - Worked example: [butyl acetate T-101](../../../cases/butyl-acetate-al-rabiah-2022/T101_DIAGNOSIS.md).
 3. Shortlist the operations the mixture's behaviour allows, and say why the others are excluded.
 4. Connect them so each stream meets its specification. Add recycle, recovery and waste treatment only when needed.
 5. Check the shortlist by simulation (the solving-simulations skill). Compare on a common basis; report trade-offs,

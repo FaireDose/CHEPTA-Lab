@@ -242,9 +242,12 @@ ester itself.
      (5f).
 
    This is a separate study, to be predeclared before running.
-4. **Check first next time.** For any ester plant, before designing columns, list every binary and ternary azeotrope
-   at the operating pressures and compare their boiling points with the product's. This is now a Lab lesson
-   (section 7).
+4. **Check first next time.** For any plant, before designing columns, list every binary and ternary azeotrope at
+   the operating pressures and compare their boiling points with the product's. This is now a Lab method:
+   `scripts/azeotrope_screen.mjs`, described in
+   [PROCESS_DESIGN.md](../../docs/PROCESS_DESIGN.md#screen-the-azeotropes-and-boiling-points-at-several-pressures-before-any-distillation-column)
+   and required by the process-design and solving-simulations skills. Its output on this mixture:
+   [screen.md](results-chepta-0.6.4/t101-diagnosis/azeotropes/screen.md).
 
 ## 7. Lesson for the knowledge base (draft, not reviewed)
 

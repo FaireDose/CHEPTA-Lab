@@ -47,6 +47,7 @@ engine revision and any dated correction beside the result, and links the raw ru
 | Look up by symptom (no convergence, purity short, wrong phase…) | [Problem index](../dataset/index/problems.md); `python scripts/kb.py query` |
 | One plant's lessons and the runs behind them | [dataset/index/plants/](../dataset/index/plants/) |
 | The structured evidence behind every line | [dataset/records/](../dataset/records/) (read through `scripts/kb.py`, never whole) |
+| Screen azeotropes and boiling points at several pressures before designing a column | `node scripts/azeotrope_screen.mjs` ([method](PROCESS_DESIGN.md#screen-the-azeotropes-and-boiling-points-at-several-pressures-before-any-distillation-column)) |
 | Rebuild the generated pages | `python scripts/kb.py index`, then `python scripts/kb.py check` |
 
 How a simulation becomes a general lesson: a saved run becomes a case decision row; when the evidence supports reuse
