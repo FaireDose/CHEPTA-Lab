@@ -1,0 +1,90 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F1",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "acetic-acid": 100.9
+      },
+      "T_K": 298.2,
+      "P_kPa": 111
+     }
+    },
+    {
+     "id": "F2",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 100.1
+      },
+      "T_K": 298.2,
+      "P_kPa": 111
+     }
+    },
+    {
+     "id": "F12",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 43.0,
+       "acetic-acid": 41.8,
+       "n-butyl-acetate": 0.9
+      },
+      "T_K": 393.6,
+      "P_kPa": 132
+     }
+    },
+    {
+     "id": "V101",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 111.0
+     }
+    },
+    {
+     "id": "P3",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "1",
+     "from": "F1.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "2",
+     "from": "F2.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "12",
+     "from": "F12.out",
+     "to": "V101.in"
+    },
+    {
+     "id": "3",
+     "from": "V101.out",
+     "to": "P3.in"
+    }
+   ]
+  }
+ }
+}

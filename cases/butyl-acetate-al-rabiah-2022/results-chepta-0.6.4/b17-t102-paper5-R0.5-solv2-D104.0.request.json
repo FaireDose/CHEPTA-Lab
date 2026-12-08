@@ -1,0 +1,106 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F5",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "1-butanol": 43.1,
+       "acetic-acid": 41.8,
+       "n-butyl-acetate": 0.9,
+       "water": 99.9
+      },
+      "T_K": 411.1,
+      "P_kPa": 284
+     }
+    },
+    {
+     "id": "VLV5",
+     "type": "valve",
+     "spec": {
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "F9",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "bdo": 440.3
+      },
+      "T_K": 303.2,
+      "P_kPa": 142.0
+     }
+    },
+    {
+     "id": "T102",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 29,
+      "feed_stage": [
+       2,
+       14
+      ],
+      "P_kPa": 142.0,
+      "condenser": "total",
+      "reflux_ratio": 0.5,
+      "distillate_kmol_h": 104.0,
+      "phases": "VLL"
+     }
+    },
+    {
+     "id": "P10",
+     "type": "product"
+    },
+    {
+     "id": "P11",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "9",
+     "from": "F9.out",
+     "to": "T102.in"
+    },
+    {
+     "id": "5",
+     "from": "F5.out",
+     "to": "VLV5.in"
+    },
+    {
+     "id": "5v",
+     "from": "VLV5.out",
+     "to": "T102.in"
+    },
+    {
+     "id": "10",
+     "from": "T102.distillate",
+     "to": "P10.in"
+    },
+    {
+     "id": "11",
+     "from": "T102.bottoms",
+     "to": "P11.in"
+    }
+   ]
+  }
+ }
+}

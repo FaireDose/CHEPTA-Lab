@@ -1,0 +1,90 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "1-butanol",
+    "acetic-acid",
+    "n-butyl-acetate",
+    "water",
+    "bdo"
+   ],
+   "thermo": {
+    "model": "NRTL",
+    "sets": {
+     "1-butanol+water": "fitted-lladosa2008"
+    }
+   },
+   "blocks": [
+    {
+     "id": "F",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "acetic-acid": 0.6,
+       "1-butanol": 0.4
+      },
+      "T_K": 350.0,
+      "P_kPa": 324.0
+     }
+    },
+    {
+     "id": "D",
+     "type": "flash",
+     "spec": {
+      "P_kPa": 324.0,
+      "VF": 0.0001
+     }
+    },
+    {
+     "id": "P0",
+     "type": "product"
+    },
+    {
+     "id": "P1",
+     "type": "product"
+    },
+    {
+     "id": "P2",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "in0",
+     "from": "F.out",
+     "to": "D.in"
+    },
+    {
+     "id": "out-vapour",
+     "from": "D.vapour",
+     "to": "P0.in"
+    },
+    {
+     "id": "out-liquid",
+     "from": "D.liquid",
+     "to": "P1.in"
+    },
+    {
+     "id": "out-liquid2",
+     "from": "D.liquid2",
+     "to": "P2.in"
+    }
+   ]
+  },
+  "user_data": {
+   "pairs": {
+    "acetic-acid+1-butanol": {
+     "NRTL": {
+      "b_ij": 0.0,
+      "b_ji": 0.0,
+      "alpha": 0.3
+     },
+     "source": {
+      "name": "CHEPTA-Lab diagnostic: the pair taken as ideal (no data); not a property claim"
+     }
+    }
+   }
+  }
+ }
+}

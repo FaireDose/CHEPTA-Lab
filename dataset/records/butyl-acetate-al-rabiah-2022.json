@@ -1164,6 +1164,916 @@
    "verification_required": [],
    "rationale_classification": "lab_inference",
    "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.run-t101-ester-column-boundary-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-ester-column"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-ester-from-close-boiling-acid-alcohol",
+    "level": "separation",
+    "operation_type": "distillation",
+    "symptom": "purity-short",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous",
+     "associating-acid-vapour",
+     "close-boiling"
+    ],
+    "conditions": [
+     "unit-alone",
+     "chepta-reactor-outlet-feed",
+     "nrtl",
+     "three-pairs-estimated",
+     "20-to-80-stages",
+     "reflux-0.3-to-6",
+     "101-to-500-kpa"
+    ],
+    "outcome": {
+     "status": "failed",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b02-t101-N20-fs10-P324",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b03-t101-N20-fs10-R3.0-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b05-t101-N60-fs45-R6.0-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b06-t101-N40-fs20-R2-P500",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b04-diag-aabuoh-ideal-t101-N80-fs20-R6.0-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b07-uniquac-t101-N40-fs20-R2-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p05-s5-dew",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p08-acet-1-bu-x0.6"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "T-101 cannot send the water and acid overhead with the ester at the bottom in CHEPTA's NRTL or UNIQUAC",
+     "when": "The reactor outlet (water, butanol, acid, ester) is split in one column into a vapour top with all the water and acid and an ester bottoms, as Al-Rabiah et al. 2022 draw it.",
+     "do": "Expect a pinch: every setting tried left about half the ester in the top. Look for another sequence (a decanter on an ester-water-butanol top, or acid removed first) before tuning this column.",
+     "why": "In CHEPTA the water carries the ester up (K of ester above that of the acid at the top composition of Al-Rabiah et al. 2022), and the estimated acid + butanol pair makes a maximum-boiling azeotrope; with that pair ideal the ester still goes up.",
+     "check": "Bottoms always near 15 butanol, 34 acid, 52 ester kmol/h at 101 kPa bottoms flow; Al-Rabiah et al. 2022 have 99.9 ester in the bottoms.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "butyl-acetate-al-rabiah-2022.plan-ester-column-purity-spec",
+      "helped": "no",
+      "note": "The purity specification ran out of time; engine specifications showed the pinch in seconds."
+     },
+     {
+      "row": "butyl-acetate-al-rabiah-2022.paper-ester-bottoms-at-pressure",
+      "helped": "partly",
+      "note": "Pressure from 101 to 500 kPa moves the pinch only slightly (runs b06)."
+     }
+    ]
+   },
+   "obstacle": "A heterogeneous ester-water azeotrope and a close-boiling acid-ester pair in one column.",
+   "mechanism": "Water raises the ester's volatility above the acid's at the top; the acid + butanol estimate adds a saddle.",
+   "operation": "Rigorous column, partial condenser, purity and flow specifications, scans of stages, feed stage, reflux and pressure.",
+   "expected_change": "The paper's split; not reached.",
+   "alternatives": [
+    "a decanter on a heterogeneous ester-water-butanol top (design variant, not run)",
+    "acid + butanol pair fitted to open data (capability request)"
+   ],
+   "limits": [
+    "Numbers: Runs b02-b07: 20-80 stages, reflux 0.3-6, 101.325-500 kPa, bottoms 101.0 kmol/h; bottoms about 15 butanol, 34 acid, 52 ester kmol/h (439.6 K at 324 kPa) in every NRTL run. p05-s5-dew: at the paper's stream 5, K ester 0.65, K acid 0.51. p08: acid + butanol maximum near x(acid) 0.6, 437.9 K at 324 kPa. Paper: stream 6, 99.9 ester (Table 7).",
+    "Every NRTL setting: bottoms near 15 butanol, 34 acid, 52 ester kmol/h; the purity specification ran out of 600 s (best x ester 0.579).",
+    "With the acid + butanol pair ideal (user data, diagnostic only) and 80 stages, reflux 6: 75.8 of 100.8 ester in the bottoms. UNIQUAC: 44.0.",
+    "Property difference with the paper's Aspen NRTL, not a CHEPTA defect: no capability request for the column.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.run-t102-extractive-bdo-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-extractive"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-alcohol-water-azeotrope-heavy-solvent",
+    "level": "separation",
+    "operation_type": "extractive-distillation",
+    "symptom": "purity-short",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous",
+     "two-liquid-phases",
+     "associating-acid-vapour"
+    ],
+    "conditions": [
+     "unit-alone-then-solvent-loop",
+     "paper-stream-5-feed",
+     "nrtl",
+     "solvent-303-k",
+     "40-stages",
+     "solvent-stage-4",
+     "feed-stage-30",
+     "reflux-0.3",
+     "phases-vll"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b16-t102-paper5-R0.5-VLL",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b17-t102-paper5-R0.5-solv4-D100.4",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b19-t102-paper5-N29-fs14-R0.5-D100.9",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b20-t102-paper5-N40-fs30-R0.3-D100.9",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b20-t102-paper5-N60-fs45-R0.3-D100.9",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01d-solvent-loop-B439.95",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p11-w0.77-solv0.7"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "1,4-Butanediol breaks the butanol-water azeotrope in CHEPTA, with more stages and lower reflux than Al-Rabiah et al. 2022",
+     "when": "Water must leave a butanol-acid-water vapour as nearly pure water, with 1,4-butanediol fed near the top.",
+     "do": "Feed the cold solvent a few stages below the condenser, keep the reflux low, allow two liquids on the stages, and give the extractive section more stages than the 29 of Al-Rabiah et al. 2022.",
+     "why": "The solvent raises the water's relative volatility over butanol to about 2; more reflux dilutes the solvent and sends butanol up.",
+     "check": "Wastewater 0.982 water against 0.995 in Al-Rabiah et al. 2022: the ester goes up with the water; butanol 0.931 kmol/h in it.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "al-rabiah-2022.butanediol-circulation-ratio",
+      "helped": "yes",
+      "note": "The paper's 440 kmol/h kept; 900 kmol/h changed nothing (b14)."
+     },
+     {
+      "row": "blahusiak-2018-separation-selection.solvent-boiling-gap-and-selectivity",
+      "helped": "yes",
+      "note": "The solvent boils far above the mixture; T-103 recovers it with no azeotrope (b21)."
+     },
+     {
+      "row": "butyl-acetate-al-rabiah-2022.plan-extractive-solvent-scan",
+      "helped": "partly",
+      "note": "The solvent flow did not matter; the stage count and reflux did."
+     }
+    ]
+   },
+   "obstacle": "A heterogeneous butanol-water azeotrope in T-101's top.",
+   "mechanism": "A heavy polar solvent that holds butanol in the liquid.",
+   "operation": "Rigorous extractive column, solvent on stage 4, the vapour feed on 30, reflux 0.3, distillate 100.9 kmol/h, two liquids allowed.",
+   "expected_change": "Water overhead, butanol and acid to the solvent recovery column.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: p11: alpha(water/butanol) 1.6-2.1 with 0.5-0.8 bdo at 142 kPa. b16: reflux 0.3-5, butanol in the top 2.2 to 9.3 kmol/h. b19: 29 stages give 3.2 butanol; b20: 40 stages 0.93, 60 stages 0.49. c01d: wastewater 99.067 water, 0.931 butanol, 0.899 ester of 100.9; 0.982 water mole fraction (published 0.995); bottoms 476.2 K (paper 462.6). Paper: Table 7 stream 10 (99.9 water, 0.1 butanol, 0.4 bdo), 29 stages (p.12).",
+    "Paper's settings not reached: 29 stages, solvent on stage 2 left 3.2 kmol/h butanol overhead; 40 stages needed for 0.93.",
+    "Butanol + water would split in the condenser (two liquids on stage 1): with phases VL the column is refused (PHASE_SPLIT).",
+    "Runs b10-b14 had the two feeds on swapped stages (Lab's error: feed_stage follows the order of the inlet streams); kept, not used.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.run-t103-solvent-loop-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-recycles"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "plant-solvent-recycle-hot-bottoms",
+    "level": "plant",
+    "operation_type": "recycle",
+    "symptom": "recycle-drift",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "recycle-loop",
+     "component-without-exit",
+     "purge-and-make-up"
+    ],
+    "conditions": [
+     "solvent-loop",
+     "paper-stream-5-feed",
+     "t103-20-stages",
+     "t103-reflux-2",
+     "142-kpa",
+     "direct-substitution",
+     "tolerance-1e-5"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b21-t103-N20-fs8-R2.0",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01b-solvent-loop-direct-mk0.07",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01d-solvent-loop-B439.95",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01-solvent-loop-g14"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Close the solvent loop with the recovery column's bottoms flow fixed, not its distillate",
+     "when": "A solvent loop where a trace of acid can stay with the solvent and has no other exit.",
+     "do": "Fix the recovery column's bottoms at the solvent circulation, so its distillate takes whatever acid and surplus solvent build up; start the solvent tear from the published stream table.",
+     "why": "With the distillate fixed the acid accumulated and CHEPTA's balance check said the answer was not a steady state.",
+     "check": "Solvent loop balanced within CHEPTA's limit; solvent 511.8 K (512.2 published), recycle 84.87 kmol/h (85.7 published), E-102 within 3.8 % of the derived duty.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "andreasen-2022-dwsim-evaluation.recycle-tolerance-per-component",
+      "helped": "yes",
+      "note": "CHEPTA's per-component balance warning caught the acid that the tear tolerance hid (c01b)."
+     },
+     {
+      "row": "ethyl-acetate-piotrowski-2021.lesson-tighten-tolerance-from-saved-answer",
+      "helped": "yes",
+      "note": "c01d started from c01b's answer at a tighter tolerance."
+     }
+    ]
+   },
+   "obstacle": "Acid circulating with the solvent.",
+   "mechanism": "A column specification that lets the trace leave.",
+   "operation": "T-103 20 stages, feed 8, reflux 2, bottoms 439.95 kmol/h; make-up fixed 0.07 kmol/h; direct substitution.",
+   "expected_change": "A balanced steady state.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: c01: no tear guess, T-102 refused (no solvent). c01b: distillate fixed 84.824, acid 0.044 kmol/h short of balance (BALANCE warning). c01d: T-103 bottoms 439.95, make-up 0.07, 33 s, balanced; 13 at 511.8 K; 12 84.87 kmol/h; E-102 -5911 kW against -6143 derived (3.8 %); 13 at 511.8 K (512.2 published), 12 84.87 (85.7). Paper: Table 7 streams 12, 13 (85.7 kmol/h, 512.2 K).",
+    "The make-up equals the measured losses (0.07 kmol/h) instead of the paper's 0.4: CHEPTA's wastewater holds 0.001 bdo, not 0.4.",
+    "T-103 at one pressure (142 kPa); the paper's 132/142 kPa are not both modelled.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.run-kinetic-reactor-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-reactor"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "rxn-butanol-esterification-fixed-bed",
+    "level": "reaction",
+    "operation_type": "pfr",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "equilibrium-limited-reaction",
+     "exothermic-reaction"
+    ],
+    "conditions": [
+     "variant",
+     "paper-kinetics-eqs-13-15",
+     "basis-assumed-kmol-m3-s",
+     "41-m3",
+     "2.5-m",
+     "363-k",
+     "isothermal"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d01-kinetic-pfr-kmolm3-s",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d01-kinetic-pfr-molL-min",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b01-reactor-section"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "The kinetics of Al-Rabiah et al. 2022 stop at their own equilibrium, 68.92 % butanol conversion, not 69.8 %",
+     "when": "The fixed bed is run with the published rate law instead of the conversion its table implies.",
+     "do": "Use the kinetic reactor as a check: it reaches its equilibrium within about half the bed; keep the imposed conversion for the reproduction.",
+     "why": "The forward and backward constants give an equilibrium constant near 5.0 at 363 K; the stream table is slightly past it.",
+     "check": "Extent 98.625 kmol/h (68.92 %) against 99.9 (69.81 %) in the stream table.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "butyl-acetate-al-rabiah-2022.plan-reactor-imposed-then-kinetic",
+      "helped": "yes",
+      "note": "The plan's expectation (68.9 %) was met."
+     }
+    ]
+   },
+   "obstacle": "Equilibrium-limited esterification.",
+   "mechanism": "Reversible second-order rate law.",
+   "operation": "Isothermal plug flow, 41 m3 as one 2.5 m bed.",
+   "expected_change": "Conversion at the kinetics' equilibrium.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: d01 (basis kmol/m3 and kmol/(m3 s), assumed: the paper prints no units): conversion 0.6892 (68.92 %; expected 68.9 %, kF/kB = 5.0 at 363 K; stream table 69.81 %, extent 99.9) reached at about 1.3 m of 2.5 m; extent 98.625. With mol/L and mol/(L min): 0.2156 at 2.5 m (too slow for the paper's ~2.5 m). Imposed run b01: 0.698113, R-101 duty +810 kW at 363 K. Paper: Eqs. 13-15, Table 6 (41 m3), p.11 (69.8 %, ~2.5 m).",
+    "The rate law's units are not printed; the per-second basis is Lab's assumption, supported only by the paper's bed length.",
+    "Not tuned towards 69.8 % (decision d).",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.design-no-decanter-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-ester-column"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-ester-from-close-boiling-acid-alcohol",
+    "level": "separation",
+    "operation_type": "decanter",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "two-liquid-phases",
+     "associating-acid-vapour"
+    ],
+    "conditions": [
+     "rule-c",
+     "paper-stream-5",
+     "284-kpa",
+     "313-to-353-k"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p05-s5-liquid-T313",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p05-s5-liquid-T333",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p05-s5-liquid-T353"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Why no decanter on the first column's top: with the acid in it, the condensed top is one liquid",
+     "when": "The first column of Al-Rabiah et al. 2022 sends water, butanol and acid overhead; their reactive distillation route uses a decanter.",
+     "do": "A decanter does not help on this top; it would need the acid removed first.",
+     "why": "The acid acts as a co-solvent for butanol and water.",
+     "check": "Condensed stream 5 at 313-353 K: one liquid in CHEPTA.",
+     "note": "p05: Table 7 stream 5 (43.1 butanol, 41.8 acid, 0.9 ester, 99.9 water kmol/h) condensed at 313.15, 333.15, 353.15 K and 284 kPa: one liquid. The paper does not state this reason (unresolved in the README's rule C table)."
+    }
+   },
+   "obstacle": "No decanter in the conventional route.",
+   "mechanism": "Acid as co-solvent.",
+   "operation": "Flash of the condensed top.",
+   "expected_change": "The reason, from CHEPTA.",
+   "alternatives": [],
+   "limits": [
+    "Lab's inference from CHEPTA's NRTL, not stated by the authors.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.design-reactor-pressure-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-reactor"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "rxn-butanol-esterification-fixed-bed",
+    "level": "reaction",
+    "operation_type": "pfr",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "equilibrium-limited-reaction"
+    ],
+    "conditions": [
+     "rule-c",
+     "363-k",
+     "paper-streams-3-4"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p06b-s3-363-P20",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p06b-s3-363-P30",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p06-s4-bubbleP-363"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Why 284 kPa in the reactor: not to keep it liquid; the pressure serves the first column",
+     "when": "The liquid fixed bed at 363 K is fed at 284 kPa.",
+     "do": "Set the reactor pressure by what follows: the first column runs at 284-324 kPa, so one pump before the reactor serves both.",
+     "why": "The reactor feed boils below 30 kPa and the outlet near 89.99 kPa at 363 K.",
+     "check": "Bubble pressures in CHEPTA: feed between 20 and 30 kPa, outlet 89.99 kPa.",
+     "note": "p06b: stream 3 at 363 K is vapour at 20 kPa and liquid at 30 kPa; p06-s4: stream 4 bubble pressure 89.99 kPa at 363.3 K. Paper: Table 6, 284 kPa; T-101 streams 5 and 6 at 284 and 324 kPa (Table 7). The VF flash at 363 K was refused (p06; capability request 1)."
+    }
+   },
+   "obstacle": "Reactor pressure not explained.",
+   "mechanism": "Bubble pressure far below.",
+   "operation": "Flashes of streams 3 and 4.",
+   "expected_change": "The reason, from CHEPTA.",
+   "alternatives": [],
+   "limits": [
+    "Lab's inference; the authors give no reason.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.design-cooled-solvent-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-extractive"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-alcohol-water-azeotrope-heavy-solvent",
+    "level": "separation",
+    "operation_type": "extractive-distillation",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous",
+     "heat-recovery-potential"
+    ],
+    "conditions": [
+     "rule-c",
+     "variant-b",
+     "solvent-507-k",
+     "paper-stream-5-feed",
+     "40-stages"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d03-t102-hot-R0.3",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d03-t102-hot-R1.0",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d03-t102-hot-R2.0",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/d02-hot-solvent-loop",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01d-solvent-loop-B439.95"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Why the solvent is cooled before the extractive column: hot solvent hardly separates",
+     "when": "The recovered 1,4-butanediol leaves its column near 511.8 K and could be fed hot.",
+     "do": "Cool it, as Al-Rabiah et al. 2022 draw it; its heat is worth recovering elsewhere.",
+     "why": "Hot solvent vaporises the extractive section's liquid; the column hardly boils up and butanol goes overhead.",
+     "check": "Hot solvent: 19.0 kmol/h butanol in the wastewater, converged only at reflux 2; cooled: 0.931.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    }
+   },
+   "obstacle": "Hot or cooled solvent.",
+   "mechanism": "Solvent temperature sets the internal vapour.",
+   "operation": "T-102 with the solvent at 507 K.",
+   "expected_change": "The reason, from CHEPTA.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: d03 (solvent 507 K, the printed stream 9): reflux 0.3 and 1 not converged; reflux 2: wastewater 79.5 water, 19.0 butanol; net duty -3023 kW (paper's hot-solvent net, derived: -3246 kW). d02: the loop with hot solvent failed (T-102 at pass 2). c01d (303.2 K): 0.931 butanol; T-103 bottoms 511.8 K. Paper: Figure 11 draws E-102; Table 7 stream 9 at 507.0 K.",
+    "Lab's inference from CHEPTA; the authors give no reason; the paper's table carries the hot solvent's enthalpy.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.design-hot-bottoms-steam-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-recycles"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "plant-solvent-recycle-hot-bottoms",
+    "level": "plant",
+    "operation_type": "heat-exchange",
+    "components": [
+     "bdo",
+     "1-butanol",
+     "acetic-acid"
+    ],
+    "behaviours": [
+     "heat-recovery-potential"
+    ],
+    "conditions": [
+     "rule-c",
+     "142-kpa",
+     "steam-448-k"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c01d-solvent-loop-B439.95",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/p07-s13-bubble"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "The extractive and recovery columns' bottoms are hotter than the medium-pressure steam of Al-Rabiah et al. 2022",
+     "when": "Columns T-102 and T-103 boil 1,4-butanediol-rich liquids near atmospheric pressure.",
+     "do": "Ask for a hotter utility (high-pressure steam or hot oil) or run T-103 under vacuum; check the reboiler temperature against the utility before sizing.",
+     "why": "The solvent boils near 511.86 K at 142 kPa; Al-Rabiah et al. 2022 name steam at 448 K.",
+     "check": "CHEPTA: T-102 bottoms 476.2 K, T-103 511.8 K.",
+     "note": "c01d: 11 at 476.2 K, 13 at 511.8 K (142 kPa). p07-s13: pure bdo bubble 511.86 K at 142 kPa. Paper: 448 K medium-pressure steam (p.16); 462.6 and 512.2 K (Table 7). A lower T-103 pressure was planned but not run in this task."
+    }
+   },
+   "obstacle": "Reboiler hotter than the utility.",
+   "mechanism": "Boiling point of the solvent.",
+   "operation": "Bottoms temperatures from the closed solvent loop.",
+   "expected_change": "A utility question for design.",
+   "alternatives": [],
+   "limits": [
+    "The remedy (a hotter utility or a lower T-103 pressure) was not run in this task: a lead.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-04); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.lesson-pinch-not-solver-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-ester-column"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-ester-from-close-boiling-acid-alcohol",
+    "level": "separation",
+    "operation_type": "distillation",
+    "symptom": "purity-short",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous",
+     "close-boiling"
+    ],
+    "conditions": [
+     "lesson",
+     "unit-alone",
+     "two-formulations",
+     "stage-profile",
+     "nrtl",
+     "20-to-60-stages",
+     "reflux-0.3-to-6"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b02-t101-N20-fs10-P324",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b03-t101-N20-fs10-R0.3-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b03-t101-N20-fs10-R3.0-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b05-t101-N60-fs45-R6.0-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b06-t101-N40-fs20-R2-P500",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b07-uniquac-t101-N40-fs20-R2-B101",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b04-diag-aabuoh-ideal-t101-N80-fs20-R6.0-B101"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Two formulations that reach the same split, with a flat stripping profile, point to a physical pinch, not the solver",
+     "when": "A column misses its purity, and the run with the purity specification ran out of time.",
+     "do": "Rerun it with plain flow and reflux specifications over a wide range of stages and reflux; if every case ends at the same bottoms with flat stage compositions, stop tuning and look at the phase equilibrium.",
+     "why": "A timed-out purity specification says nothing by itself: it may be a slow search or an unreachable target. A pinch gives the same end composition whatever the column; the solver would not.",
+     "check": "Bottoms composition and the stripping-section profile across the scan; then one diagnostic that changes only the suspected property.",
+     "result": "The purity run stopped after 600 s; every flow-specified run (20 to 60 stages, reflux 0.3 to 6) ended near 15 butanol, 34 acid, 52 ester kmol/h at 439.6 K. With the acid + butanol pair made ideal, 25 of 100.8 ester still went up.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "butyl-acetate-al-rabiah-2022.plan-ester-column-purity-spec",
+      "helped": "no",
+      "note": "The planned purity specification ran out of time; flow specifications showed the pinch in seconds."
+     }
+    ]
+   },
+   "obstacle": "A column short of its purity with a timed-out specification.",
+   "mechanism": "A pinch at a fixed composition (here the ester-water heteroazeotrope and the estimated acid + butanol saddle).",
+   "operation": "Flow and reflux specifications over a scan of stages, reflux, pressure and two models; one diagnostic with one property changed.",
+   "expected_change": "A verdict on whether to tune or to change the route.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: b02: purity + recovery specifications, OUT_OF_TIME at 600 s. b03 (20 stages, reflux 0.3 and 3), b05 (60 stages, reflux 6), bottoms 101.0 kmol/h: 15.873/33.354/51.772, 14.859/33.871/52.269, 14.363/33.372/53.265 kmol/h butanol/acid/ester, 439.5-439.6 K. b04: pair ideal, 80 stages, reflux 6: 75.8 of 100.8 ester in the bottoms (25 overhead). Rounded in the result: near 15 butanol, 34 acid, 52 ester kmol/h.",
+    "Shown on one column (T-101 of Al-Rabiah et al. 2022) in CHEPTA's NRTL and UNIQUAC; the physical interpretation rests on CHEPTA's properties, and independent mixture data could revise it.",
+    "The diagnostic (pair ideal) is user data, not a property claim.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-08); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.lesson-feed-stage-order-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-extractive"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-alcohol-water-azeotrope-heavy-solvent",
+    "level": "separation",
+    "operation_type": "extractive-distillation",
+    "symptom": "purity-short",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous"
+    ],
+    "conditions": [
+     "lesson",
+     "unit-alone",
+     "paper-stream-5-feed",
+     "two-inlets",
+     "29-stages",
+     "feed-stage-list"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b10-t102-paper5-R1.0",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b14-t102-paper5-VLL-N29-fs14-S900",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b15-t102-paper5-R1.0-VLL",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b16-t102-paper5-R0.5-VLL"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "In a column with two inlets, the feed_stage list follows the order in which the inlet streams are listed",
+     "when": "A column takes a solvent and a feed, and its feed_stage is given as a list.",
+     "do": "List the inlet streams in the order of the feed_stage list (here the solvent first), and check the stage of each feed in the result before reading the separation.",
+     "why": "The stages are matched to the inlet streams in their order; with the streams listed the other way the solvent entered low and the feed at the top.",
+     "check": "The stage each inlet enters, and whether the solvent is in the top section's liquid.",
+     "result": "With the feed listed first, the solvent entered stage 14 and the feed stage 2; the wastewater held 16.3 butanol and 4.97 acid kmol/h. Listed the right way at the same 29 stages: 2.6 butanol, no acid.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    }
+   },
+   "obstacle": "Two inlets on one column.",
+   "mechanism": "The order of the inlet streams sets the stage each enters.",
+   "operation": "Inlet streams listed in the order of feed_stage.",
+   "expected_change": "The solvent at the top, the feed lower.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: b10, b14: streams 5v then 9 with feed_stage [2, 14]; b14 (VLL, reflux 2, 900 kmol/h solvent): distillate 16.307 butanol, 4.972 acid, 78.452 water. b15-VLL (9 then 5v, reflux 1): 2.585 butanol, 0 acid, 96.001 water; b16 (reflux 0.5): 2.293 butanol. b10-b14 are kept and not used. Rounded in the result: 16.3 butanol, 4.97 acid; 2.6 butanol.",
+    "CHEPTA 0.6.4 behaviour read from runs; Lab's error, not a CHEPTA defect.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-08); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.lesson-vll-where-two-liquids-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-extractive"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-alcohol-water-azeotrope-heavy-solvent",
+    "level": "separation",
+    "operation_type": "extractive-distillation",
+    "symptom": "wrong-phase",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "two-liquid-phases",
+     "azeotrope-heterogeneous"
+    ],
+    "conditions": [
+     "lesson",
+     "unit-alone",
+     "paper-stream-5-feed",
+     "29-stages",
+     "phases-vll",
+     "condenser-two-liquids"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b15-t102-paper5-R1.0",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b15-t102-paper5-R0.5",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b15-t102-paper5-R1.0-VLL",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/b16-t102-paper5-R0.5-VLL"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "Ask for two liquids on the stages only where two liquids are measured or predicted",
+     "when": "A column refuses because a second liquid would form (here butanol + water in the condenser of the extractive column).",
+     "do": "Set phases to VLL for that column if the pair is known to split (measured data or the property method's prediction); do not set it everywhere by default.",
+     "why": "The refusal is correct for a vapour-liquid column; a VLL column costs more time and should model a split that is real.",
+     "check": "The refused run's stage and the pair that splits, against measured two-liquid data for that pair.",
+     "result": "With phases VL the column was refused on stage 1 near 367.3 K (butanol and water split); with VLL it converged in about 26 s.",
+     "note": "b15 (VL, reflux 1 and 0.5): PHASE_SPLIT, a second liquid on stage 1 at 367.3 K. b15-VLL: converged, 25.6 s; b16-VLL reflux 0.5: 25.8 s (about 26 s). CHEPTA's data list 1-butanol + water as measured two liquids (RULE_A_E.md)."
+    }
+   },
+   "obstacle": "A column refused by a second liquid.",
+   "mechanism": "Butanol + water split in the condenser.",
+   "operation": "phases VLL on the one column where the split is measured.",
+   "expected_change": "A converged column with the split modelled.",
+   "alternatives": [],
+   "limits": [
+    "Only the extractive column needed it in this case.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-08); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.case-q1-whole-plant-standin-064",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-recycles",
+    "butyl-acetate-al-rabiah-2022.ev-ester-column"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "plant-solvent-recycle-hot-bottoms",
+    "level": "plant",
+    "operation_type": "recycle",
+    "symptom": "recycle-drift",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water",
+     "bdo"
+    ],
+    "behaviours": [
+     "recycle-loop",
+     "component-without-exit"
+    ],
+    "conditions": [
+     "whole-plant",
+     "t101-standin-table-7",
+     "fresh-butanol-100.931",
+     "t102-40-stages",
+     "direct-substitution",
+     "tolerance-1e-5"
+    ],
+    "outcome": {
+     "status": "worked",
+     "basis": "chepta_run",
+     "run_ids": [
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c02e-plant-standin-buoh100.931",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/e04-openpass-D100.9",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/e05-openpass-B524.82",
+      "cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/c03a-plant-standin-printed-B524.82"
+     ],
+     "engine": "chepta@0.6.4"
+    },
+    "plain": {
+     "title": "The whole plant closed with a labelled stand-in for the first column once every component had an exit; it proves only the chosen balance",
+     "when": "A plant whose first column CHEPTA cannot reproduce is closed with a stand-in that imposes the published split fractions, and the recycle drifts.",
+     "do": "Read each component's net change over one pass with the tears opened; give a column its bottoms flow instead of its distillate where the distillate cannot take what the plant makes; set a black-box separator's outlet states directly.",
+     "why": "With the extractive column's distillate fixed, part of the water made had no exit and the loop had no steady state; the separator also flashed its cuts at the reactor outlet's temperature, where one failed.",
+     "check": "One open pass per specification: water gain per pass, then the closed plant's balance and every stream against the published table.",
+     "result": "Fixed distillate: +0.82 kmol/h water a pass. Bottoms fixed: converged in 191 passes, but the acid in the recycle settled at 72.28 against 41.8 kmol/h and the product at 78.49 against 99.9 kmol/h ester.",
+     "note": "Numbers and their runs: see this row's limits (Numbers) and the case's COMPARISON.md."
+    },
+    "informed_by": [
+     {
+      "row": "butyl-acetate-al-rabiah-2022.run-t103-solvent-loop-064",
+      "helped": "yes",
+      "note": "The same reasoning (fix the bottoms so the distillate takes what builds up) applied to T-102 removed the water drift."
+     },
+     {
+      "row": "ethyl-acetate-piotrowski-2021.lesson-tighten-tolerance-from-saved-answer",
+      "helped": "partly",
+      "note": "Started from the saved c01d tears; a per-component balance, not the tear residual, showed the drift."
+     }
+    ]
+   },
+   "obstacle": "A whole plant whose first column cannot be reproduced.",
+   "mechanism": "A labelled stand-in (Table 7's splits) and column flow specifications that leave every component an exit.",
+   "operation": "Whole plant, tears 12 and 14 from the solvent loop's answer; T-101 stand-in with outlet states at the printed 411.1 K/284 kPa and 444.9 K/324 kPa; T-102 bottoms 524.82 kmol/h; T-103 bottoms 439.95 kmol/h; fresh butanol 100.931 kmol/h; direct substitution, tolerance 1e-5.",
+   "expected_change": "A closed loop check of the recycles, not a reproduction of T-101.",
+   "alternatives": [],
+   "limits": [
+    "Numbers: c02e: not converged, pass 24, separator liquid-liquid split at 363.01 K; water +0.817 kmol/h a pass. e04 (distillate 100.9): stream 12 +0.8206 water per pass (about +0.82). e05 (bottoms 524.82): every component within 0.03 kmol/h. e03: printed outlet states, no failure. c03a: converged, 191 passes, 698.8 s; product 7: 78.49 ester, 2.196 acid kmol/h (97.10 mol %); wastewater 10: 121.06 kmol/h, 0.6542 water; recycle 12: 72.28 acid, 12.52 butanol. Paper: Table 7 (99.9 ester; 41.8 acid, 43.0 butanol in 12; 0.995 water in 10).",
+    "T-101 is imposed (Table 7's split fractions); the closed plant proves only the chosen balance (both bottoms flows fixed). Another choice of flows gives another steady state.",
+    "The exact inlet of c02e's failed flash could not be captured (a failed loop returns no streams); reconstructed inlets did not reproduce it.",
+    "The maintainer's Q1 (2026-12-08) allowed at most two attempts; one was used, the second was not run because it could not change the disposition.",
+    "Run e03-standin-split-w+19-printed (the failed flash's reconstructed inlet with the printed outlet states) is kept in results-chepta-0.6.4/ but not listed in run_ids: its id has a character the corpus schema does not allow.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-08); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
+  },
+  {
+   "id": "butyl-acetate-al-rabiah-2022.design-variant-inverted-ester-column",
+   "evidence_ids": [
+    "butyl-acetate-al-rabiah-2022.ev-ester-column"
+   ],
+   "keys": {
+    "record_status": "draft",
+    "kind": "case-decision",
+    "problem_id": "sep-ester-from-close-boiling-acid-alcohol",
+    "level": "separation",
+    "operation_type": "decanter",
+    "components": [
+     "1-butanol",
+     "acetic-acid",
+     "n-butyl-acetate",
+     "water"
+    ],
+    "behaviours": [
+     "azeotrope-heterogeneous",
+     "two-liquid-phases"
+    ],
+    "conditions": [
+     "design-variant",
+     "not-run",
+     "heteroazeotrope-overhead"
+    ],
+    "outcome": {
+     "status": "lead",
+     "basis": "lab_inference",
+     "run_ids": [],
+     "engine": null
+    },
+    "plain": {
+     "title": "Design variant, not run: take the ester and water overhead to a decanter instead of the ester as bottoms",
+     "when": "CHEPTA's first column pinches because the water carries the ester up (the heteroazeotrope).",
+     "do": "Treat the inverted column (ester-water-butanol top to a decanter, water phase out, organic phase refluxed, acid to the bottoms) as a separate design variant, never as a fix of the reproduction.",
+     "why": "It uses the heteroazeotrope that defeats the published split; it is a different process from the one Al-Rabiah et al. 2022 drew.",
+     "check": "Not run. A first test would be the decanter split of the condensed top and the acid left in the bottoms.",
+     "result": "None yet; recorded on the maintainer's decision of 2026-12-08.",
+     "note": "Basis: the T-101 pinch (runs b03-b07) and p05-s5-dew (K ester 0.65 above K acid 0.51 at the paper's stream 5). Industrial practice of a decanter on the top is Lab's understanding, not checked against a source."
+    }
+   },
+   "obstacle": "A first column that cannot make the published split in CHEPTA.",
+   "mechanism": "Use the heteroazeotrope instead of fighting it.",
+   "operation": "An inverted ester column with a decanter (not run).",
+   "expected_change": "A route CHEPTA's thermodynamics can follow; unknown until run.",
+   "alternatives": [
+    "the published column with the acid + butanol pair fitted to data (capability request 2), which alone will not make the published split"
+   ],
+   "limits": [
+    "Lab's inference; no run, no source checked in this task; the maintainer's decision (2026-12-08): a labelled design variant, not a fix to the reproduction.",
+    "Draft, written by an AI session from the case's chepta 0.6.4 runs (2026-12-08); not reviewed."
+   ],
+   "verification_required": [],
+   "rationale_classification": "lab_inference",
+   "legacy_origin": null
   }
  ],
  "runs": [],
