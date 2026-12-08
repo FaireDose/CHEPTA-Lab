@@ -1,5 +1,23 @@
 # Ethyl acetate plant (Piotrowski & Kubica 2021): classic design S2 on chepta 0.6.1 and 0.6.2
 
+> **Disposition (2026-12-08): closed; the paper's target is missed under the tested plant conditions.** Plain-language
+> brief: [docs/plants/ethyl-acetate.md](../../docs/plants/ethyl-acetate.md). Reproduction verdict: column 11 reproduces
+> the paper on the paper's own feed (stream 13 with 0.01 % acid, product 140.5 kmol/h: 99.897 mass % ester and 0.066 %
+> water against 99.90 and 0.07 %). The closed plant reaches 99.5607 % on chepta 0.6.4 (dist260, replay PR #43,
+> branch-pinned) and 99.666 % at best (extraction at 20 C, fresh ethanol 6,506 kg/h; chepta 0.6.2 and 415da41, not
+> rerun on 0.6.4). Supported explanation: more ethanol circulates than in the paper (azeotrope 8: 11.6 against 8.5 %
+> ethanol) and the extractor's raffinate leaves wetter (5.05 against 4.70 % water), which overloads column 11 with
+> water; its distillate leaves at the water azeotrope. 99.90 % is not reachable by column 11 settings in CHEPTA, so the
+> 99.90 % chase is **parked**. No commercial redesign or grade campaign is commissioned; the grade screen in the brief
+> is engineering context only. Reopen if new extraction (tie-line) data or a defined product use would change the
+> decision.
+>
+> **Correction (2026-12-08, knowledge-base item K5):** the sentence "Best closed-plant answer on main: 99.561 % ester"
+> in the section on CHEPTA main 415da41 is superseded. The best settled closed answer is **99.666 %**
+> (plant62-settled-extr20C-ethanol6506, on 0.6.2 and 415da41; dataset/reviews/backfill-plants-review.md and
+> backfill-corrections-review.md). 99.561 % is the dist260 plant, the current plant on 0.6.4 (99.5607 %). The sentence
+> is kept as written.
+
 | In one look | |
 |---|---|
 | Paper | Piotrowski & Kubica 2021, Processes 9, 1425 (CC BY 4.0): ethyl acetate from ethanol and acetic acid; the classic plant S2 |

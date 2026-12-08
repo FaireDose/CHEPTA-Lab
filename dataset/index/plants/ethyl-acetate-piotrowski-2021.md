@@ -28,7 +28,7 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.2) and it converged.
   - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), pp. 6-7, Section 3.2 and the text after Figure 3. <!-- ethyl-acetate-piotrowski-2021.lesson-acid-stripping-two-liquids -->
 
-## distillation (5)
+## distillation (6)
 
 - **Without acid, give the product column its purity, not the published flow, and allow time**
   - When: The ester product column runs on an acid-free feed and the published flow misses the purity slightly.
@@ -52,6 +52,18 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Status: worked — Lab ran it in CHEPTA (chepta@415da41) and it converged.
   - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 14, Table A2 (continued), streams 11-16. <!-- ethyl-acetate-piotrowski-2021.lesson-product-column-trace-acid -->
 
+- **Product purity short in a closed plant: feed the product column its published inlet first to find where the gap is**
+  - Correction: Status changed on 2026-12-08: the lead is now the supported explanation (the gap is located upstream by feeding the product column the paper's own inlet), the reproduction verdict is recorded and the 99.90 % target is parked. The earlier lesson's numbers stand.
+  - When: A closed plant settles with its product below the published purity and the product column's settings have already been scanned.
+  - Do: Run the product column alone on its published inlet stream and settings. If it reproduces the published product, stop tuning that column and look upstream (here the ethanol balance and the extractor's raffinate).
+  - Why: A column can only remove what its distillate can carry; if the published inlet gives the published product, the difference is in what the plant sends to the column, not in the column.
+  - Check: Compare the plant's column feed with the published inlet component by component, then the upstream units that set it (here the ethanol circulating in azeotrope 8 and the water in the raffinate).
+  - Result: Column 11 alone on stream 13 of [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) reproduces its product (99.897 % ester, 0.066 % water); the closed plant reaches 99.5607 % on chepta 0.6.4 and 99.666 % at best, because more ethanol circulates and wets the raffinate. The reproduction verdict of 2026-12-08: 99.90 % is not reachable by column 11 settings in CHEPTA under the tested plant conditions; that target is parked.
+  - Judged on: Ester purity 99.90 wt% published by [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) (a reproduction value, not a named grade); not reached in the closed plant, met by column 11 alone on the published inlet.
+  - Summarises 4 rows of the run log below.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 8, Section 3.3, last paragraph; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 14, Table A2 (continued), streams 11-16. Numbers reread from the case README and the 0.6.4 replay report; they are listed in limits. <!-- ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream; corrects ethyl-acetate-piotrowski-2021.lesson-purity-set-by-ethanol-and-water -->
+
 - **Wastewater column: raise the distillate a few per cent to strip the ethanol; the acid stays in the water**
   - When: The wash water is distilled to recover ethanol and ester, and the bottoms must be nearly free of organics.
   - Do: Raise the distillate from 394.6 to about 400-410 kmol/h; specify the bottoms purity only once the feed is nearly acid-free.
@@ -63,17 +75,6 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.2) and it converged.
   - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 10, Section 3.5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 11, Table 1. <!-- ethyl-acetate-piotrowski-2021.lesson-wastewater-column -->
 
-- **Ester purity short in the closed plant: not solved; the excess ethanol and the azeotrope's water load are the leads**
-  - When: The closed plant settles but its ester product stays below 99.90 % while the column alone meets it.
-  - Do: Lab tried trimming the excess ethanol feed, cooling the extraction to the cooling-water limit, more wash water and more distillate; none reached 99.90 %. Balance the ethanol and the water first.
-  - Why: Lab's reading, a lead: excess ethanol can only leave with the product, so it builds up and wets the raffinate; the column's distillate leaves at the water azeotrope, so its flow sets how much water it can carry.
-  - Check: Balance the excess reactant around the plant and the water around the product column before tuning the column; compare stage counts only on a settled plant.
-  - Result: Best settled 99.666 % (extractor 20 C, ethanol feed 6,506 kg/h). W/A 1.13 99.118 %, no gain; feed stage 5 98.915 %; distillate 246 kmol/h 99.137 %, 260-280 failed on 0.6.2, 270 on 415da41 99.223 %. Stages only at the unsettled 3e-4: 36 and 38 gave 99.675 and 99.680 % against 99.672 %, 40 failed.
-  - Judged on: Ester purity 99.90 wt% (not reached). Water in the product stays above the 0.03 % limit of [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425), Section 3.4 in every run.
-  - Summarises 10 rows of the run log below.
-  - Status: failed — Lab's CHEPTA run (chepta@0.6.2) did not converge or missed its target.
-  - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 8, Section 3.3, last paragraph. <!-- ethyl-acetate-piotrowski-2021.lesson-purity-set-by-ethanol-and-water -->
-
 - **Check that the published stream table meets its own limits before chasing them in the simulation**
   - When: A product limit is missed in CHEPTA and [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) claims to meet it.
   - Do: Balance the key impurity around the published column from its stream table first.
@@ -84,6 +85,28 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Summarises 4 rows of the run log below.
   - Status: lead — a suggestion, not yet tested.
   - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 14, Table A2 (continued), streams 11-16; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5. <!-- ethyl-acetate-piotrowski-2021.lesson-audit-paper-column-balance -->
+
+- **Judge a product against a named grade impurity by impurity, with test methods, not by the published purity digit**
+  - When: A simulated product misses the purity printed by [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) and someone asks whether it is good enough.
+  - Do: Name the grade (the owner decides); list each impurity limit with its test method; compare model and paper product impurity by impurity on the same basis; estimate the cheapest finishing step from saved numbers before any new run.
+  - Why: A purity digit hides which impurity fails; a product below the published purity can meet a grade, and the published product itself can fail one.
+  - Check: Each impurity on the grade's basis (mass %, acid as acetic acid); recovery as well as purity; for a finishing step, its loading, product loss and regeneration basis.
+  - Result: On the quoted screen the product printed by [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) (water 0.07 %, acid 0.01 %) fails water and acidity. Removing only water to 0.03 % with no ester loss (an unreviewed estimate): the 99.666 % variant becomes about 99.93 % ester and 0.038 % ethanol and passes; the 99.5607 % product ends at about 0.0403 % ethanol, just over 0.04. No grade is named, so no grade campaign runs.
+  - Judged on: A urethane-grade screen as quoted in the maintainer's brief (ester >= 99.70, water <= 0.03, ethanol <= 0.04, acid <= 0.005 mass %); the supplier's document and its test methods were not opened by Lab.
+  - Summarises 2 rows of the run log below.
+  - Status: lead — a suggestion, not yet tested.
+  - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), pp. 6-7, Section 3.2 and the text after Figure 3. Numbers reread from the case README (product rows, lines 9 and 77) and the 0.6.4 replay report; derived values are in limits. <!-- ethyl-acetate-piotrowski-2021.lesson-grade-screen-named-impurities -->
+
+- ~~**Ester purity short in the closed plant: not solved; the excess ethanol and the azeotrope's water load are the leads**~~ Corrected by a later row, listed with the corrected version; this one no longer counts.
+  - When: The closed plant settles but its ester product stays below 99.90 % while the column alone meets it.
+  - Do: Lab tried trimming the excess ethanol feed, cooling the extraction to the cooling-water limit, more wash water and more distillate; none reached 99.90 %. Balance the ethanol and the water first.
+  - Why: Lab's reading, a lead: excess ethanol can only leave with the product, so it builds up and wets the raffinate; the column's distillate leaves at the water azeotrope, so its flow sets how much water it can carry.
+  - Check: Balance the excess reactant around the plant and the water around the product column before tuning the column; compare stage counts only on a settled plant.
+  - Result: Best settled 99.666 % (extractor 20 C, ethanol feed 6,506 kg/h). W/A 1.13 99.118 %, no gain; feed stage 5 98.915 %; distillate 246 kmol/h 99.137 %, 260-280 failed on 0.6.2, 270 on 415da41 99.223 %. Stages only at the unsettled 3e-4: 36 and 38 gave 99.675 and 99.680 % against 99.672 %, 40 failed.
+  - Judged on: Ester purity 99.90 wt% (not reached). Water in the product stays above the 0.03 % limit of [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425), Section 3.4 in every run.
+  - Summarises 10 rows of the run log below.
+  - Status: failed — Lab's CHEPTA run (chepta@0.6.2) did not converge or missed its target.
+  - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 8, Section 3.3, last paragraph. <!-- ethyl-acetate-piotrowski-2021.lesson-purity-set-by-ethanol-and-water; corrected by ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream -->
 
 ## extraction (2)
 
@@ -311,8 +334,9 @@ One line per decision or CHEPTA run, grouped by unit, best-supported first; the 
 - **Conversion of acetic acid per pass 0.7703 = 1 - 4.74/20.64 (Table A2 streams 5 and 6), saturated-vapour outlet, the paper's inlet stream 5. Expected: The paper's reactor outlet and duty, without predicting the reaction.** worked, CHEPTA run (chepta@0.6.1); Piotrowski & Kubica 2021, p. 4, Section 2, first paragraph; Piotrowski & Kubica 2021, p. 11, Table 1. When: conversion imposed 0.7703, all vapour outlet, paper inlet stream 5. <!-- ethyl-acetate-piotrowski-2021.reactor-conversion-imposed-061 -->
 - **Closed settled plant with the conversion per pass 0.80 and 0.74 (paper's streams: 0.7703). Expected: Product unchanged if the reactor is not the limit.** worked, CHEPTA run (chepta@0.6.2); Piotrowski & Kubica 2021, p. 4, Section 2, first paragraph. When: closed plant settled, conversion per pass 0.74 to 0.80. <!-- ethyl-acetate-piotrowski-2021.reactor-conversion-per-pass-sensitivity-062 -->
 
-### recycle (15)
+### recycle (16)
 
+- **Closed plant from the design specification's converged start, column 11 distillate 260 kmol/h. Expected: The same answer, faster.** worked, CHEPTA run (chepta@0.6.4); Piotrowski & Kubica 2021, p. 9, Section 3.4, paragraph after Figure 5. When: closed plant settled, column 11 distillate 260 kmol h. <!-- ethyl-acetate-piotrowski-2021.closed-plant-dist260-replay-064 -->
 - **Settled start, F1 bracketed 6,503.5-6,507.5 kg/h. Expected: Ethanol limit met.** worked, CHEPTA run (chepta@415da41); Piotrowski & Kubica 2021, p. 9, Section 3.4, paragraph after Figure 5. When: closed plant settled, design spec ethanol feed for 0.04 pct ethanol. <!-- ethyl-acetate-piotrowski-2021.design-spec-ethanol-feed-415da41 -->
 - **Plant once through (round 1), splitters by fractions. Expected: Streams near Table A2.** worked, CHEPTA run (chepta@0.6.1); Piotrowski & Kubica 2021, p. 14, Table A2 (continued), streams 11-16. When: two sections coupled by script, once through, acid dropped downstream of column 5. <!-- ethyl-acetate-piotrowski-2021.plant-once-through-061 -->
 - **Same specifications, saved starting values (init-closed-plant-chepta-0.6.2-settled.json). Expected: A settled closed plant.** worked, CHEPTA run (chepta@0.6.2); Piotrowski & Kubica 2021, p. 14, Table A2 (continued), streams 23-25. When: closed plant, column 15 bottoms water 99.99, column 11 distillate 240 kmol h, recycle 23 fixed 95797 kg h, saved start tolerance 1e 5. <!-- ethyl-acetate-piotrowski-2021.plant-purity-specs-settled-062 -->

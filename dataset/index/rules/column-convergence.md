@@ -1,8 +1,21 @@
 # Column convergence (generated; do not edit)
 
-Columns that fail, are slow or miss a target: starting profiles, solvers, steady states. 22 rules. [All topics](../rules-readable.md)
+Columns that fail, are slow or miss a target: starting profiles, solvers, steady states. 23 rules. [All topics](../rules-readable.md)
 
 Each rule starts with what to do in one line, then When (the situation you recognise), Do, Why, Check (how to verify it, in CHEPTA where it applies) and Result (what the source got), then its status and source with page. A lead is a rule from the literature that Lab has not yet tested.
+
+- **Product purity short in a closed plant: feed the product column its published inlet first to find where the gap is**
+  - From Lab's own plant: [ethyl-acetate-piotrowski-2021](../plants/ethyl-acetate-piotrowski-2021.md).
+  - Correction: Status changed on 2026-12-08: the lead is now the supported explanation (the gap is located upstream by feeding the product column the paper's own inlet), the reproduction verdict is recorded and the 99.90 % target is parked. The earlier lesson's numbers stand.
+  - When: A closed plant settles with its product below the published purity and the product column's settings have already been scanned.
+  - Do: Run the product column alone on its published inlet stream and settings. If it reproduces the published product, stop tuning that column and look upstream (here the ethanol balance and the extractor's raffinate).
+  - Why: A column can only remove what its distillate can carry; if the published inlet gives the published product, the difference is in what the plant sends to the column, not in the column.
+  - Check: Compare the plant's column feed with the published inlet component by component, then the upstream units that set it (here the ethanol circulating in azeotrope 8 and the water in the raffinate).
+  - Result: Column 11 alone on stream 13 of [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) reproduces its product (99.897 % ester, 0.066 % water); the closed plant reaches 99.5607 % on chepta 0.6.4 and 99.666 % at best, because more ethanol circulates and wets the raffinate. The reproduction verdict of 2026-12-08: 99.90 % is not reachable by column 11 settings in CHEPTA under the tested plant conditions; that target is parked.
+  - Judged on: Ester purity 99.90 wt% published by [Piotrowski & Kubica 2021](https://doi.org/10.3390/pr9081425) (a reproduction value, not a named grade); not reached in the closed plant, met by column 11 alone on the published inlet.
+  - Summarises 4 rows of the plant's run log.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 9, Section 3.4, paragraph after Figure 5; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 8, Section 3.3, last paragraph; Piotrowski & Kubica 2021, *Integration of the Process for Production of…* (https://doi.org/10.3390/pr9081425), p. 14, Table A2 (continued), streams 11-16. Numbers reread from the case README and the 0.6.4 replay report; they are listed in limits. <!-- ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream; corrects ethyl-acetate-piotrowski-2021.lesson-purity-set-by-ethanol-and-water -->
 
 - **Unit misses purity in the plant: fix it alone first with a design specification, then connect**
   - When: A separation unit misses its purity once connected in the plant.

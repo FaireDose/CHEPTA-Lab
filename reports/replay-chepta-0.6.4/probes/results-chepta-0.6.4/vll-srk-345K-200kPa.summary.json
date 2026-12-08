@@ -1,0 +1,164 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": null,
+      "local_changes": null
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "72bea59451582873",
+    "databank_hash": "cabe0d61c32b945f",
+    "user_data_hash": null,
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "components": [
+      "water",
+      "n-hexane",
+      "nitrogen"
+    ],
+    "run_id": "run-mx8z489v-1",
+    "input_file": "/home/user/CHEPTA-Lab/reports/replay-chepta-0.6.4/probes/results-chepta-0.6.4/vll-srk-345K-200kPa.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/reports/replay-chepta-0.6.4/probes/results-chepta-0.6.4/vll-srk-345K-200kPa.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 48.78027899999998,
+  "limits": {
+    "time_ms": 120000
+  },
+  "timing": {
+    "total_s": 0.039,
+    "blocks_calculated": 4,
+    "block_calls": 4,
+    "slowest_blocks": [
+      {
+        "block": "FL",
+        "s": 0.02,
+        "calls": 1
+      },
+      {
+        "block": "F1",
+        "s": 0.016,
+        "calls": 1
+      },
+      {
+        "block": "P2",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 7.105427357601002e-15,
+    "energy_kW": 0,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Water",
+          "n-Hexane"
+        ],
+        "set": null,
+        "tier": "none"
+      },
+      {
+        "pair": [
+          "Water",
+          "Nitrogen"
+        ],
+        "set": null,
+        "tier": "none"
+      },
+      {
+        "pair": [
+          "n-Hexane",
+          "Nitrogen"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [
+      [
+        "Water",
+        "n-Hexane"
+      ],
+      [
+        "Water",
+        "Nitrogen"
+      ]
+    ],
+    "notes": [
+      {
+        "block": "FL",
+        "note": "The drum holds two liquids; connect the liquid2 outlet to take the second one apart (now both leave by liquid)."
+      }
+    ],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [],
+    "streams": {
+      "count": 12,
+      "distinct": 4,
+      "messages": [
+        {
+          "warning": "No SRK k_ij for Water + n-Hexane: k_ij = 0 used; results for this pair are a prediction without binary data.",
+          "streams": [
+            "S1",
+            "V",
+            "L"
+          ]
+        },
+        {
+          "warning": "No SRK k_ij for Water + Nitrogen: k_ij = 0 used; results for this pair are a prediction without binary data.",
+          "streams": [
+            "S1",
+            "V",
+            "L"
+          ]
+        },
+        {
+          "warning": "SRK is the method here: Nitrogen is a light gas, which only an equation of state describes (gas-phase reactors and high-pressure loops are simulated so). For a liquid of the polar components alone (Water) below about 10 bar, such as their distillation, an activity model (NRTL or UNIQUAC) would be more accurate (docs/METHOD_SELECTION.md).",
+          "streams": [
+            "S1",
+            "V",
+            "L"
+          ]
+        },
+        {
+          "warning": "SRK with the classical mixing rule (k_ij) predicts two liquids here; the classical rule is not reliable for the compositions of two liquids (docs/METHOD_SELECTION.md, rule 7). For water with hydrocarbons or a gas with a polar liquid, SRK + gE (MHV1) with an NRTL pair fitted to liquid-liquid data is the better choice.",
+          "streams": [
+            "S1",
+            "V",
+            "L"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "0 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "3 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "4 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "4 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "3 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
