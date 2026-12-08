@@ -189,25 +189,73 @@ Each lesson keeps the plain shape it has in the knowledge base (title, When, Do,
 the knowledge-base row and its evidence. The skills' own pages stay short and point there. One short task (Sonnet)
 per plant, after its review is merged.
 
-## Lab's phase on CHEPTA 0.6.4 (started 2026-12-04)
+## Lab Turn 1 of 0.6.4 → 0.7 (the maintainer, 2026-12-08)
 
-CHEPTA 0.6.4 was released on 2026-12-04 (tag v0.6.4, commit 53769a5). CHEPTA's notes for this phase are in
-FaireDose/CHEPTA, branch claude/trusting-euler-2prvu8, reports/lab-notes-next-phase.md. Until npm serves 0.6.4, workers
-run from a clone of the tag. The phase does, in this order (the maintainer, 2026-12-04: "don't forget"):
-1. Check CHEPTA's claims for M7, M8 and M9 and replay Lab's plants on 0.6.4, with the save-and-reopen check of a
-   workbench project (worker started 2026-12-04, branch claude/lab-064-replay). One table goes to CHEPTA's coordinator:
-   case, 0.6.3 result, 0.6.4 result, time, better/same/worse; then the plan for the phase.
-2. Run the butyl acetate plant, unit by unit under rules A-H with decisions a-e (after PR #40 merges).
-3. Ethylene glycol: TEG is in 0.6.4. First re-check Table 3 against the paper (CHEPTA's audit tool found 5 checks
-   outside the printed rounding: the evaporators remove about 29.8 % of the water against the text's "about 75 %"),
-   then rule A again (MEG + TEG and EO + TEG by Modified UNIFAC 2.0), then the plant at 195 C with Wilson.
-4. Ethyl acetate: respecify SCDS15 (CHEPTA's "column 15"); the column 11 nearest value; the faster design spec. In the
-   methanol case, record that the reboiler variant came from the misread note (the current result stands).
-5. The runs around the main equipment of methanol and ethyl acetate (rule C, condition 2); then their lessons go into
-   the skills (Sonnet, one task per plant).
-Also asked by CHEPTA for this phase: the design-specification test campaign (its notes, section 4, including the
-workbench's Design specs page) on Lab's closed plants; adopting its agent toolkit v2 into Lab (fix the audit's bare-"0"
-rounding first); judging a product flow, a trace composition and a recycle or duty, not only "converged".
+The maintainer transfers turns between Lab and CHEPTA; only the maintainer does. Lab Turn 1 finishes Lab's current
+work; the engine turn follows; Lab resumes only when the maintainer forwards **ENGINE TURN COMPLETE** and grants Lab
+Turn 3. This section replaces the five steps of "Lab's phase on CHEPTA 0.6.4" (2026-12-04): step 1 is PR #43; steps 2
+and 3 are the butyl acetate and ethylene glycol work below; step 4's SCDS15 respecification is parked (only if grade
+work needs column 15); step 5 is replaced by the technique record at the end of this section.
+
+**Engine pin.** Main: chepta 0.6.3 until PR #43 (replay on 0.6.4, head 76be47f) merges after the person's spot check
+(its three source/result pairs are bundled on the PR). Any run on 0.6.4 before then is labelled **branch-pinned**.
+
+**Where things are found.** [docs/README.md](README.md) is the one directory; plant decisions are in
+[docs/plants/](plants/); general lessons in [lessons by topic](../dataset/index/lessons-by-topic.md) and
+[rules in plain words](../dataset/index/rules-readable.md). Every worker prompt names the plant brief and the skill.
+
+### The four plant dispositions
+
+| Plant | Disposition (2026-12-08) | Brief |
+|---|---|---|
+| Methanol | **Accepted** for comparison with the paper; PR with k_ij, bottoms 4,581 kmol/h imposed; closed, no further runs | [methanol.md](plants/methanol.md) |
+| Ethyl acetate | **Closed**; verdict issued; 99.90 % parked; no redesign or grade campaign; reopen on new extraction data or a defined product use | [ethyl-acetate.md](plants/ethyl-acetate.md) |
+| n-Butyl acetate | T-102 40 stages and fresh butanol 100.931 kmol/h accepted as documented adjustments; one bounded stand-in loop check (≤ 2 whole-plant runs); CR1 and CR2 as two public requests; decanter = design variant | [butyl-acetate.md](plants/butyl-acetate.md) |
+| Ethylene glycol | Table 3 baseline (29.8 % section water removal) unit by unit on 0.6.4, then the plant if supported; 75 % is a sensitivity; 49 local-component runs stay quarantined | [ethylene-glycol.md](plants/ethylene-glycol.md) |
+
+A closed investigation and a fully reproduced plant are different outcomes; a justified stop is a valid disposition.
+
+### When tuning stops teaching (interim worker instruction)
+
+Put this paragraph in every worker prompt that runs CHEPTA, until CHEPTA publishes its shared
+`developing-process-options` skill at a stable revision (Turn 3 links it and removes this interim text):
+
+> Begin with the last credible result, target owner and settings already tried. If the same failure recurs or another
+> adjustment is unlikely to teach you anything, pause tuning. Check a component balance or limiting case and use the
+> paper's unit inlet where available to locate the difference. Distinguish the paper's target from an engineering
+> requirement. Compare mechanisms, predict which observation would separate them, and use saved evidence first.
+> Normally try one small distinguishing test. If its result reveals a genuinely different cause, record why a
+> follow-up would matter. Otherwise give the coordinator your conclusion, scope and recommended disposition.
+
+Two repeated adjustments can signal a problem; the coordinator judges from precision, uncertainty and the trend, not
+from a universal fractional-improvement threshold. A target inherited from an earlier task needs a recorded reason
+and an owner.
+
+### Techniques kept, where each lives, and its limit
+
+| Technique | Evidence | General rule (knowledge base) | Practice guide | Limit |
+|---|---|---|---|---|
+| Check a published recycle against measured separator solubility | Methanol 39-REC 394 against 2,786 kmol/h | `methanol-co2-campos-2022.lesson-dissolved-co2-sets-co2-recycle-c1` on the [methanol lessons page](../dataset/index/plants/methanol-co2-campos-2022.md) | [SIMULATION_PRACTICES](SIMULATION_PRACTICES.md#lessons-from-the-plants-turn-1-2026-12-08) | Supports the separator interpretation only |
+| Choose the column specification by the products it gives at both ends | Methanol bottoms 4,581 against boil-up and recovery | `methanol-co2-campos-2022.lesson-column-bottoms-flow-spec`, `…lesson-column-spec-by-purities-063` | same | Only reachable specifications |
+| Replace crossing exchanger outlets with a minimum approach | Methanol HE5 at 2 K (HE7 +4.5 MW) | `methanol-co2-campos-2022.lesson-feed-effluent-exchanger-approach` | [PROCESS_DESIGN](PROCESS_DESIGN.md#lessons-from-the-plants-turn-1-2026-12-08) | Specific to these streams |
+| Same inputs before claiming a speed-up; converged is not accepted | PR #43 replay | `methanol-co2-campos-2022.lesson-fair-speed-comparison` | SIMULATION_PRACTICES | A prior correct result stays the baseline |
+| Localise a purity gap with the unit's published inlet | Ethyl acetate column 11: 99.897 % alone against 99.56 % in the plant | `ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream` | SIMULATION_PRACTICES | Needs a printed inlet |
+| Judge a product against a named grade, impurity by impurity | Ethyl acetate grade screen; methanol acidity (qualified) | `ethyl-acetate-piotrowski-2021.lesson-grade-screen-named-impurities` (a lead) | PROCESS_DESIGN | Grade named by the maintainer; test methods unchecked |
+| Same split from two formulations and a flat stripping profile mean a pinch | Butyl acetate T-101 b03–b07 | butyl acetate rows (branch, Turn 1) | SIMULATION_PRACTICES | A timed-out purity specification says nothing by itself |
+| Feed order in `feed_stage` follows the order of the inlet streams | Butyl acetate b10–b14 | butyl acetate rows (branch, Turn 1) | solving-simulations checklist | — |
+| Ask for two liquids where the condenser splits | Butyl acetate T-102 b15 | butyl acetate rows (branch, Turn 1) | SIMULATION_PRACTICES | Only where two liquids are measured or predicted |
+| Keep section water removal apart from total water recycled | Ethylene glycol Table 3: 2,885 of 9,683 kmol/h (29.8 %) | ethylene glycol rows (branch, Turn 1) | PROCESS_DESIGN | — |
+
+### Staged after Turn 1
+
+- **Turn 3:** pin CHEPTA's shared skill link and remove the interim text above; use the engine version actually
+  supplied (state the documentation commit and the installed solver version separately); finish case work the engine
+  packet unblocked; then one accessible, comparable fifth flowsheet with a predeclared specification. Its records,
+  expected values, selection details and scoring stay private to Lab: never in this public repository's readable
+  files or in messages to CHEPTA's sessions (rule 7).
+- **Parked:** the 20 advanced studies (after 0.7); ethyl acetate SCDS15 (request 19) and grade work (only if a grade
+  is named); the design-specification campaign and toolkit v2; K2–K4; new exchanger development, heat integration
+  and costing (0.7 → 0.8; existing duties and utilities stay available for the 0.7 comparisons).
 
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 

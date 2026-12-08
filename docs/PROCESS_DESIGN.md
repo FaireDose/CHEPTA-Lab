@@ -156,3 +156,24 @@ Apply [the four-paper methods review](reference/RELATED_WORK_METHODS.md) using e
 Preserve source, proposed and executed flowsheets as distinct states. Inferred settings and simplifications remain explicit; convergence of a modified configuration does not verify the original task. Evaluate reproduction, source extraction and new-design selection separately, allowing physically defensible alternatives in the last track. Review consequential conclusions against their evidence even when tool values are correct.
 
 These are methodology requirements; automated handoffs, change tracking and the expanded evaluation remain to be implemented through the delivery plan.
+
+## Lessons from the plants (Turn 1, 2026-12-08)
+
+Design-side methods the plants support. Each rule's wording lives once in the knowledge base; all are draft
+observations or leads until reviewed ([lessons by topic](../dataset/index/lessons-by-topic.md)).
+
+- **Separate a reproduction value from a design requirement.** A paper's printed purity is what its model gave; a
+  grade is what a use needs. Name the grade (its owner decides), list each impurity limit with its test method, and
+  judge recovery as well as purity. On a quoted urethane-grade screen, the ethyl acetate paper's own product fails on
+  water and acidity, while a water-only drying estimate of Lab's best variant passes. Rule (a lead):
+  `ethyl-acetate-piotrowski-2021.lesson-grade-screen-named-impurities` ([brief](plants/ethyl-acetate.md)). The
+  methanol acidity estimate carries the same test-method limitation ([brief](plants/methanol.md)).
+- **Crossing exchanger outlets: specify a minimum approach and record where the duty moves.** Methanol HE5 at 2 K;
+  HE7 rose by 4.5 MW. Rule: `methanol-co2-campos-2022.lesson-feed-effluent-exchanger-approach`. Pair each heat
+  source with its sink, approach and external utility before calling a duty difference a failure.
+- **Section duty against total recycle.** In the ethylene glycol plant the three evaporators remove 2,885 of
+  9,683 kmol/h water (29.8 %); the combined recycle also collects the dehydration tower's water. Keep section removal
+  and total recycle apart ([brief](plants/ethylene-glycol.md)).
+- **A changed flowsheet is a design variant with its own record, never a fix to the reproduction.** The butyl acetate
+  decanter (ester and water overhead) is recorded as a variant; it needs measured liquid–liquid tie lines at the
+  decanter temperature ([brief](plants/butyl-acetate.md)).

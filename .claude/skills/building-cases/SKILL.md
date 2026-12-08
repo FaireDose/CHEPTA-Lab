@@ -6,6 +6,17 @@ description: Use when choosing a paper, turning a published process into a CHEPT
 # Building a case, from paper to test question
 
 In plain words: [docs/HOW_IT_WORKS.md](../../../docs/HOW_IT_WORKS.md). The rules: [AGENTS.md](../../../AGENTS.md).
+Where everything else is: [docs/README.md](../../../docs/README.md); each plant's decision: [docs/plants/](../../../docs/plants/).
+
+**Pre-run specification** (write it in the case before the first run; the maintainer reads it):
+- a readable process map: a plain name and destination for every stream used in a conclusion;
+- a source table and a common comparison basis (units, purity basis, named impurities);
+- a product-use hypothesis, or "paper reproduction only";
+- earlier runs and alternative interpretations of the paper;
+- tolerances derived from the source's own rounding and balances;
+- stop conditions, and the result to withhold if a stand-in replaces a key prediction;
+- for each experimental dataset: used for fitting, or kept as an independent check.
+Search the knowledge base by compounds, phase behaviour and operation, even when another plant has a different feed.
 
 **The steps:**
 1. **Choose the paper:** an open licence and a full stream table for the whole plant. Check
@@ -39,4 +50,5 @@ choices, and whether they helped. Then `python scripts/kb.py index`.
 | The list of cases and how a case folder looks | [cases/README.md](../../../cases/README.md) |
 | Licences and what may be released | [docs/LICENSING.md](../../../docs/LICENSING.md) |
 | Dataset files and their checks | [dataset/README.md](../../../dataset/README.md) |
-| Coordination, worker rules, the queue | [docs/HANDOVER.md](../../../docs/HANDOVER.md) |
+| Coordination, worker rules, the current turn | [docs/HANDOVER.md](../../../docs/HANDOVER.md) |
+| A finished plant explained in plain words (the shape to follow) | [docs/plants/methanol.md](../../../docs/plants/methanol.md) |
