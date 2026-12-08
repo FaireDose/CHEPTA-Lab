@@ -6151,6 +6151,155 @@
       "verification_required": [],
       "rationale_classification": "lab_inference",
       "legacy_origin": null
+    },
+    {
+      "id": "ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream",
+      "evidence_ids": [
+        "ethyl-acetate-piotrowski-2021.ev-product",
+        "ethyl-acetate-piotrowski-2021.ev-wash",
+        "ethyl-acetate-piotrowski-2021.ev-col11-balance"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "sep-ester-alcohol-water-azeotrope",
+        "level": "separation",
+        "operation_type": "distillation",
+        "symptom": "purity-short",
+        "components": [
+          "acetic-acid",
+          "ethanol",
+          "ethyl-acetate",
+          "water"
+        ],
+        "behaviours": [
+          "azeotrope-min-boiling",
+          "two-liquid-phases",
+          "component-without-exit"
+        ],
+        "conditions": [
+          "lesson",
+          "applies-beyond-plant",
+          "closed-plant-settled",
+          "purity-short",
+          "paper-stream-13-feed"
+        ],
+        "objective": {
+          "product": "ethyl-acetate",
+          "judged_on": "Ester purity 99.90 wt% published by Piotrowski & Kubica 2021 (a reproduction value, not a named grade); not reached in the closed plant, met by column 11 alone on the published inlet."
+        },
+        "outcome": {
+          "status": "worked",
+          "basis": "chepta_run",
+          "run_ids": [
+            "cases/ethyl-acetate-piotrowski-2021/results-chepta-0.6.4/new-plant-dsinit-dist260"
+          ],
+          "engine": "chepta@0.6.4"
+        },
+        "corrects": "ethyl-acetate-piotrowski-2021.lesson-purity-set-by-ethanol-and-water",
+        "correction_reason": "Status changed on 2026-12-08: the lead is now the supported explanation (the gap is located upstream by feeding the product column the paper's own inlet), the reproduction verdict is recorded and the 99.90 % target is parked. The earlier lesson's numbers stand.",
+        "summarises": [
+          "ethyl-acetate-piotrowski-2021.col11-acid-flow-140.5-415da41",
+          "ethyl-acetate-piotrowski-2021.closed-plant-dist260-replay-064",
+          "ethyl-acetate-piotrowski-2021.extractor-20c-062",
+          "ethyl-acetate-piotrowski-2021.ethanol-feed-trimmed-further-062"
+        ],
+        "plain": {
+          "title": "Product purity short in a closed plant: feed the product column its published inlet first to find where the gap is",
+          "when": "A closed plant settles with its product below the published purity and the product column's settings have already been scanned.",
+          "do": "Run the product column alone on its published inlet stream and settings. If it reproduces the published product, stop tuning that column and look upstream (here the ethanol balance and the extractor's raffinate).",
+          "why": "A column can only remove what its distillate can carry; if the published inlet gives the published product, the difference is in what the plant sends to the column, not in the column.",
+          "check": "Compare the plant's column feed with the published inlet component by component, then the upstream units that set it (here the ethanol circulating in azeotrope 8 and the water in the raffinate).",
+          "result": "Column 11 alone on stream 13 of Piotrowski & Kubica 2021 reproduces its product (99.897 % ester, 0.066 % water); the closed plant reaches 99.5607 % on chepta 0.6.4 and 99.666 % at best, because more ethanol circulates and wets the raffinate. The reproduction verdict of 2026-12-08: 99.90 % is not reachable by column 11 settings in CHEPTA under the tested plant conditions; that target is parked.",
+          "note": "Numbers reread from the case README and the 0.6.4 replay report; they are listed in limits."
+        }
+      },
+      "obstacle": "Product purity short in the closed plant after the product column's settings were scanned.",
+      "mechanism": "Localisation by the paper's own unit inlet.",
+      "operation": "Lesson over the purity attempts and the standalone product-column run.",
+      "expected_change": "Locate the gap before more tuning.",
+      "alternatives": [],
+      "limits": [
+        "Numbers used above, reread on 2026-12-08: column 11 alone on stream 13 of Piotrowski & Kubica 2021 with 0.01 % acid at 140.5 kmol/h gives 99.897 % ester and 0.066 % water (case README line 131); published product 99.90 % ester, 0.07 % water; azeotrope 8 ethanol 11.6 against 8.5 %, raffinate water 5.05 against 4.70 % (case README line 9); closed plant 99.5607 % on chepta 0.6.4 (dist260, reports/replay-chepta-0.6.4.md); best settled 99.666 % with extraction at 20 C and ethanol feed 6,506 kg/h (chepta 0.6.2 and 415da41, run plant62-settled-extr20C-ethanol6506; not rerun on 0.6.4).",
+        "Needs a printed inlet stream for the unit. The upstream cause is a property and model difference from the paper; measured extraction tie-lines at the raffinate conditions could change it.",
+        "Draft, written by the Lab coordinator (an AI session) on 2026-12-08 from the rows it summarises; not reviewed by a person."
+      ],
+      "verification_required": [
+        "An AI review session checks each number against the summarised rows and their runs."
+      ],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
+    },
+    {
+      "id": "ethyl-acetate-piotrowski-2021.lesson-grade-screen-named-impurities",
+      "evidence_ids": [
+        "ethyl-acetate-piotrowski-2021.ev-product",
+        "ethyl-acetate-piotrowski-2021.ev-acid-limit"
+      ],
+      "keys": {
+        "record_status": "draft",
+        "kind": "case-decision",
+        "problem_id": "sep-ester-alcohol-water-azeotrope",
+        "level": "separation",
+        "operation_type": "distillation",
+        "symptom": "purity-short",
+        "components": [
+          "acetic-acid",
+          "ethanol",
+          "ethyl-acetate",
+          "water"
+        ],
+        "behaviours": [
+          "azeotrope-min-boiling",
+          "trace-impurity-limit"
+        ],
+        "conditions": [
+          "lesson",
+          "product-grade",
+          "desk-screen"
+        ],
+        "objective": {
+          "product": "ethyl-acetate",
+          "judged_on": "A urethane-grade screen as quoted in the maintainer's brief (ester >= 99.70, water <= 0.03, ethanol <= 0.04, acid <= 0.005 mass %); the supplier's document and its test methods were not opened by Lab."
+        },
+        "outcome": {
+          "status": "lead",
+          "basis": "lab_inference",
+          "run_ids": [],
+          "engine": null
+        },
+        "summarises": [
+          "ethyl-acetate-piotrowski-2021.closed-plant-dist260-replay-064",
+          "ethyl-acetate-piotrowski-2021.col11-acid-flow-140.5-415da41"
+        ],
+        "plain": {
+          "title": "Judge a product against a named grade impurity by impurity, with test methods, not by the published purity digit",
+          "when": "A simulated product misses the purity printed by Piotrowski & Kubica 2021 and someone asks whether it is good enough.",
+          "do": "Name the grade (the owner decides); list each impurity limit with its test method; compare model and paper product impurity by impurity on the same basis; estimate the cheapest finishing step from saved numbers before any new run.",
+          "why": "A purity digit hides which impurity fails; a product below the published purity can meet a grade, and the published product itself can fail one.",
+          "check": "Each impurity on the grade's basis (mass %, acid as acetic acid); recovery as well as purity; for a finishing step, its loading, product loss and regeneration basis.",
+          "result": "On the quoted screen the product printed by Piotrowski & Kubica 2021 (water 0.07 %, acid 0.01 %) fails water and acidity. Removing only water to 0.03 % with no ester loss (an unreviewed estimate): the 99.666 % variant becomes about 99.93 % ester and 0.038 % ethanol and passes; the 99.5607 % product ends at about 0.0403 % ethanol, just over 0.04. No grade is named, so no grade campaign runs.",
+          "note": "Numbers reread from the case README (product rows, lines 9 and 77) and the 0.6.4 replay report; derived values are in limits."
+        }
+      },
+      "obstacle": "Whether a product short of the paper's purity is usable.",
+      "mechanism": "Impurity-by-impurity screen against a named grade.",
+      "operation": "Desk screen from saved results.",
+      "expected_change": "A grade answer or a named missing basis.",
+      "alternatives": [],
+      "limits": [
+        "Product printed by Piotrowski & Kubica 2021, Table A2 stream 16: 99.90 % ester, 0.07 % water, 0.02 % ethanol, 0.01 % acid (mass).",
+        "Derived by the coordinator from saved product compositions: renormalising after removing water to 0.03 % gives about 99.93 % ester and 0.038 % ethanol for the 99.666 % variant (water 0.296 %, ethanol 0.038 %), and about 99.93 % ester with 0.0403 % ethanol for the 99.5607 % product (water 0.3992 %, ethanol 0.0401 %).",
+        "Grade limits as quoted in the maintainer's brief; the supplier's specification and its test methods are not checked, so the acidity comparison (acid converted to an acetic-acid equivalent) is qualified.",
+        "The drying estimate assumes negligible ester loss and has no equipment or regeneration basis.",
+        "The methanol case's acidity note (dissolved CO2 as acetic-acid equivalent) has the same test-method limitation.",
+        "Draft, written by the Lab coordinator (an AI session) on 2026-12-08 from the rows it summarises; not reviewed by a person."
+      ],
+      "verification_required": [
+        "A person checks the quoted grade limits and their test methods against the supplier's document before any grade decision."
+      ],
+      "rationale_classification": "lab_inference",
+      "legacy_origin": null
     }
   ],
   "runs": [],

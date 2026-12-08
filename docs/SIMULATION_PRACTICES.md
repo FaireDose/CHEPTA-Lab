@@ -150,3 +150,35 @@ Set the allowed adjustment range from the paper, model validity or an explicitly
 - **The case sheet from CHEPTA's own workbench** (drawing, stream table, duties) when the plant closes.
 
 Keep every run, including failures, with CHEPTA's code and message. Never edit old results.
+
+## Lessons from the plants (Turn 1, 2026-12-08)
+
+Methods the four plants support, in the order a run meets them. The wording of each rule (When / Do / Why / Check /
+Result, limit, runs) lives once, in the knowledge base; follow the links. All are draft observations until reviewed
+([status counts](../dataset/index/lessons-by-topic.md)).
+
+1. **Before tuning a unit inside the loop, give it the paper's own inlet.** If it then reproduces the paper, the gap
+   is upstream. Ethyl acetate column 11 gave 99.897 % alone and 99.56 % in the plant, which located the gap in the
+   extraction and ethanol balance. Rule: `ethyl-acetate-piotrowski-2021.lesson-purity-gap-located-upstream`
+   ([lessons](../dataset/index/plants/ethyl-acetate-piotrowski-2021.md); [brief](plants/ethyl-acetate.md)).
+2. **Check a published recycle against measured separator data before tuning toward it.** Methanol's CO2 recovery
+   recycle follows from high-pressure solubility; measured data supported CHEPTA's much smaller value. Rule:
+   `methanol-co2-campos-2022.lesson-dissolved-co2-sets-co2-recycle-c1` ([lessons](../dataset/index/plants/methanol-co2-campos-2022.md); [brief](plants/methanol.md)).
+3. **Choose a column specification by the products it gives at both ends**, among reachable ones, not by its name.
+   Rules: `methanol-co2-campos-2022.lesson-column-bottoms-flow-spec`, `…lesson-column-spec-by-purities-063`.
+4. **Same split from two formulations, ending on a flat stripping profile, means a physical pinch, not the solver.**
+   A purity specification that times out says nothing by itself. Butyl acetate T-101 (b03–b07). Rule:
+   `butyl-acetate-al-rabiah-2022.lesson-pinch-not-solver-064` (PR #45; [brief](plants/butyl-acetate.md)).
+5. **`feed_stage` follows the order of the inlet streams** (butyl acetate b10–b14, a Lab error caught by the balance).
+   Rule: `butyl-acetate-al-rabiah-2022.lesson-feed-stage-order-064`.
+6. **Ask for two liquids (`phases: "VLL"`) where a condenser splits**, and only where two liquids are measured or
+   predicted (butyl acetate T-102, b15). Rule: `butyl-acetate-al-rabiah-2022.lesson-vll-where-two-liquids-064`.
+8. **In a closed loop, give every component an exit before tuning.** A column fixed by a distillate flow that also
+   carries other components can leave a product (here water) with no way out: open the tears for one pass and read
+   each component's change per pass. Butyl acetate T-102 (e04, e05): fixing its bottoms flow closed the loop. Rule:
+   `butyl-acetate-al-rabiah-2022.case-q1-whole-plant-standin-064` (PR #45).
+7. **Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted.** Rule:
+   `methanol-co2-campos-2022.lesson-fair-speed-comparison` (PR #43 replay).
+
+When the same failure recurs or another adjustment is unlikely to teach anything, use the interim worker instruction
+in [HANDOVER.md](HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction).

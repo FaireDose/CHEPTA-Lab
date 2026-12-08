@@ -134,7 +134,7 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.2) and it converged.
   - Source: Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), p. 4, Section 2.1; Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), p. 1, Abstract. <!-- methanol-co2-campos-2022.lesson-reactor-u-assumed -->
 
-## recycle (4)
+## recycle (5)
 
 - **The closed methanol plant matches Campos et al. 2022 at the column ends; compare the CO2 loop separately**
   - When: The whole plant converges and is compared stream by stream with [Campos et al. 2022](https://doi.org/10.3390/pr10081535).
@@ -157,6 +157,17 @@ Engine names: a number such as 0.6.2 is a CHEPTA release; 415da41 is an unreleas
   - Summarises 4 rows of the run log below.
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.3) and it converged.
   - Source: Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), p. 10, Section 2.5; Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), supplement pp. 10-11, Section E (one-step process); Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), supplement p. 14, Table S10, streams 30-WATER, 31-MEOH, 32. <!-- methanol-co2-campos-2022.lesson-closed-plant-paper-specs-063 -->
+
+- **Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted**
+  - When: A new engine release solves a closed plant faster or in a different number of iterations than the last accepted run.
+  - Do: Compare only runs with the same request file (same input hash) on the same machine; read what the iteration count counts; keep the previous accepted result as the baseline until every product, recycle and duty agrees.
+  - Why: Timings from different machines or with other runs sharing the cores are not comparable, and an iteration count can include a Jacobian built in extra passes, so a converged answer says nothing yet about speed or correctness.
+  - Check: Input hash equal; largest relative difference in any component flow; the counted iterations split into loop passes and Jacobian passes.
+  - Result: On 0.6.4 the PR plant gives the same streams as 0.6.3 (largest component-flow difference 3.1e-5) in 507 s against 750 s, but on another machine, so no speed-up is claimed; its 57 counted iterations are 27 loop passes plus a 30-pass Jacobian.
+  - Judged on: The same streams as the previous release's accepted run (31-MEOH 4549.39 kmol/h at 99.717 %, 30-WATER 4581.0 kmol/h at 99.9996 %); time on the same machine and inputs.
+  - Summarises 2 rows of the run log below.
+  - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
+  - Source: Campos et al. 2022, *A Detailed Process and Techno-Economic Analysis of…* (https://doi.org/10.3390/pr10081535), p. 9, Section 2.5. <!-- methanol-co2-campos-2022.lesson-fair-speed-comparison -->
 
 - **Feed-effluent exchangers add cycles: choose tears that break every cycle, and give a slow loop more iterations**
   - When: A plant with gas recycles and feed-effluent exchangers is closed as one flowsheet.

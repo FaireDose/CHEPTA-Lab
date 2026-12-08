@@ -18,6 +18,14 @@ from papers" first.
 5. Check the shortlist by simulation (the solving-simulations skill). Compare on a common basis; report trade-offs,
    not a universal winner.
 
+**Grade, not digits.** Before judging a product, write: the named grade (its owner decides; a paper's printed purity
+is a reproduction value, not a requirement); each impurity limit with its test method; recovery as well as purity;
+for a two-phase outlet, the tie-line ends, both phase amounts and the product lost to the second phase; the
+consequence for duty and the next design choice. Keep design variants (for example the butyl acetate decanter) as
+labelled variants with their own record. For heat, pair each source with its sink, its approach and its external
+utility before calling a duty difference a failure. Worked examples: [PROCESS_DESIGN, "Lessons from the plants"](../../../docs/PROCESS_DESIGN.md#lessons-from-the-plants-turn-1-2026-12-08);
+plant decisions: [docs/plants/](../../../docs/plants/); everything else: [docs/README.md](../../../docs/README.md).
+
 **Objectives change the answer.** The same mixture with a different purity, scale, energy price or constraint can need
 a different separation. Design questions test exactly that.
 
@@ -55,7 +63,8 @@ maintainer judges whether book knowledge helps. A rule from a book or review is 
 most, never copied text) with its catalogued source and locator. Then `python scripts/kb.py index` and the checks.
 
 **Steps still to build** (do not pretend they exist): rank the shortlist on a common basis once costs exist
-(CHEPTA 0.7). The ethyl acetate and methanol plants are backfilled as draft rows (2026-11-20), not yet reviewed.
+(CHEPTA 0.7). The ethyl acetate and methanol plants are backfilled as draft rows (2026-11-20), not yet reviewed; their lessons across
+plants are gathered in [lessons by topic](../../../dataset/index/lessons-by-topic.md).
 
 **Label each rationale:** author-stated, independently supported, simulation-tested, or unresolved. Never invent an
 author's reason.
@@ -67,6 +76,6 @@ author's reason.
 | A worked example: why each ethyl acetate operation was chosen | [dataset/drafts/ethyl-acetate-extraction/OPERATION_REASONING.md](../../../dataset/drafts/ethyl-acetate-extraction/OPERATION_REASONING.md) |
 | Comparing routes fairly (common basis, fixed and adjustable variables) | [docs/reference/PROJECT_PLAN.md](../../../docs/reference/PROJECT_PLAN.md), "Refinements" |
 | Lessons from AI process-design papers (handoff, evaluation) | [docs/reference/RELATED_WORK_METHODS.md](../../../docs/reference/RELATED_WORK_METHODS.md) |
-| Which property method for which mixture | CHEPTA's [METHOD_SELECTION.md](https://github.com/FaireDose/CHEPTA/blob/v0.6.2/docs/METHOD_SELECTION.md) at the pinned tag |
+| Which property method for which mixture | CHEPTA's [METHOD_SELECTION.md](https://github.com/FaireDose/CHEPTA/blob/v0.6.2/docs/METHOD_SELECTION.md) (read it at the tag of the current pin) |
 
 For a new route, work from the overall material balance through reactor/recycle, separation and heat recovery. Use the [separation screening table](../../../docs/PROCESS_DESIGN.md#screen-a-separation) to choose the first calculation that could rule out each route. Hand [solving-simulations](../solving-simulations/SKILL.md) the chosen boundary, a common comparison basis, the adjustable variables and explicit pass criteria. If a missing property could reverse the shortlist, name that property and the evidence needed to resolve it.
