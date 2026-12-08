@@ -1,0 +1,53 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "invalid_input",
+  "error": {
+    "code": "OUT_OF_RANGE",
+    "message": "Column MEGCOL: the flow of Ethylene glycol in the bottoms cannot be 0.131083 in this column with bottoms_rate 5.675 given: over the whole range of the reflux ratio (0.02 to 120, 17 columns solved) it stays between 0.135889 (at 114.9) and 0.757737 (at 0.02). Every column solved is higher than asked; the least at the reflux ratio 114.9: the specification is exceeded, not out of reach. What would make it feasible: a specification within the range above, fewer stages, or a flow specification (distillate or bottoms flow) in place of this one; in a flowsheet, check the column's feed: one nearly free of the other components makes any purity near 1 met by a trace of distillate.",
+    "where": [],
+    "details": {
+      "tried": [
+        "Newton's method on the specifications from the reflux ratio 3 (4 iterations: twice in a row the step was cut short by columns that could not be solved (2 on the last step))",
+        "Newton's method on the specifications from the reflux ratio 8 (0 iterations: no step lowered the specifications' residual)",
+        "Newton's method on the specifications from the reflux ratio 1.2 (1 iterations: no step lowered the specifications' residual)",
+        "Newton's method on the specifications from the reflux ratio 20 (0 iterations: no step lowered the specifications' residual)",
+        "a scan of the reflux ratio from 0.02 to 250 (17 columns solved): no value meets the specification"
+      ],
+      "specifications": [
+        {
+          "label": "the flow of Ethylene glycol in the bottoms",
+          "asked": 0.13108333333333333,
+          "reached": 0.13588888889525896
+        }
+      ],
+      "at": {
+        "reflux_ratio": 185.60342775110354
+      },
+      "range": {
+        "variable": "reflux_ratio",
+        "lowest": {
+          "value": 0.13588888889676784,
+          "at": 114.91239368382891
+        },
+        "highest": {
+          "value": 0.7577374055545306,
+          "at": 0.020000000000000004
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "90ed07a8798adc25"
+  },
+  "run": {
+    "id": "run-mxevb3qv-1",
+    "input_hash": "90ed07a8798adc25",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "failed",
+    "elapsed_ms": 550177.0756870001
+  }
+}
