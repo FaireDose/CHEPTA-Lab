@@ -1,0 +1,149 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "carbon-dioxide",
+        "hydrogen",
+        "carbon-monoxide",
+        "methanol",
+        "water",
+        "nitrogen"
+      ],
+      "thermo": {
+        "model": "PR",
+        "mixing": "MHV1"
+      },
+      "blocks": [
+        {
+          "id": "MIXER1",
+          "type": "mixer",
+          "spec": {}
+        },
+        {
+          "id": "CP1",
+          "type": "compressor",
+          "spec": {
+            "P_kPa": 412
+          }
+        },
+        {
+          "id": "BoundaryFeed1",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "carbon-dioxide": 4799.88,
+              "hydrogen": 0,
+              "carbon-monoxide": 0,
+              "methanol": 0,
+              "water": 24.12,
+              "nitrogen": 0
+            },
+            "T_K": 298.15,
+            "P_kPa": 100
+          }
+        },
+        {
+          "id": "BoundaryProduct1",
+          "type": "product"
+        },
+        {
+          "id": "BoundaryFeed2",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "carbon-dioxide": 212.5660344517778,
+              "hydrogen": 38.82668835478962,
+              "carbon-monoxide": 1.784087498817617,
+              "methanol": 46.86378547918348,
+              "water": 6.588040597622845,
+              "nitrogen": 9.42712285375031
+            },
+            "T_K": 304.5027241924405,
+            "P_kPa": 100
+          }
+        }
+      ],
+      "streams": [
+        {
+          "id": "1-CO2",
+          "from": "BoundaryFeed1.out",
+          "to": "MIXER1.in"
+        },
+        {
+          "id": "2",
+          "from": "MIXER1.out",
+          "to": "CP1.in"
+        },
+        {
+          "id": "3",
+          "from": "CP1.out",
+          "to": "BoundaryProduct1.in"
+        },
+        {
+          "id": "39-REC",
+          "from": "BoundaryFeed2.out",
+          "to": "MIXER1.in"
+        }
+      ],
+      "reactions": [
+        {
+          "id": "R1",
+          "name": "CO2 hydrogenation",
+          "stoichiometry": {
+            "carbon-dioxide": -1,
+            "hydrogen": -3,
+            "methanol": 1,
+            "water": 1
+          },
+          "phase": "vapour",
+          "rate": {
+            "form": "expression",
+            "rate": "exp(14.41-94730.0/(R*T))*phi*(1/(K2*(f['hydrogen']/100)^0.5*(f['carbon-dioxide']/100)+1))*(1/(K3*(f['hydrogen']/100)^(-0.5)*(f['water']/100)+1))*(f['hydrogen']/100)^1.5*(f['carbon-dioxide']/100)*(1-(f['methanol']/100)*(f['water']/100)/((f['hydrogen']/100)^3*(f['carbon-dioxide']/100)*(T^(-4.481)*exp(4755.7/T+8.369))))",
+            "constants": {
+              "phi": 0.1,
+              "K2": 0.1441,
+              "K3": 49.44
+            },
+            "per": "catalyst-mass",
+            "T_K": [
+              483.15,
+              533.15
+            ],
+            "source": "Model-6p, Lacerda de Oliveira Campos et al. 2022, article Eqs. 8-11 (p.8) and Table 1 (p.9); fit range 210-260 C, 20-60 bar (p.8)"
+          }
+        },
+        {
+          "id": "R2",
+          "name": "reverse water-gas shift",
+          "stoichiometry": {
+            "carbon-dioxide": -1,
+            "hydrogen": -1,
+            "carbon-monoxide": 1,
+            "water": 1
+          },
+          "phase": "vapour",
+          "rate": {
+            "form": "expression",
+            "rate": "exp(29.13-132790.0/(R*T))*phi*(1/(K2*(f['hydrogen']/100)^0.5*(f['carbon-dioxide']/100)+1))*(1/(K3*(f['hydrogen']/100)^(-0.5)*(f['water']/100)+1))*(f['carbon-dioxide']/100)*(f['water']/100)*(1-(f['carbon-monoxide']/100)*(f['water']/100)/((f['hydrogen']/100)*(f['carbon-dioxide']/100)*(T^(-1.097)*exp(-5337.4/T+12.569))))",
+            "constants": {
+              "phi": 0.1,
+              "K2": 0.1441,
+              "K3": 49.44
+            },
+            "per": "catalyst-mass",
+            "T_K": [
+              483.15,
+              533.15
+            ],
+            "source": "Model-6p, Lacerda de Oliveira Campos et al. 2022, article Eqs. 8-11 (p.8) and Table 1 (p.9); fit range 210-260 C, 20-60 bar (p.8)"
+          }
+        }
+      ],
+      "solver": {
+        "maxIterations": 200,
+        "tolerance": 1e-7
+      }
+    }
+  }
+}
