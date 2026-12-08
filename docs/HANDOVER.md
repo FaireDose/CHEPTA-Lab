@@ -211,7 +211,7 @@ work needs column 15); step 5 is replaced by the technique record at the end of 
 | Methanol | **Accepted** for comparison with the paper; PR with k_ij, bottoms 4,581 kmol/h imposed; closed, no further runs | [methanol.md](plants/methanol.md) |
 | Ethyl acetate | **Closed**; verdict issued; 99.90 % parked; no redesign or grade campaign; reopen on new extraction data or a defined product use | [ethyl-acetate.md](plants/ethyl-acetate.md) |
 | n-Butyl acetate | **Close at the unit level** (recommended, PR #45): T-102 40 stages, fresh butanol 100.931 kmol/h and T-102 bottoms 524.82 kmol/h as documented adjustments; stand-in loop closed once (c03a, 1 of 2 attempts) as a loop check only; T-101 not reproducible in CHEPTA (simulated pinch); BA-CR1 and BA-CR2 written, not sent; decanter = design variant | [butyl-acetate.md](plants/butyl-acetate.md) |
-| Ethylene glycol | Table 3 baseline (29.8 % section water removal) unit by unit on 0.6.4, then the plant if supported; 75 % is a sensitivity; 49 local-component runs stay quarantined | [ethylene-glycol.md](plants/ethylene-glycol.md) |
+| Ethylene glycol | **Table 3 baseline reproduced unit by unit** on 0.6.4 (rule A met; evaporators 2,875 of 2,885 kmol/h water, duty +8.9 %); **plant not closed** in four attempts; plant close depends on engine requests R2 and R3; 75 % sensitivity not run; 49 local-component runs stay quarantined (PR #46, draft) | [ethylene-glycol.md](plants/ethylene-glycol.md) |
 
 A closed investigation and a fully reproduced plant are different outcomes; a justified stop is a valid disposition.
 
@@ -244,7 +244,7 @@ and an owner.
 | Same split from two formulations and a flat stripping profile mean a pinch | Butyl acetate T-101 b03–b07 | `butyl-acetate-al-rabiah-2022.lesson-pinch-not-solver-064` (PR #45) | SIMULATION_PRACTICES | A timed-out purity specification says nothing by itself |
 | Feed order in `feed_stage` follows the order of the inlet streams | Butyl acetate b10–b14 | `butyl-acetate-al-rabiah-2022.lesson-feed-stage-order-064` (PR #45) | solving-simulations checklist | — |
 | Ask for two liquids where the condenser splits | Butyl acetate T-102 b15 | `butyl-acetate-al-rabiah-2022.lesson-vll-where-two-liquids-064` (PR #45) | SIMULATION_PRACTICES | Only where two liquids are measured or predicted |
-| Keep section water removal apart from total water recycled | Ethylene glycol Table 3: 2,885 of 9,683 kmol/h (29.8 %) | ethylene glycol rows (branch, Turn 1) | PROCESS_DESIGN | — |
+| Keep section water removal apart from total water recycled | Ethylene glycol Table 3: 2,885 of 9,683 kmol/h (29.8 %) | `ethylene-glycol-shehata-2024.section-vs-total-water` (PR #46) | PROCESS_DESIGN | — |
 
 ### Staged after Turn 1
 

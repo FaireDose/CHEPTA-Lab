@@ -173,7 +173,9 @@ observations or leads until reviewed ([lessons by topic](../dataset/index/lesson
   source with its sink, approach and external utility before calling a duty difference a failure.
 - **Section duty against total recycle.** In the ethylene glycol plant the three evaporators remove 2,885 of
   9,683 kmol/h water (29.8 %); the combined recycle also collects the dehydration tower's water. Keep section removal
-  and total recycle apart ([brief](plants/ethylene-glycol.md)).
+  and total recycle apart. Rule: `ethylene-glycol-shehata-2024.section-vs-total-water` (PR #46;
+  [brief](plants/ethylene-glycol.md)). Where dissolved light gas makes an effect vaporise far more than the paper at
+  its temperature, set each effect by its vapour flow (`…effects-set-by-vapour-flow`).
 - **A changed flowsheet is a design variant with its own record, never a fix to the reproduction.** The butyl acetate
   decanter (ester and water overhead) is recorded as a variant; it needs measured liquid–liquid tie lines at the
   decanter temperature ([brief](plants/butyl-acetate.md)).
