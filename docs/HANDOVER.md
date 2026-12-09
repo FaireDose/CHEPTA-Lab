@@ -55,6 +55,9 @@ queue only; change it only when a decision changes them (rule 5).
   - **Ownership:** each coordinator owns the changes and worker dispatch in its own repository.
   - **During CHEPTA's turn,** Lab may answer and clarify its records, with no workers and no simulations.
   - **Never change CHEPTA's code from a Lab session.**
+  - **When to message (CHEPTA's channel rule, 2026-12-09, to save tokens):** every message wakes the other session.
+    Send one only at a turn's end, or when one side is blocked on the other (a question that gates work, or a
+    review asked for). No receipts, acknowledgements or progress updates. Batch questions into one message.
   - CHEPTA records the same rule in its docs/HANDOVER.md (rule 3).
 - Lab pins a released `chepta@x.y.z` from npm and runs it through the command line `chepta` or the MCP server
   `chepta-mcp`, the same interface an assistant uses. **Exception, Turn 3:** the ethylene glycol plant runs on
