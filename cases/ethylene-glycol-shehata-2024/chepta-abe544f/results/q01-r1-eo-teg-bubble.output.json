@@ -1,0 +1,232 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "ethylene-oxide",
+      "triethylene-glycol"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Ethylene oxide",
+        "property": "Liquid heat capacity",
+        "unit": "K",
+        "range": [
+          160.65,
+          416.98
+        ],
+        "at": 422.68631165477774,
+        "side": "above",
+        "distance": 5.706311654777721,
+        "how": "the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K)",
+        "kind": "liquidHeatCapacity",
+        "message": "Ethylene oxide: liquid heat capacity at 422.69 K is 5.71 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: EO.",
+        "where": [
+          "EO"
+        ],
+        "short": "Ethylene oxide: liquid heat capacity extrapolated 5.71 K above its range"
+      }
+    ],
+    "streams": {
+      "s": {
+        "id": "s",
+        "name": null,
+        "spec": "PVF",
+        "components": [
+          "ethylene-oxide",
+          "triethylene-glycol"
+        ],
+        "flow_kmol_h": {
+          "ethylene-oxide": 1160,
+          "triethylene-glycol": 0
+        },
+        "flows": [
+          1160,
+          0
+        ],
+        "F_kmol_h": 1160,
+        "mass_kg_h": 51100.9696,
+        "z": [
+          1,
+          0
+        ],
+        "T_K": 422.68631165477774,
+        "P_kPa": 3534,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              1,
+              0
+            ],
+            "h_J_mol": -11421.283396869912,
+            "F_kmol_h": 1160,
+            "flow_kmol_h": {
+              "ethylene-oxide": 1160,
+              "triethylene-glycol": 0
+            }
+          }
+        ],
+        "h_J_mol": -11421.283396869912,
+        "H_kW": -3680.191316769194,
+        "MW": 44.05256,
+        "warnings": [
+          "Wilson at 3534 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+          "Ethylene oxide: liquid heat capacity at 422.69 K is 5.71 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Ethylene oxide",
+              "Triethylene glycol"
+            ],
+            "set": "estimated-mod-unifac-2",
+            "tier": "predicted",
+            "source": "Estimated when the system was built: Wilson b_ij, b_ji regressed to the activity coefficients of Modified UNIFAC 2.0 (Hayer, Hasse and Jirasek, Ind. Eng. Chem. Res. 64 (2025) 10304; arXiv:2412.12962, CC BY 4.0) at 283.66, 416.83, 550 K and x = 0.001-0.999 (root-mean-square deviation in ln gamma 0.339); not stored as data",
+            "source_ids": [
+              "hayer2025-mod-unifac-2"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {},
+    "blocks": {
+      "EO": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "P": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "EO",
+      "P"
+    ],
+    "loops": [],
+    "balance": {
+      "material_kmol_h": {
+        "ethylene-oxide": 0,
+        "triethylene-glycol": 0
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 0.116,
+      "energy_kW": 0
+    }
+  },
+  "checks": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "blocks": {
+      "EO": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "P": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.116,
+    "loops": []
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "missing_pairs": [],
+    "estimated_pairs": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 187.7697,
+          "b_ji": 65.452404
+        },
+        "T_K": [
+          283.66,
+          416.83,
+          550
+        ],
+        "rms_ln_gamma": 0.339
+      }
+    ],
+    "notes": [],
+    "warnings": []
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "cb715b42ca72a8db",
+    "method": {
+      "model": "WILSON",
+      "vapour": "ideal"
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "databank_hash": "7f8ad8ad5ecef66c",
+    "user_data_hash": null
+  },
+  "run": {
+    "id": "run-mxg74o77-1",
+    "input_hash": "cb715b42ca72a8db",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "done",
+    "elapsed_ms": 85.41957000000002,
+    "timing": {
+      "total_s": 0.017,
+      "blocks": {
+        "EO": {
+          "calls": 1,
+          "s": 0.012
+        },
+        "P": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [],
+      "columnRestart": "previous"
+    }
+  }
+}
