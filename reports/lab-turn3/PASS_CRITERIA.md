@@ -1,6 +1,6 @@
-# Pass criteria for the four plants (DRAFT for review)
+# Pass criteria for the four plants
 
-**Status: draft.** Written by the Lab coordinator (an AI session) on 2026-12-09, as the first item of Lab Turn 3
+**Status: approved by the maintainer on 2026-12-09, in Lab's session** (decisions in section 3). Written by the Lab coordinator (an AI session) on 2026-12-09, as the first item of Lab Turn 3
 (CHEPTA decision 2026-12-09-01, section 6). Steps:
 1. CHEPTA's coordinator reviews the engine items: method, pin and solver states. **Done on 2026-12-09**, checked
    against the code on `abe544f`. Its points are folded in below: criterion 1, the record, the ethylene glycol and
@@ -65,7 +65,7 @@ paper's printed digits.
 | Quantity | Tolerance | Why |
 |---|---|---|
 | Main product flow | ±2 % | phase-equilibrium differences between simulators move product flows by about 1 % in Lab's cases |
-| Main product purity (≥ 99 %) | ±0.10 percentage points, in the basis the paper prints (mol % or mass %) | stricter would test the last digit of another simulator's model |
+| Main product purity (≥ 99 %) | ±0.10 percentage points, in the basis the paper prints (mol % or mass %). **A purer product is met only if its flow is within tolerance** (section 3, decision 4) | stricter would test the last digit of another simulator's model |
 | Product purity against a named grade | each impurity at or below the grade limit | only where the maintainer names a grade; otherwise "paper reproduction only" |
 | Other key stream flows (recycles, by-products, wastewater) | ±5 % | — |
 | Major duties (reactor, reboilers, evaporators, the largest exchangers) | ±10 % | duties follow vaporization, which differs most between models |
@@ -153,7 +153,7 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 | Compared | MEG product (side draw) flow 1,113 kmol/h (±2 %) and purity (±0.10 points, mol %); water removed by the three effects 2,885 kmol/h (±5 %); WATER REC (±5 %); dehydration distillate (±5 %); evaporator duty Q1+Q2+Q3 against 17,757 kW (Table 8) and the other Table 8 duties (±10 %) |
 | Imposed, not compared | reactor conversions; each effect set by its Table 3 vapour flow; the dehydration tower's condenser duty; MEG column condenser duty, distillate and MEG in the bottoms |
 | Not physical (proposed) | Table 3's heavy product (20.43 kmol/h with 0.472 MEG): infeasible by mass balance, since the feed carries 19.94 kmol/h of DEG + TEG. It is compared by balance, not by its printed flow. The text's E-100 duty "4.446 MW" is a typo for Table 8's 44.46 MW: Table 8 is used |
-| Draft verdict | **partial** (PR #49): the whole plant closes on `abe544f`. Criterion 1 is met in runs w01-r2 and w03-r2, read from CHEPTA's summary: commit abe544f, `local_changes: false`, databank hash 40e86661e135e4f8. Products, water and evaporators are within tolerance. Item 2 fails on major duties: E-100 is +25 % and the reactor +31 %, because 12 % of stream 3 is vapour in CHEPTA (the two together are +8-9 %). The chiller E-101 is +14 % and E-102 is −10.4 %. **The maintainer's rulings (2026-12-09, in Lab's session):** (1) E-100 and the reactor are compared against duties computed from Table 3's mass balance, not Table 8's printed values; (2) if the purities are met, larger heat-exchanger duties are accepted as a problem in the paper, each explained; (3) the MEG column compared is the one in the paper's process description (Fig. 5's MEG at the top is probably only the column icon). Still open (Lab recommends yes to all three): E-100 and Q-100 judged as a pair as well as each alone; the chiller's vapour inlet accepted if it follows from the paper's own T and P with CHEPTA's model; the 1 kmol/h purge accepted as a labelled model addition once its cause and effect are shown |
+| Verdict | **complete, by the maintainer's rulings of 2026-12-09** (PR #49). **Closed:** criterion 1 is met in run w01-r2, read from CHEPTA's summary: commit abe544f, `local_changes: false`, databank hash 40e86661e135e4f8. **MEG:** the compared column is the side-draw column of the process description (p.8, "withdrawn as a side stream"). Purity is 0.99961 against 0.9977, purer, so met by decision 4. The flow is checked: 1,111.5 kmol/h, −0.13 %. The cause of the higher purity is Lab's 5 kmol/h top stream. **Duties against Table 3's own mass balance (ruling 1):** the chiller E-101 is −1.2 % and E-102 −3.0 % from the paper's states. E-100 is +24.5 % and the reactor −30.5 % because Table 8 disagrees with Table 3: CHEPTA gives stream 3 VF 0.12, and the paper states no phase. The pair is +7.5 % (plant +8.0 %). Ruling 2 accepts these as a problem in the paper, each explained. **The plant run's cooler misses** come from Lab's single-pressure dehydration column (distillate 59.3 °C against 50.7 °C) and from the composition of the EVA_1 vapour. **Purge:** 1 kmol/h, mostly water, labelled a model addition. It changes MEG by 0.0002 %. A closure without it was not tried |
 
 ## 3. Questions
 
@@ -162,8 +162,8 @@ record (full commit, `local_changes: false`, input and databank hashes). It conf
 match CHEPTA's decisions. It noted that the tolerances, the "not physical" rule and the stand-in rule are the
 maintainer's.
 
-**Maintainer's decisions, given in CHEPTA's session (2026-12-09) and passed on by CHEPTA's coordinator. They
-apply once the maintainer confirms them in Lab's session:**
+**The maintainer's decisions.** Given in CHEPTA's session and passed on by CHEPTA's coordinator; **confirmed by the
+maintainer in Lab's session, 2026-12-09:**
 1. **Tolerances are accepted as a starting point.** A quantity outside its tolerance is the start of an
    explanation, not the verdict. Do not loosen the tolerance. Go deeper with the skills (especially
    developing-process-options) and reason it out from the process logic. Possible causes:
@@ -177,6 +177,10 @@ apply once the maintainer confirms them in Lab's session:**
    stays monitored. It is reported in every comparison, together with the quantities that follow from it and the
    reasoning.
 3. **A stand-in for a unit the paper simulates makes the plant partial:** agreed.
+4. **A purer product counts as met, if its flow is also checked** (the maintainer, 2026-12-09, in Lab's session). A
+   main product purer than the paper's meets the purity item. Its flow must then also be within tolerance. In every
+   plant, a product flow much smaller than the paper's is a sign of a problem elsewhere: for example, some of the
+   high-purity product is lost into another stream. Find where the product went before accepting the purity.
 
 **The questions as they were asked:**
 1. Are the default tolerances acceptable? They are ±2 % product flow, ±0.10 points purity, ±5 % other streams,

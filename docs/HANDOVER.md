@@ -325,6 +325,13 @@ confirmed the direct channel in the Lab coordinator's session the same day.
   is named); the design-specification campaign and toolkit v2; K2–K4; new exchanger development, heat integration
   and costing (0.7 → 0.8; existing duties and utilities stay available for the 0.7 comparisons).
 
+**Turn 3 ended on 2026-12-09.** See [reports/lab-turn3-handoff.md](../reports/lab-turn3-handoff.md): dispositions,
+the held-out case's result, and the case-free engine findings T3-1 to T3-3.
+- **Next (the maintainer, 2026-12-09):** CHEPTA works on T3-1 to T3-3 first. Lab then reruns the held-out case on
+  the fixed engine, privately and on its written specification.
+- **Still open for Lab:** methanol's "not physical" ruling and saved-run checks; the ethyl acetate one-pin comparison;
+  butyl acetate after BA-CR2.
+
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 
 The maintainer's list "20 advanced process-design studies" (3 December 2026; screened against Lab at 8e5ef70, no
