@@ -1,0 +1,85 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "water",
+    "ethylene-oxide",
+    "ethylene-glycol",
+    "diethylene-glycol",
+    "triethylene-glycol"
+   ],
+   "thermo": {
+    "model": "WILSON"
+   },
+   "blocks": [
+    {
+     "id": "EO",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "ethylene-oxide": 1160.0
+      },
+      "P_kPa": 3534.0,
+      "VF": 0.0
+     }
+    },
+    {
+     "id": "M",
+     "type": "mixer",
+     "spec": {
+      "P_kPa": 3534.0
+     }
+    },
+    {
+     "id": "P-EO",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "in-EO",
+     "from": "EO.out",
+     "to": "M.in"
+    },
+    {
+     "id": "EO",
+     "from": "M.out",
+     "to": "P-EO.in"
+    }
+   ],
+   "reactions": [
+    {
+     "id": "R1",
+     "name": "EO hydration to MEG (Eq. 5)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "water": -1,
+      "ethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R2",
+     "name": "MEG + EO to DEG (Eq. 6)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "ethylene-glycol": -1,
+      "diethylene-glycol": 1
+     },
+     "phase": "liquid"
+    },
+    {
+     "id": "R3",
+     "name": "DEG + EO to TEG (Eq. 7)",
+     "stoichiometry": {
+      "ethylene-oxide": -1,
+      "diethylene-glycol": -1,
+      "triethylene-glycol": 1
+     },
+     "phase": "liquid"
+    }
+   ]
+  }
+ }
+}

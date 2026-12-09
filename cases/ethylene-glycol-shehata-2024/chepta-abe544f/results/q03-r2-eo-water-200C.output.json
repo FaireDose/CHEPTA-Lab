@@ -1,0 +1,246 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "water",
+      "ethylene-oxide"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Ethylene oxide",
+        "property": "Vapour pressure",
+        "unit": "K",
+        "range": [
+          160.65,
+          468.92
+        ],
+        "at": 473.15,
+        "side": "above",
+        "distance": 4.229999999999961,
+        "how": "the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there)",
+        "kind": "vapourPressure",
+        "message": "Ethylene oxide: vapour pressure at 473.15 K is 4.23 K above its range (160.65-468.92 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data. Where: F.",
+        "where": [
+          "F"
+        ],
+        "short": "Ethylene oxide: vapour pressure extrapolated 4.23 K above its range"
+      },
+      {
+        "component": "Ethylene oxide",
+        "property": "Liquid heat capacity",
+        "unit": "K",
+        "range": [
+          160.65,
+          416.98
+        ],
+        "at": 473.15,
+        "side": "above",
+        "distance": 56.16999999999996,
+        "how": "the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K)",
+        "kind": "liquidHeatCapacity",
+        "message": "Ethylene oxide: liquid heat capacity at 473.15 K is 56.17 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: F.",
+        "where": [
+          "F"
+        ],
+        "short": "Ethylene oxide: liquid heat capacity extrapolated 56.17 K above its range"
+      }
+    ],
+    "streams": {
+      "s": {
+        "id": "s",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "water",
+          "ethylene-oxide"
+        ],
+        "flow_kmol_h": {
+          "water": 90,
+          "ethylene-oxide": 10
+        },
+        "flows": [
+          90,
+          10
+        ],
+        "F_kmol_h": 100,
+        "mass_kg_h": 2061.9008,
+        "z": [
+          0.9,
+          0.1
+        ],
+        "T_K": 473.15,
+        "P_kPa": 3480,
+        "VF": 0.10398453869439045,
+        "phases": [
+          {
+            "type": "vapour",
+            "name": "vapour",
+            "fraction": 0.10398453869439045,
+            "composition": [
+              0.428169187343897,
+              0.571830812656103
+            ],
+            "h_J_mol": 8592.228795547375,
+            "F_kmol_h": 10.398453869439045,
+            "flow_kmol_h": {
+              "water": 4.452297542910717,
+              "ethylene-oxide": 5.946156326528328
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 0.8960154613056095,
+            "composition": [
+              0.9547569897112635,
+              0.04524301028873655
+            ],
+            "h_J_mol": -28858.520608138468,
+            "F_kmol_h": 89.60154613056095,
+            "flow_kmol_h": {
+              "water": 85.54770245708929,
+              "ethylene-oxide": 4.053843673471672
+            }
+          }
+        ],
+        "h_J_mol": -24964.221707636974,
+        "H_kW": -693.450602989916,
+        "MW": 20.619008,
+        "warnings": [
+          "Wilson at 3480 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "Ethylene oxide: vapour pressure at 473.15 K is 4.23 K above its range (160.65-468.92 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data.",
+          "Ethylene oxide: liquid heat capacity at 473.15 K is 56.17 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "Ethylene oxide (critical temperature 468.92 K) is above its critical temperature at 473.15 K: it is dissolved in the Wilson liquid as a hypothetical liquid (proposal 0033): its vapour-pressure curve continued above the critical temperature, its heat of vaporization 0 there, with its Wilson activity coefficient. This is a convention for a dilute gas (here 0.0452 in mole fraction, the limit 0.05; up to 1.2 T_c), not data: no open measurement checks it. The Henry's law constant it implies, gamma at infinite dilution times the continued vapour pressure: Ethylene oxide about 52.1 MPa."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Water",
+              "Ethylene oxide"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep Wilson databank (via the open-source thermo library). Lambda_ij = exp(a_ij + b_ij / T): a_ij = ln(V_j / V_i) of ChemSep's liquid molar volumes and b_ij = -A_ij / R from its A_ij in cal/mol, as converted by thermo.",
+            "source_ids": [
+              "chemsep-ipd"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {},
+    "blocks": {
+      "F": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "P": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "F",
+      "P"
+    ],
+    "loops": [],
+    "balance": {
+      "material_kmol_h": {
+        "water": 0,
+        "ethylene-oxide": 0
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 0.01,
+      "energy_kW": 0
+    }
+  },
+  "checks": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "blocks": {
+      "F": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "P": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01,
+    "loops": []
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Water",
+          "Ethylene oxide"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [],
+    "warnings": []
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "942663344bd27779",
+    "method": {
+      "model": "WILSON",
+      "vapour": "ideal"
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Water",
+          "Ethylene oxide"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "databank_hash": "a76f838b6ac40452",
+    "user_data_hash": null
+  },
+  "run": {
+    "id": "run-mxg74opd-1",
+    "input_hash": "942663344bd27779",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "done",
+    "elapsed_ms": 32.10871199999997,
+    "timing": {
+      "total_s": 0.021,
+      "blocks": {
+        "F": {
+          "calls": 1,
+          "s": 0.016
+        },
+        "P": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [],
+      "columnRestart": "previous"
+    }
+  }
+}

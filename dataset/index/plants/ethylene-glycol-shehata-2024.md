@@ -2,7 +2,9 @@
 
 Run log of the plant, not yet written as lessons. One line per decision or CHEPTA run, grouped by unit, best-supported first; the row id is in an HTML comment for `kb.py show`. A struck-through line was corrected by a later row and no longer counts; the correcting row gives its reason. [All topics](../rules-readable.md)
 
-## distillation (8)
+Engine names: a number such as 0.6.2 is a CHEPTA release; abe544f is an unreleased development version of CHEPTA (a commit), later than release 0.6.2 and not yet released. Results on it are labelled separately from the release's.
+
+## distillation (9)
 
 - **Vacuum dehydration of the glycol: compare duties at Shehata et al. 2024's condenser duty and a saturated feed**
   - When: A vacuum column strips water from a glycol stream and its duties are compared with a published simulation.
@@ -20,6 +22,14 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Result: Meets polyester grade (at least 99.9 wt % MEG, at most 0.05 wt % water and DEG; MEGlobal 2024); MEG as distillate gives 0.068 wt % water, as [Shehata et al. 2024](https://doi.org/10.1038/s41598-024-77713-y)'s product (0.067). The infeasible target ran out of time (h04, 600 s; best 0.489 kmol/h MEG at reflux 176).
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 1, p. 3: general assumptions and the direct hydration row; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Runs h01-h07; Table 3 (p.10) MEG Column FEED, MEG, DEG+TEG; Table 8 MEG CON Q, MEG Q; README rule D. <!-- ethylene-glycol-shehata-2024.meg-column-side-draw-grade -->
+- **MEG side draw with a top stream exceeds Shehata et al. 2024's purity; MEG at the top matches it once the make-up start follows the water**
+  - When: The MEG column's layout is changed inside a closed water loop whose make-up is found by a design spec on a small purge.
+  - Do: When a change moves a component's exit (here water from the column top, which returns to the loop, to the MEG product, which leaves), move the make-up's start value by the same amount from the water balance.
+  - Why: At the old start value the purge had no room, the loop drained 1.17 kmol/h water per pass and the design specs could not start.
+  - Check: w01 (side draw + 5 kmol/h top): 0.99961 mol MEG, +0.19 points against 0.9977. w02 (MEG at the top, make-up start 1132.5): exit 5. w03 (start 1134.6): ok, MEG 1,113.63 kmol/h, 0.9977 (+0.003 points).
+  - Result: Both layouts close; the purity criterion depends on the layout the maintainer compares.
+  - Status: worked — Lab ran it in CHEPTA (chepta@abe544f) and it converged.
+  - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 1, p. 3: general assumptions and the direct hydration row; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Runs w01-w03; Table 3 MEG (p.10); Fig. 5 (MEG at the condenser) and p.8 (side stream). <!-- ethylene-glycol-shehata-2024.meg-layout-purity-and-makeup-start -->
 - **Water from a dilute glycol solution: three evaporators at falling pressure, then a vacuum column**
   - When: The reactor effluent holds 88.03 mol % water and 10.24 mol % MEG.
   - Do: Flash it in three evaporators at 1600, 804.5 and 400 kPa, then finish in a 15-tray column at 15/20 kPa ([Shehata et al. 2024](https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, Table 1).
@@ -81,8 +91,16 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: untested — Lab's idea, not yet tested.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 6, 'Direct hydration of ethylene oxide' (Fig. 3a description, Eqs. 5-7; the section starts after the p. 5 footer); Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 8, p. 14, EO-MEG rows; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Numbers: duties Q1 8879.99, Q2 3839.25, Q3 5037.75 kW, rounded 8880, 3839, 5038 (Table 8); liquids 10190, 8987, 7935 kmol/h (Table 3, streams 5, 6, 1); vapours 810, 1203, 1052 kmol/h derived by difference (STREAM_AUDIT.md). <!-- ethylene-glycol-shehata-2024.plan-evaporators-as-flashes -->
 
-## heat exchange (2)
+## heat exchange (3)
 
+- **Feed heater and reactor duties: compare their sum when the model puts part of the reactor feed in the vapour**
+  - When: A heater brings a water-rich feed with a dissolved light reactant (here 11 % EO) to reaction temperature and the next unit is a liquid-phase reactor whose duty is compared with a paper.
+  - Do: Report the feed's vapour fraction and the heat in that vapour (vapour flow x (h_V - h_L)); compare the heater and the reactor separately and as a sum.
+  - Why: The vapour's heat is paid in the heater and returned in the reactor when it dissolves and reacts, so the split differs between models while the sum does not.
+  - Check: E-100 to 200 C: 55,561 kW against 44,462.57 (Table 8, +25 %); reactor -42,947 against -32,917.29 kW (+30.5 %); sum 12,614 against 11,545 kW (+9.3 %). Stream 3 is 12.4 % vapour in CHEPTA (856 kmol/h EO), about 15.7 MW (Lab's estimate).
+  - Result: Mechanism located; the separate duties stay outside ±10 % and need a ruling on comparing them as a pair.
+  - Status: worked — Lab ran it in CHEPTA (chepta@abe544f) and it converged.
+  - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 1, p. 3: general assumptions and the direct hydration row; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10. Runs a02, a03, u01, u06 (190, 195, 200 C: VF 0.077, 0.100, 0.124); Table 8 Feed Heater Duty and Q-100 (p.14). <!-- ethylene-glycol-shehata-2024.heater-reactor-duty-split-feed-vapour -->
 - **Plan: E-105 specified by the product's outlet temperature (34.65 C)**
   - When: E-105 cools the MEG product (137.1 to 34.65 C) against the cold reactor feed (19.65 to 41.12 C); no duty printed.
   - Do: Specify the hot outlet at 34.65 C and compare the cold outlet with 41.12 C; scan the outlet if the approach is too close.
@@ -98,8 +116,16 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: untested — Lab's idea, not yet tested.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 1, p. 3: general assumptions and the direct hydration row; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10. Numbers: 4.446 MW (p. 8); 44462.57 kW, i.e. 44.46 MW (Table 8); 41.12 C (stream 22) and 200 C (stream 3), Fig. 5. <!-- ethylene-glycol-shehata-2024.plan-feed-heater-duty-check -->
 
-## pfr (3)
+## pfr (4)
 
+- **EO above its critical temperature in a Wilson liquid: run Shehata et al. 2024's 199-203 C under proposal 0033, within its 0.05 bound**
+  - When: A heater, reactor or flash holds a liquid with dissolved ethylene oxide above 468.92 K under an activity model, on an engine with proposal 0033.
+  - Do: Run at [Shehata et al. 2024](https://doi.org/10.1038/s41598-024-77713-y)'s temperature; list the 0033 warning per stream; check the liquid's EO mole fraction against the 0.05 bound before changing pressure or composition.
+  - Why: 0033 treats a dilute supercritical component as a hypothetical liquid (vapour pressure continued, heat of vaporization 0 above Tc), up to 1.2 Tc and 0.05 summed mole fraction.
+  - Check: R2 reduced request ok: VF 0.104, liquid x_EO 0.0452; E-100 to 200 C ok, x_EO 0.0446; reactor at 199 C ok, x_EO 0.0155. A liquid stream 3 at 200 C and 8000 kPa (x_EO 0.109) is refused by the bound.
+  - Result: The 195 C cap is no longer needed; stream 3 sits at x_EO 0.0454, close to the bound.
+  - Status: worked — Lab ran it in CHEPTA (chepta@abe544f) and it converged.
+  - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 1, p. 3: general assumptions and the direct hydration row; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10. Runs q03, a03, a05, u01, u05; COMPARISON.md abe544f section; proposal 0033 accepted 2026-12-09 (relayed by the coordinator). <!-- ethylene-glycol-shehata-2024.eo-supercritical-0033-paper-temperatures -->
 - **Ethylene oxide hydration: liquid reactor at 199 C and 3480 kPa with about 10 mol water per mol oxide**
   - When: Ethylene oxide reacts with water to MEG, and with MEG and DEG to the heavier glycols.
   - Do: Run the reactor in the liquid at 199 C and 3480 kPa with about 10 mol of water per mol oxide ([Shehata et al. 2024](https://doi.org/10.1038/s41598-024-77713-y), p. 8).
@@ -145,7 +171,7 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Status: worked — Lab ran it in CHEPTA (chepta@0.6.4) and it converged.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 6, 'Direct hydration of ethylene oxide' (Fig. 3a description, Eqs. 5-7; the section starts after the p. 5 footer); Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), p. 8, 'MEG production via direct EO hydration process'; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 8, p. 14, EO-MEG rows; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Runs b03, b05 (paper T: 2112 and 2576 kmol/h vapour against 1203 and 1052), c03/c04 limiting case, e04; COMPARISON.md. <!-- ethylene-glycol-shehata-2024.effects-set-by-vapour-flow -->
 
-## recycle (5)
+## recycle (6)
 
 - **Water recycle about 8.5 times the fresh oxide, with a fresh-water make-up for the water reacted**
   - When: The reactor needs about 10 mol water per mol oxide but only 1 mol reacts.
@@ -154,6 +180,14 @@ Run log of the plant, not yet written as lessons. One line per decision or CHEPT
   - Check: Stream 11 9870 kmol/h; WATER MKUP 1130 kmol/h; fresh EO 1160 kmol/h (Table 3).
   - Status: worked — shown by the paper's own simulation; Lab's runs of it are in the run log of this plant.
   - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Numbers: Table 3 (11: 9870 kmol/h; WATER MKUP 1130; Ethylene Oxid 1160; MEG 1113), Fig. 5 (streams 5 and 12, 13). <!-- ethylene-glycol-shehata-2024.paper-water-recycle -->
+- **The ethylene glycol plant closes once the free side draw works in a loop and the cap is lifted**
+  - When: A large water recycle with design specs on three effects and a make-up, a tower with a free bottoms rate and a column with a free side draw, on an engine that fixed R1-R3.
+  - Do: Rerun the last formulation that failed on an engine limit (p03) unchanged except for the fixed limits; keep the 1 kmol/h purge as a labelled model addition.
+  - Why: p03's only failure was the side-draw search inside the loop (R3); with every component given a free exit the loop was already contracting.
+  - Check: w01: ok in 54.3 s, tear residual 3.4e-12, four design specs met, balance 3e-8 kmol/h; MEG 1,111.54 kmol/h (-0.13 %), water removed -0.36 %, WATER REC +0.04 %, evaporators +1.9 %.
+  - Result: Closed at the first attempt; draft verdict partial on duties (E-100, reactor, chiller +14 %, E-102 -10.4 %).
+  - Status: worked — Lab ran it in CHEPTA (chepta@abe544f) and it converged.
+  - Source: Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Table 3, p. 10; Shehata et al. 2024, *A comparative study of mono ethylene glycol…* (https://doi.org/10.1038/s41598-024-77713-y), Fig. 5, p. 10. Run w01; COMPARISON.md abe544f section; draft pass criteria reports/lab-turn3/PASS_CRITERIA.md (PR #48, draft). <!-- ethylene-glycol-shehata-2024.plant-closed-abe544f-free-exits -->
 - **Keep apart water removed by the three effects (29.8 %) and total water recycled (WATER REC)**
   - When: Reading or reproducing the evaporator train of a direct-hydration MEG plant against [Shehata et al. 2024](https://doi.org/10.1038/s41598-024-77713-y)'s text.
   - Do: Report section removal as the effects' vapour water over the reactor outlet water (Table 3: 2885 of 9683 kmol/h, 29.8 %), and total recycle as WATER REC (9867 kmol/h), which also collects the dehydration tower's distillate (about 6800 kmol/h).
