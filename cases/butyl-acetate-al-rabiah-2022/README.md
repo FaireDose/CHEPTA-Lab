@@ -198,7 +198,8 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 | results-chepta-0.6.4/ | every 0.6.4 run (request, output, runs.json), RULE_A_E.md, capability-requests/ |
 | build_kb_rows_0_6_4.py, build_kb_rows_q1.py | the 0.6.4 knowledge-base rows and those of the 2026-12-08 decisions (append-only) |
 | steps_e_bounded.py, q1_outcome.json | the bounded whole-plant attempt (Q1) and its knowledge-base summary |
-| CAPABILITY_REQUESTS.md | BA-CR1 and BA-CR2, the two reduced requests (not sent by the worker) |
+| CAPABILITY_REQUESTS.md | BA-CR1, BA-CR2 and BA-CR3 (added 2026-12-08), the reduced requests (not sent by Lab; the maintainer forwards) |
+| T101_DIAGNOSIS.md, results-chepta-0.6.4/t101-diagnosis/ | the plain-language T-101 diagnosis (azeotropes, pressure, splits, a second column) and its runs, 2026-12-08 |
 | HANDOFF-HOLD.md | the handoff at the 2026-12-08 hold (superseded by COMPARISON.md section 4) |
 
 The PDF (sha256 9e9ccb94...) and the supplier specification are in the ignored `raw_papers/` folder, not committed.

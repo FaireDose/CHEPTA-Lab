@@ -4,9 +4,9 @@
 with documented adjustments; the solvent loop is closed (c01d); one whole-plant run with a labelled Table 7 stand-in for
 T-101 closed (c03a) as a **loop check only**. T-101 stays "not reproducible in CHEPTA: a simulated pinch in the tested
 region; independent mixture data could revise its interpretation". This is not a reproduced plant. Pull request
-[#45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) awaits its AI review and the person's spot check. The case
+[#45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) is merged (2026-12-08). The case
 record owns the result: [cases/butyl-acetate-al-rabiah-2022/](../../cases/butyl-acetate-al-rabiah-2022/README.md)
-(on branch `claude/lab-butyl-acetate-plant` until its pull request merges; runs on chepta 0.6.4, branch-pinned).
+(runs on chepta 0.6.4).
 
 ## The plant in ordinary words
 
@@ -29,13 +29,23 @@ reactor (recycle 12) and the cleaned solvent, cooled, to T-102.
 
 ## Why T-101 fails
 
-- **Ester–water heteroazeotrope.** At the paper's own top composition CHEPTA gives K(ester) 0.65 above K(acid) 0.51:
-  water carries the ester up.
-- **Estimated acid + n-butanol pair** (Modified UNIFAC 2.0) adds a maximum-boiling azeotrope.
-- **Diagnostic b04** makes that pair ideal, with 80 stages and reflux 6: 25 of 100.8 kmol/h ester still go overhead.
-  Better data for the pair alone would not reproduce the split.
-- Two formulations reach the same flat stripping profile at every stage count and reflux: a simulated pinch in the
-  tested region, not a solver failure. Independent mixture data could revise its physical interpretation.
+The full plain-language diagnosis, with diagrams, is [T101_DIAGNOSIS.md](../../cases/butyl-acetate-al-rabiah-2022/T101_DIAGNOSIS.md).
+It was rewritten on 2026-12-08 after the maintainer's questions on the azeotropes. In short:
+
+- **Acid and butanol stay in the bottom**, and the ester they displace goes overhead (the bottom flow is fixed).
+- **An acid + butanol maximum-boiling azeotrope.** CHEPTA puts it at 126.0 °C at 1 atm, just above the ester's
+  125.9 °C, with a ternary acid + butanol + ester azeotrope at 126.2 °C, the hottest point of the mixture. At 3 bar the
+  ternary azeotropes have just vanished, but the three volatilities stay within 0.5 % of each other in a region the
+  column crosses. The pair has no measured data in CHEPTA; it is estimated from Modified UNIFAC 2.0.
+- **Making that pair ideal halves the loss** (47 → 25 kmol/h ester overhead): it is the largest single cause, not the
+  only one. The acid's vapour dimer and the acid + ester and ester + water pairs supply the rest. The paper's split
+  appears only with the dimer off and acid + ester ideal (diagnostic runs on a modified copy).
+- **Pressure helps slowly**: 41.9 kmol/h at 4 bar, 36.5 at 5 bar. Two liquids never form on the stages.
+- **The natural split in CHEPTA is water + butanol overhead, acid + ester in the bottom.** A second column then
+  separates ester from acid, but only if almost no butanol reaches it: 1.9 kmol/h of butanol keeps 6–7 kmol/h more acid
+  in the ester. This is a design-variant lead, not the paper's case.
+- The paper discusses only the butanol + water and butanol + ester azeotropes. It does not mention the acid + butanol or
+  ternary azeotropes, the ester + water two-liquid region or the dimer.
 
 ## Decisions (the maintainer, 2026-12-08)
 
@@ -76,12 +86,13 @@ The closed loop proves only the chosen balance: T-101 is imposed and both column
 deviations (a wet, acid- and butanol-laden wastewater, an acid-rich recycle) are what CHEPTA's T-102 does with that
 imposed feed, not a test of the paper's plant.
 
-Engine requests, written in the case and not sent: **BA-CR1** (a vapour-fraction flash refused) and **BA-CR2** (the
-acid + n-butanol pair estimated by Modified UNIFAC 2.0; it alone will not make T-101 reproducible).
+Engine requests, for the maintainer to forward: **BA-CR1** (a vapour-fraction flash refused), **BA-CR2** (the acid +
+n-butanol pair estimated by Modified UNIFAC 2.0: the largest single cause, but alone it will not make T-101
+reproducible) and **BA-CR3** (an option to switch off the acid's vapour dimer in a flowsheet).
 
 ## Evidence, one link deeper
 
-In [PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) (branch `claude/lab-butyl-acetate-plant`, head 67e97c7):
+In the case folder (merged with [PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45)): `T101_DIAGNOSIS.md` and `results-chepta-0.6.4/t101-diagnosis/`,
 `COMPARISON.md` (section 4: the whole plant), `CAPABILITY_REQUESTS.md`, the adjustment table, `results-chepta-0.6.4/`,
 `runs.json`. Lessons: `lesson-pinch-not-solver-064`, `lesson-feed-stage-order-064`,
 `lesson-vll-where-two-liquids-064`; the decision row `case-q1-whole-plant-standin-064`; the design variant

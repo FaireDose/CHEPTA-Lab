@@ -1,0 +1,176 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "not_converged",
+  "error": {
+    "code": "NO_CONVERGENCE",
+    "message": "The loop through MIXER1, CP1, HE1, FLASH1, CP2, VALVE3, HE2, FLASH2, CP3, VALVE2, HE3, MIXER2, HE4, SPLIT1, HE5, REACTOR1, REACTOR2, HE6, COLUMN, MIXER3, HE7, FLASH4, FLASH3, SPLIT3, SPLIT2, VALVE1, MIXER5, CPREC, MIXER4 did not converge in 26 iterations: the tear streams still change by 4.12e-4 (relative) per iteration; the tolerance is 1e-7. What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear streams (19, 35, 26, 28, 39-REC) close to the answer, another tear stream, another convergence method, or more iterations.",
+    "where": [],
+    "details": {
+      "loop": [
+        "VALVE3",
+        "VALVE2",
+        "COLUMN",
+        "MIXER5",
+        "SPLIT3",
+        "FLASH4",
+        "MIXER4",
+        "VALVE1",
+        "CPREC",
+        "SPLIT2",
+        "FLASH3",
+        "HE7",
+        "HE6",
+        "HE5",
+        "REACTOR2",
+        "MIXER3",
+        "REACTOR1",
+        "SPLIT1",
+        "HE4",
+        "MIXER2",
+        "HE3",
+        "CP3",
+        "FLASH2",
+        "HE2",
+        "CP2",
+        "FLASH1",
+        "HE1",
+        "CP1",
+        "MIXER1"
+      ],
+      "tears": [
+        "19",
+        "35",
+        "26",
+        "28",
+        "39-REC"
+      ],
+      "history": [
+        0.15453001267163172,
+        0.6621794226570842,
+        0.13804849124046445,
+        0.18304421150860914,
+        0.049712477935359684,
+        0.03752021387153533,
+        0.023497728640469433,
+        0.0617319291095935,
+        0.01867586124247746,
+        0.008947693325241,
+        0.006494639108741443,
+        0.0062968275051781195,
+        0.006163329485997998,
+        0.003890323599018725,
+        0.0025798295610600353,
+        0.0010461746279811892,
+        0.0003353975141432496,
+        0.0023392934295301663,
+        0.04548589223397396,
+        0.003242631097058936,
+        0.0018624054322814024,
+        0.0010801263761187664,
+        0.0008114919209993717,
+        0.0021173411480924836,
+        0.0002724302850037636,
+        0.00041164319850345803
+      ],
+      "safeguards": [
+        {
+          "iteration": 3,
+          "action": "bounded",
+          "fraction": 0.06197806651828269,
+          "reason": "the Broyden step would make 8 component flows negative (carbon-dioxide in 39-REC: -474 kmol/h, the pass gave 324; methanol in 39-REC: -105 kmol/h, the pass gave 67.5; nitrogen in 39-REC: -21.3 kmol/h, the pass gave 1.54; water in 39-REC: -13.1 kmol/h, the pass gave 8.6; carbon-monoxide in 39-REC: -7.24 kmol/h, the pass gave 0.483; ...); the step beyond the pass's result was shortened to 0.062 of its length",
+          "negative": [
+            {
+              "tear": "28",
+              "component": "carbon-monoxide",
+              "step_kmol_h": -0.00034548536346029385,
+              "pass_kmol_h": 0.0004497015108620558,
+              "bounded_kmol_h": 0.0004004173658708399
+            },
+            {
+              "tear": "28",
+              "component": "nitrogen",
+              "step_kmol_h": -0.0008845196723897843,
+              "pass_kmol_h": 0.0014271412086124507,
+              "bounded_kmol_h": 0.0012838689367619823
+            },
+            {
+              "tear": "39-REC",
+              "component": "carbon-dioxide",
+              "step_kmol_h": -473.5726940993193,
+              "pass_kmol_h": 324.00914924478406,
+              "bounded_kmol_h": 274.5765687042287
+            },
+            {
+              "tear": "39-REC",
+              "component": "hydrogen",
+              "step_kmol_h": -5.6966327192972095,
+              "pass_kmol_h": 8.750306112830918,
+              "bounded_kmol_h": 7.85491277690772
+            },
+            {
+              "tear": "39-REC",
+              "component": "carbon-monoxide",
+              "step_kmol_h": -7.2362587233546805,
+              "pass_kmol_h": 0.48327448772353326,
+              "bounded_kmol_h": 0.00483274487723534
+            },
+            {
+              "tear": "39-REC",
+              "component": "methanol",
+              "step_kmol_h": -105.35360377481825,
+              "pass_kmol_h": 67.47510858460002,
+              "bounded_kmol_h": 56.76351915371885
+            },
+            {
+              "tear": "39-REC",
+              "component": "water",
+              "step_kmol_h": -13.06064479439075,
+              "pass_kmol_h": 8.604892292442345,
+              "bounded_kmol_h": 7.262104193720283
+            },
+            {
+              "tear": "39-REC",
+              "component": "nitrogen",
+              "step_kmol_h": -21.298528730037287,
+              "pass_kmol_h": 1.539073390124578,
+              "bounded_kmol_h": 0.12364296680311204
+            }
+          ]
+        },
+        {
+          "iteration": 19,
+          "action": "rejected",
+          "reason": "the change grew from 2.34e-3 to 4.55e-2",
+          "limit": 0.05432322750341899
+        },
+        {
+          "iteration": 25,
+          "action": "restart",
+          "reason": "the change has not halved in 8 iterations (best 3.35e-4)"
+        }
+      ],
+      "netChange_kmol_h": {
+        "carbon-dioxide": 0.612682597411073,
+        "hydrogen": -0.1016428095685092,
+        "carbon-monoxide": 0.07049126851706194,
+        "methanol": -0.9142655477796282,
+        "water": -0.7403953309076119,
+        "nitrogen": 0.16177733712141837
+      }
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "088cb18726d71617"
+  },
+  "run": {
+    "id": "run-mxf11hyz-1",
+    "input_hash": "088cb18726d71617",
+    "limits": {
+      "time_ms": 1500000
+    },
+    "status": "failed",
+    "elapsed_ms": 563843.033519
+  }
+}

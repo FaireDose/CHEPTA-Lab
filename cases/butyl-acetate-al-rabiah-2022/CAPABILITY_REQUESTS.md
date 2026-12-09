@@ -31,5 +31,18 @@ reviewed by a person.
 | Observed result | Outcome `ok`, with CHEPTA's warning "1-Butanol + Acetic acid: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data)". The estimate gives a maximum-boiling azeotrope: bubble 437.94 K at x(acid) 0.6 with vapour 0.6106, above 436.73 K at 0.4 and 436.17 K at 0.8 (runs p08). With the pair taken as ideal (diagnostic user data, runs p09): 435.23 K at 0.6, no maximum |
 | Decision needed | Whether CHEPTA fits the pair to open data (and to which article), and how it flags the estimate meanwhile |
 | Today's alternative | The estimated pair (decision c of 2026-12-01), as in every Lab run; user data (`user_data.pairs`) only for a labelled diagnostic |
-| What it will not do | **CR2 alone will not make T-101 reproducible.** With the pair ideal (diagnostic b04: 80 stages, reflux 6) the column still sends 25 of 100.8 kmol/h ester overhead: the ester-water heteroazeotrope is the second cause |
+| What it will not do | **CR2 alone will not make T-101 reproducible**, but it is the largest single cause (corrected 2026-12-08, [T101_DIAGNOSIS.md](T101_DIAGNOSIS.md)). With the pair ideal (diagnostic x01/b04: 80 stages, reflux 6) the column still sends 25 of 100.8 kmol/h ester overhead, against 47 with the estimate. The rest comes from the acid vapour dimer and the acid + ester and ester + water pairs. CHEPTA's estimate also gives a ternary acid + butanol + ester maximum-boiling azeotrope at 126.2 °C at 1 atm, above the ester's boiling point |
 | Rule F | A data gap, likely solvable. Lab does not wait for it |
+
+## BA-CR3: an option to switch off the acetic acid vapour dimer in a flowsheet (added 2026-12-08)
+
+| | |
+|---|---|
+| Operation | Any flowsheet with acetic acid, activity-model thermo |
+| Conditions | T-101 of the case: 80 stages, reflux 6, 324 kPa, bottoms 101 kmol/h, NRTL |
+| Inputs | [`t101-diagnosis/pairs/y00-nodimer.request.json`](results-chepta-0.6.4/t101-diagnosis/pairs/y00-nodimer.request.json) and `d-w1-ideal-acid-buac.request.json`, run on a copy of chepta 0.6.4 with the dimer switched off by one line (see that folder's README) |
+| Expected result | A labelled thermo option (for example `vapour_association: false`) that a flowsheet can set, with CHEPTA's warning that this is less realistic. It reproduces papers whose simulator did not model the dimer |
+| Observed result | Not settable in a flowsheet: `createSystem` takes `association` (default true), but the flowsheet thermo does not pass it. On the modified copy, the dimer off plus acid + ester ideal gives 1.7 kmol/h ester overhead (paper 0.9; CHEPTA as it is 47.1) |
+| Decision needed | Whether to expose the option, and how to label results that use it |
+| Today's alternative | None in a flowsheet; Lab used a modified copy for labelled diagnostics only |
+| Rule F | A small interface change. Lab does not wait for it |

@@ -5,21 +5,21 @@ the Lab coordinator (an AI session); not reviewed by a person.
 
 ## Phase and time
 
-**LAB TURN 1 COMPLETE**, 2026-12-08, 17:01 UTC. Only the maintainer transfers the turn.
+**LAB TURN 1 COMPLETE**, 2026-12-08, 17:01 UTC; updated 21:40 UTC after the maintainer's follow-up (all four Turn 1
+pull requests merged; the T-101 diagnosis and the W1 rule written into the repository; engine requests explained in
+plain words below). Only the maintainer transfers the turn.
 
 ## Lab commits and engine
 
 | Item | State |
 |---|---|
-| Lab main | `535b7f5`, pin **chepta 0.6.3** |
-| [PR #43](https://github.com/FaireDose/CHEPTA-Lab/pull/43): replay on 0.6.4, moves the pin | head `76be47f`; AI full check and follow-up done; **person spot check pending** (three source/result pairs bundled on the PR); not merged |
-| [PR #44](https://github.com/FaireDose/CHEPTA-Lab/pull/44): navigation, plant briefs, lessons index, skills, dispositions | stacked on #43; branch `claude/lab-turn1-navigation` (this file) |
-| [PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45): butyl acetate case close-out | base main; head `67e97c7` |
-| [PR #46](https://github.com/FaireDose/CHEPTA-Lab/pull/46): ethylene glycol on 0.6.4 (draft) | stacked on #43; head `2c91860` (draft) |
-| Engine used for every Turn 1 run | **chepta 0.6.4** from npm (tag v0.6.4, commit 53769a5), labelled *branch-pinned* until #43 merges |
-
-Merge order: #43, then #44 and #46 (retarget them to main), then #45. #45 also edits `data/upstream.json` and will
-conflict with #43; keep #43's version.
+| Lab main | `c12d213`, pin **chepta 0.6.4** |
+| [PR #43](https://github.com/FaireDose/CHEPTA-Lab/pull/43): replay on 0.6.4, moves the pin | merged |
+| [PR #44](https://github.com/FaireDose/CHEPTA-Lab/pull/44): navigation, plant briefs, lessons index, skills, dispositions | merged |
+| [PR #45](https://github.com/FaireDose/CHEPTA-Lab/pull/45): butyl acetate case close-out | merged |
+| [PR #46](https://github.com/FaireDose/CHEPTA-Lab/pull/46): ethylene glycol on 0.6.4 | merged |
+| Follow-up PR (branch `claude/lab-turn1-explanations`): T-101 diagnosis, W1 rule, this handoff | open; not merged |
+| Engine used for every Turn 1 run | **chepta 0.6.4** from npm (tag v0.6.4, commit 53769a5) |
 
 ## Completed
 
@@ -37,7 +37,7 @@ conflict with #43; keep #43's version.
 |---|---|
 | Methanol (Campos et al. 2022) | **Accepted** for comparison with the paper (the maintainer, 2026-12-08). Closed |
 | Ethyl acetate (Piotrowski & Kubica 2021) | **Closed**; reproduction verdict issued; 99.90 % target missed under the tested plant conditions (gap located upstream of the product column) and parked |
-| n-Butyl acetate (Al-Rabiah 2022) | **Recommended: close at the unit level.** First column not reproducible in CHEPTA (simulated pinch); one whole-plant loop check with a labelled stand-in closed (1 of 2 attempts); three documented adjustments |
+| n-Butyl acetate (Al-Rabiah 2022) | **Closed at the unit level, for now** (the maintainer, 2026-12-08). First column not reproducible in CHEPTA; one whole-plant loop check with a labelled stand-in closed (1 of 2 attempts); three documented adjustments. **Cause located** ([T101_DIAGNOSIS.md](../cases/butyl-acetate-al-rabiah-2022/T101_DIAGNOSIS.md)): CHEPTA's estimated acid + n-butanol pair gives a maximum-boiling azeotrope (126.0 °C at 1 atm, above the ester's 125.9 °C) and ternary azeotropes up to about 2.5 bar; together with the acid vapour dimer and the acid + ester pair, this holds acid and butanol in the bottom |
 | Ethylene glycol (Shehata et al. 2024) | **Table 3 baseline reproduced unit by unit** on 0.6.4 (rule A met: TEG released, covers every unit; three effects remove 2,875 against 2,885 kmol/h water; evaporator duty 19,336 against 17,757 kW, +8.9 %; MEG 1,107.99 against 1,113 kmol/h). **Plant not closed** in four attempts. **The plant close depends on engine work** (R2, R3). 75 % sensitivity not run |
 
 ## Parked
@@ -49,27 +49,48 @@ integration and costing (0.7 → 0.8).
 
 ## Public reduced engine requests (for the maintainer to forward)
 
-Each is reproduced on chepta 0.6.4 by the input file named; none blocks a Lab disposition.
+Each is reproduced on chepta 0.6.4 by the input file named; none blocks a Lab disposition. The maintainer agreed on
+2026-12-08 to send them. Lab never contacts CHEPTA.
+
+### In plain words
+
+A **flash** is the basic calculation: put a mixture in a drum at a given temperature and pressure, let it settle, and
+see what phases form (gas, one liquid, or two liquids like oil and water).
+
+| Id | What goes wrong, in ordinary words | What we ask CHEPTA | Matters for |
+|---|---|---|---|
+| W1 | The workbench (the app a person uses to press Solve) stops every solve at 60 s, even when the project allows longer and the solve is still getting closer | Keep solving while the recycle error falls and the predicted finish is within a cap; stop when it grows; pause and ask when it stays flat (the rule and its test on nine saved runs: [W1_CONVERGENCE_MONITOR.md](lab-turn1-followup/W1_CONVERGENCE_MONITOR.md)) | people using the workbench |
+| L1 | Water, hexane and nitrogen at 200 kPa should settle into gas plus two liquid layers. With the gas-type models (Peng–Robinson, SRK), CHEPTA fails at about one point in three and says it found no stable split | Find the split, or answer clearly that this state is not supported | any plant with water and hydrocarbons together |
+| BA-CR1 | Butanol and water form two liquid layers. Asked for the temperature where that liquid starts to boil (366.42 K), CHEPTA jumps over it and refuses | Find that temperature through the two-layer region, or refuse naming the temperatures on either side | butyl acetate; any two-layer liquid |
+| BA-CR2 | CHEPTA has no measured data for acetic acid + butanol (they react while being measured), so it estimates the pair from the molecules' building blocks. The estimate makes them boil together above either one, and above the ester | Fit the pair to open measured data, and flag the estimate meanwhile. It is the largest single cause of the butyl acetate column failure, but not enough alone | butyl acetate |
+| BA-CR3 (new) | Acetic acid molecules pair up in the vapour; CHEPTA always models this, and a flowsheet cannot switch it off | A labelled option to switch it off, to reproduce papers whose simulator did not model it, with a warning that it is less realistic | butyl acetate; any paper with acetic acid |
+| R1 | Asking for a boiling point at high pressure fails if DEG or TEG are merely listed, even at zero amount: the temperature search goes up to 775–850 K, beyond where those heavy liquids' data exist | Stop the search below the heaviest component's critical temperature, or ignore absent components | ethylene glycol |
+| R2 | Ethylene oxide dissolved in hot water above 196 °C. Pure ethylene oxide cannot be a liquid there, so CHEPTA refuses; a little of it dissolved in a lot of water is physically fine, like CO2 in soda water | Allow a dilute dissolved gas in an activity-model liquid (a Henry's-law treatment) | ethylene glycol: **the plant cannot close without it** |
+| R3 | A column with a side outlet (the glycol product) whose flow must be found inside a recycle. CHEPTA searches only up to about 80 % of the feed, but the answer is 97 % | Let the search reach the whole feed less the other products, and start from the last solution | ethylene glycol |
+
+### Technical detail
 
 | Id | Operation and conditions | Input | Expected | Observed | Decision needed |
 |---|---|---|---|---|---|
-| W1 | Workbench solve of a saved project with a time limit above 60 s | `reports/replay-chepta-0.6.4/workbench/w1-time-limit.chepta.json` (PR #43) | the solve runs to the project's time limit | every solve stops at 60 s | whether the workbench honours the project's limit; today: command line or warm starts |
-| L1 | Three-phase equation-of-state flash, water 40 / n-hexane 40 / N2 20 kmol/h at 200 kPa | `reports/replay-chepta-0.6.4/probes/src/vll-pr-339K-200kPa.request.json`, `vll-srk-340K-200kPa.request.json` (PR #43) | vapour + two liquids | `NO_CONVERGENCE`: "not stable as one phase … no stable split into two or three phases was found"; on a 96-point grid SRK fails at 28 points and PR at 32 | better initialisation, or an explicit "unsupported state" answer |
-| BA-CR1 | Flash drum given P and vapour fraction 0.0001 (bubble point), NRTL; n-butanol 0.235 + water 0.765 at 101.325 kPa | `cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/capability-requests/cr1-vf-flash-heteroazeotrope.section.json` (PR #45) | the heteroazeotropic bubble point near 366.42 K | `NO_CONVERGENCE`: "the result jumps across the specification at 366.4202 K … no three-phase state explains the jump" | find the state through a three-phase region, or refuse naming the bracketing T-P states; today: T-P flashes |
-| BA-CR2 | Acetic acid + n-butanol, NRTL, bubble points at 324 kPa | `…/capability-requests/cr2-acid-butanol-bubble-324kPa-x0.6.request.json` (PR #45) | the pair fitted to measured VLE through CHEPTA's fitting path | ok with "estimated from Modified UNIFAC 2.0"; the estimate gives a maximum-boiling azeotrope | which open data to fit and how to flag the estimate meanwhile. **It alone will not make the case's first column reproducible** |
-| R1 | Bubble-point feed or P + VF flash at about 800 kPa and above, Wilson, with DEG or TEG listed (even at zero flow) | `cases/ethylene-glycol-shehata-2024/chepta-0.6.4/reduced/r1-eo-teg-bubble.request.json` (PR #46) | the bubble temperature of pure ethylene oxide at 3534 kPa, 422.69 K (given when TEG is not listed) | `OUT_OF_RANGE`: the bracket extrapolates TEG's vapour pressure to 775 K (DEG: 850 K), above its critical temperature | stop the bracket below the heaviest component's critical temperature, or skip zero-flow components; today: give the temperature |
-| R2 | A liquid holding dilute ethylene oxide above EO's critical temperature (468.92 K), Wilson | `…/reduced/r2-eo-water-200C.request.json` (PR #46) | a liquid with EO dissolved (the mixture is far below its bubble pressure) | `OUT_OF_RANGE`: "no heat of vaporization at 473.15 K, at or above its critical temperature"; in the plant the MEG column's bubble-point start meets it at 469.03 K | treat a dilute supercritical component in an activity-model liquid; today: the 195 C cap. **The ethylene glycol plant close depends on it** |
-| R3 | Column with a free side-draw rate and a product specification, inside a recycle loop | `…/reduced/r3-side-draw-free-in-loop.request.json` (PR #46) | the standalone answer: side draw 1,107.99 kmol/h (97 % of the feed) | `OUT_OF_RANGE`: the side-draw search covers only up to about 80 % of the feed | let the search reach the feed less the other products and start from the previous solution; today: fix the side draw |
+| W1 | Workbench solve of a saved project with a time limit above 60 s | `reports/replay-chepta-0.6.4/workbench/w1-time-limit.chepta.json`; the rule: `reports/lab-turn1-followup/w1/monitor.py` | the solve continues past the limit while the recycle error falls and the predicted finish is within a cap; stops when it grows; pauses and asks when flat for 16 passes | every solve stops at 60 s | whether the workbench adopts a convergence-aware limit; today: command line or warm starts |
+| L1 | Three-phase equation-of-state flash, water 40 / n-hexane 40 / N2 20 kmol/h at 200 kPa | `reports/replay-chepta-0.6.4/probes/src/vll-pr-339K-200kPa.request.json`, `vll-srk-340K-200kPa.request.json`  | vapour + two liquids | `NO_CONVERGENCE`: "not stable as one phase … no stable split into two or three phases was found"; on a 96-point grid SRK fails at 28 points and PR at 32 | better initialisation, or an explicit "unsupported state" answer |
+| BA-CR1 | Flash drum given P and vapour fraction 0.0001 (bubble point), NRTL; n-butanol 0.235 + water 0.765 at 101.325 kPa | `cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/capability-requests/cr1-vf-flash-heteroazeotrope.section.json`  | the heteroazeotropic bubble point near 366.42 K | `NO_CONVERGENCE`: "the result jumps across the specification at 366.4202 K … no three-phase state explains the jump" | find the state through a three-phase region, or refuse naming the bracketing T-P states; today: T-P flashes |
+| BA-CR2 | Acetic acid + n-butanol, NRTL, bubble points at 324 kPa | `cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/capability-requests/cr2-acid-butanol-bubble-324kPa-x0.6.request.json` | the pair fitted to measured VLE through CHEPTA's fitting path | ok with "estimated from Modified UNIFAC 2.0"; the estimate gives a maximum-boiling azeotrope (126.0 °C at 1 atm, above n-butyl acetate's 125.9 °C) and acid + butanol + ester ternary azeotropes up to about 2.5 bar | which open data to fit and how to flag the estimate meanwhile. Making the pair ideal halves the case's ester loss (47 → 25 kmol/h); **alone it will not make the case's first column reproducible** |
+| BA-CR3 | Switch off the acetic acid vapour dimer in a flowsheet | `cases/butyl-acetate-al-rabiah-2022/results-chepta-0.6.4/t101-diagnosis/pairs/y00-nodimer.request.json` (run on a copy with the dimer off by one line) | a labelled thermo option with a realism warning | not settable: the flowsheet thermo does not pass `association` to `createSystem` | whether to expose it and how to label its results |
+| R1 | Bubble-point feed or P + VF flash at about 800 kPa and above, Wilson, with DEG or TEG listed (even at zero flow) | `cases/ethylene-glycol-shehata-2024/chepta-0.6.4/reduced/r1-eo-teg-bubble.request.json`  | the bubble temperature of pure ethylene oxide at 3534 kPa, 422.69 K (given when TEG is not listed) | `OUT_OF_RANGE`: the bracket extrapolates TEG's vapour pressure to 775 K (DEG: 850 K), above its critical temperature | stop the bracket below the heaviest component's critical temperature, or skip zero-flow components; today: give the temperature |
+| R2 | A liquid holding dilute ethylene oxide above EO's critical temperature (468.92 K), Wilson | `…/reduced/r2-eo-water-200C.request.json`  | a liquid with EO dissolved (the mixture is far below its bubble pressure) | `OUT_OF_RANGE`: "no heat of vaporization at 473.15 K, at or above its critical temperature"; in the plant the MEG column's bubble-point start meets it at 469.03 K | treat a dilute supercritical component in an activity-model liquid; today: the 195 C cap. **The ethylene glycol plant close depends on it** |
+| R3 | Column with a free side-draw rate and a product specification, inside a recycle loop | `…/reduced/r3-side-draw-free-in-loop.request.json`  | the standalone answer: side draw 1,107.99 kmol/h (97 % of the feed) | `OUT_OF_RANGE`: the side-draw search covers only up to about 80 % of the feed | let the search reach the feed less the other products and start from the previous solution; today: fix the side draw |
 
 ## Outstanding reviews and merges
 
 | Item | Owner |
 |---|---|
-| Person spot check of #43 (three items bundled on the PR), then merge | maintainer |
-| AI full check of #44, #45 and #46 by a separate session, each selecting 2–3 items for the person | next Lab dispatch (not run in Turn 1, to keep within worker and usage limits) |
-| Person spot checks of #44–#46 after their AI checks; merges | maintainer |
-| Acceptance of the butyl acetate unit-level disposition and its third adjustment (T-102 by its bottoms flow, 524.82 kmol/h) | maintainer |
-| Whether to send W1, L1, BA-CR1, BA-CR2, R1, R2, R3 to CHEPTA | maintainer |
+| #43–#46 | merged by the maintainer, 2026-12-08 |
+| AI full check of #44–#46 by a separate session | not run before the merges; can be run retrospectively in Turn 3 if the maintainer wants it |
+| Review and merge of the follow-up PR (`claude/lab-turn1-explanations`) | maintainer |
+| Butyl acetate unit-level disposition | accepted "for the moment" by the maintainer, 2026-12-08 |
+| Sending W1, L1, BA-CR1, BA-CR2, R1, R2, R3 to CHEPTA | agreed by the maintainer, 2026-12-08; the maintainer forwards |
+| Sending BA-CR3 (new) | maintainer's decision |
 
 ## Next staged work
 
@@ -77,9 +98,12 @@ Turn 3, on the maintainer's **ENGINE TURN COMPLETE**: link CHEPTA's shared `deve
 commit supplied and remove Lab's interim instruction; use the engine version actually supplied (documentation commit
 and installed solver version stated separately); finish case work the engine packet unblocks; then one accessible,
 comparable fifth flowsheet with a predeclared specification. Its selection and expected values stay private to Lab.
+Parked lead from the T-101 diagnosis: a butyl acetate design variant (water + butanol overhead at 3–5 bar, then a
+decanter; ester from acid in a second column), to be predeclared before any run.
 
 ## Active workers and schedules
 
-**Zero active workers. Zero scheduled tasks.** Checked at 17:01 UTC. The two Turn 1 workers (butyl acetate,
+**Zero active workers. Zero scheduled tasks.** Checked at 17:01 UTC and again at the 21:40 UTC update. The two Turn 1 workers (butyl acetate,
 ethylene glycol) have finished their single tasks and are idle; neither has further runs. No continuation is scheduled.
-Lab waits for the maintainer; CHEPTA was not started.
+The follow-up runs (T-101 diagnosis, W1 replay) were run by the coordinator itself, without workers. Lab waits for
+the maintainer; CHEPTA was not started.
