@@ -1,7 +1,7 @@
 # Ethylene glycol (Shehata et al. 2024, direct hydration): Table 3 baseline; 75 % water removal as a sensitivity
 
 **Disposition (Turn 3, 2026-12-09): plant closed on CHEPTA main `abe544f` (built from source, reports 0.6.4); draft
-verdict against the draft pass criteria: partial.** Draft, by an AI worker session; no person has checked it. Turn 1
+verdict against the draft pass criteria, after the maintainer's rulings of 2026-12-09: partial (the MEG purity, +0.19 points).** Draft, by an AI worker session; no person has checked it. Turn 1
 (chepta 0.6.4): Table 3 baseline reproduced unit by unit, plant not closed (kept below). The 49 runs made before the
 rule-A stop stay quarantined and void. The case record owns the result:
 [cases/ethylene-glycol-shehata-2024/](../../cases/ethylene-glycol-shehata-2024/README.md).
@@ -20,12 +20,24 @@ critical temperature in the Wilson liquid, so **the 195 C cap is lifted**.
 - **Plant closed** at the first attempt (w01, 54 s): MEG 1,111.5 kmol/h (-0.13 %), water removed -0.36 %, WATER REC
   +0.04 %, column reboilers within 0.6 %. With the MEG column as drawn on Fig. 5 (MEG at the top; w03, after one
   failure on Lab's start value) MEG purity 0.9977 matches the paper's.
-- **Draft verdict: partial.** Outside the draft tolerances: E-100 (+25 %), the reactor (+31 %), the chiller E-101
-  (+14 %; WATER REC is 8 % vapour in CHEPTA), E-102 (-10.4 %), and in the side-draw layout the MEG purity (+0.19
-  points: the 5 kmol/h top stream removes the water the paper's product carries; the product meets the polyester-grade
-  water limit).
-- **For the maintainer:** which MEG layout is compared (side draw, your choice, or Fig. 5's distillate); whether E-100
-  and the reactor duty are compared as a pair; the chiller's vapour inlet. No new engine request.
+- **The maintainer's rulings (2026-12-09).**
+  - **Compared run.** The MEG column follows the text ("withdrawn as a side stream", p.8), so the compared run is w01
+    (w01-r2). Fig. 5's MEG at the top (w03) is a sensitivity run.
+  - **Duties from the paper's own balance.** E-100 is +24.5 % and the reactor +30.5 % (the pair +7.5 %), almost the
+    same as in the plant (+25.0 %, +31.0 %). The gap sits at the paper's stream 3: CHEPTA finds it 12 % vapour at
+    200 C and 3480 kPa, and the paper prints no phase for it.
+  - **Chiller and E-102 from the paper's states.** The chiller is 1.2 % below Table 8 and E-102 3.0 % below, both
+    within tolerance. In the plant they miss because of the one-pressure dehydration column and CHEPTA's first
+    effect, not because of these units.
+  - **The 1 kmol/h purge** is a model addition: 0.09 % of the make-up water.
+- **Draft verdict after the rulings: partial.** The plant is closed, with the pin read from CHEPTA's summary. What
+  fails is the MEG purity: +0.19 points, purer than the paper's 0.9977, because of Lab's 5 kmol/h top stream; the
+  ±0.10 tolerance is kept. The duty explanations count only if the maintainer takes that purity, on polyester grade,
+  as "met".
+- **Open for the maintainer:**
+  - whether w01's purity counts as met;
+  - if not, whether the top stream should be sized to the paper's purity instead of the grade.
+  - No new engine request.
 
 ## The plant in ordinary words
 

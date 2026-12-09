@@ -189,7 +189,8 @@ TEG 8.80); the reactor makes 19.80 kmol/h DEG + TEG (Table 3 extents), 0.31 kmol
 - Per-effect duties (Q1 -16.7 %, Q2 +41 %, Q3 +4.8 %) are not compared one by one: the criterion is their sum
   (+1.9 %).
 
-**Draft verdict: partial.** Item 1 (closed) holds for w01 and w03. **Item 2 fails** on the E-100 and reactor duties
+**First draft verdict (before the maintainer's rulings), kept for the record; the updated verdict follows the
+rulings below.** Partial. Item 1 (closed) holds for w01 and w03. **Item 2 fails** on the E-100 and reactor duties
 (and E-101; E-102 by 0.4 points), and, for w01 only, on the MEG purity: 0.99961 against 0.9977 (+0.19 points),
 because the 5 kmol/h top stream takes the water the paper's product carries (w01: 0.127 kmol/h water in the MEG,
 99.949 wt % MEG, meeting the polyester-grade water limit; w03: 2.27 kmol/h, 99.901 wt %, purity +0.003 points).
@@ -198,6 +199,148 @@ this section. What would change the verdict is a maintainer's ruling, not more t
 compared (side draw, the maintainer's choice, or Fig. 5's distillate); (b) whether E-100 and Q-100 are compared as a
 pair, given the stream 3 vapour that proposal 0033's bound does not let Lab remove at 200 C; (c) the chiller's vapour
 inlet.
+
+### The maintainer's rulings (2026-12-09, relayed by the Lab coordinator) and what they give
+
+The rulings, in Lab's words:
+- **Duties.** Compute E-100, the reactor and the chiller from the paper's own mass balance. If the purities are met, a
+  larger heat-exchanger duty is accepted as a problem in the paper, but each one must be explained this way. A miss is
+  the start of an explanation, not the verdict, and no tolerance is loosened.
+- **MEG column.** Compare the column the process description (the text) defines.
+- **Purge.** Label it a model addition.
+
+**1. E-100 and the reactor: reference duties from Table 3.** Run x02 uses CHEPTA only as a property calculator:
+- each state is a feed at the paper's T and P with the paper's flows, wired straight to a product block;
+- stream 3's flows are the sum of the Table 3 streams Ethylene Oxid, WATER MKUP and 11, since stream 3 itself is not
+  in Table 3;
+- stream 7 is stream 4 minus stream 5 (EVA_1's vapour by difference);
+- in stream 7, DEG −0.209 and TEG −0.371 kmol/h from the rounded fractions are set to 0 (Lab's choice; run x01 was
+  refused on them and is kept);
+- the reactor adds the heat of reaction at Table 3's extents. Table: [chepta-abe544f/ref_duties.py](chepta-abe544f/ref_duties.py).
+
+The deviation is (CHEPTA − paper)/|paper|. For a cooler, a positive deviation means less heat removed than Table 8.
+
+Heat of reaction at Table 3's extents (CHEPTA's formation data): -31,589.1 kW
+
+| Duty (kW; + heat in, - heat out) | Table 8 printed | From Table 3's states (CHEPTA, x02) | vs Table 8 | Plant w01-r2 | vs Table 8 | Plant w03-r2 | vs Table 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E-100 | 44,463 | 55,364 | +24.5 % | 55,592 | +25.0 % | 55,591 | +25.0 % |
+| Reactor (Q-100) | -32,917 | -42,950 | -30.5 % | -43,121 | -31.0 % | -43,127 | -31.0 % |
+| E-101 chiller (Q-104) | -16,645 | -16,450 | +1.2 % | -18,954 | -13.9 % | -18,947 | -13.8 % |
+| E-102 (First Effect) | -8,348 | -8,096 | +3.0 % | -7,480 | +10.4 % | -7,480 | +10.4 % |
+| E-100 + reactor | 11,545 | 12,414 | +7.5 % | 12,471 | +8.0 % | 12,464 | +8.0 % |
+
+- stream 3, 200 C, 3480 kPa: VF 0.1215 (vapour kmol/h: water 631.4, ethylene-oxide 845.4, ethylene-glycol 0.1)
+- stream 4, 199 C, 3480 kPa: VF 0.0000 (vapour kmol/h: -)
+- WATER REC, 48.17 C, 15 kPa: VF 0.0629 (vapour kmol/h: water 465.0, ethylene-oxide 155.8)
+- stream 12, 0.7706 C, 10 kPa: VF 0.0000 (vapour kmol/h: -)
+- stream 7, 202.8 C, 1600 kPa: VF 1.0000 (vapour kmol/h: water 726.3, ethylene-oxide 79.8, ethylene-glycol 4.5)
+- stream 17, 156.5 C, 1495 kPa: VF 0.0933 (vapour kmol/h: water 27.3, ethylene-oxide 48.3)
+
+- **Does Table 8 agree with the paper's own mass balance?** For the pair, nearly: E-100 + reactor from Table 3's
+  states is +7.5 % against Table 8, and the plant gives +8.0 %. Taken one by one, no. With CHEPTA's properties,
+  Table 3's states give E-100 +24.5 % and the reactor +30.5 % more heat removed, almost the plant's +25.0 % and
+  +31.0 %. So the gap is not made by Lab's plant model. It appears at the paper's own stream 3 state.
+- **Stream 3's phase.** CHEPTA finds VF 0.1215 at 200 C and 3480 kPa: 1,477 kmol/h of vapour, 845 of it EO.
+- **Does the paper give a phase for stream 3?** No. Table 3 has no stream 3, and Fig. 5 prints only "*200 C" and
+  "*3480 kPa". The paper gives a phase only downstream: the reactor's vapour outlet 10 is 0 kmol/h at 199 C. CHEPTA
+  agrees there, finding stream 4 all liquid.
+- **Lab's reading.** Table 8's split between E-100 and Q-100 matches a stream 3 that the paper's HYSYS model kept
+  liquid. CHEPTA's Wilson model with proposal 0033 vaporizes 12 % of it, and that vapour moves about 15.7 MW from the
+  reactor into E-100 (Lab's estimate, above).
+- **Can Lab test a liquid stream 3?** Not at 200 C: a liquid stream 3 holds 0.109 EO, outside 0033's 0.05 bound
+  (run u05, refused).
+- **Is the vapour plausible?** Lab's estimate, not a CHEPTA calculation: water's vapour pressure at 200 C is about
+  1.55 MPa, and the dissolved EO adds several MPa more at that fraction. So 3480 kPa lies below the mixture's bubble
+  pressure. Whether the paper's split or CHEPTA's is right cannot be settled without measured data at these
+  conditions. A disagreement between two simulators does not make the paper's value non-physical.
+- **Under the ruling** this is a paper problem explained by the stream 3 phase. The purity condition is discussed in
+  the draft verdict below.
+
+**2. MEG column: the text's column.** The process description says (p.8): "MEG is separated from high grades and
+withdrawn as a side stream" (equipment.json, Purification Tower, locator p.8). Fig. 5 draws the MEG at the
+condenser, but its column icon has no side outlet. **The compared run is w01 (w01-r2 for the pin), and no rerun is
+needed.** w01 draws MEG as a liquid side stream on stage 4 at a free rate.
+
+- **The top stream.** The text names no top product and Table 3 lists none. w01's 5 kmol/h top stream is Lab's
+  addition (adjustment table). A total condenser with a side draw needs a top outlet for whatever does not go down.
+- **What it does to purity.** The top stream takes the water: MEG 0.99961 mol against Table 3's 0.9977, which is
+  +0.19 points, outside ±0.10. The paper's product carries 0.0023 water, about all the water fed to the column. That
+  suggests the paper's column sends nearly nothing overhead (Lab's reading).
+- **Why Lab did not tune the top rate.** Setting it to reproduce the printed purity would match the paper's last
+  digit, not a product grade (rule D). w01's product meets the polyester-grade water limit (0.004 wt %); the paper's
+  (0.067 wt %) does not.
+- **w03** (MEG as distillate, Fig. 5's drawing) stays as a sensitivity run. It reproduces the purity (+0.003
+  points).
+
+**3. Chiller E-101 and E-102 from the paper's states.**
+- **E-101 from Table 3:** WATER REC (48.17 C, 15 kPa) to stream 12 (0.7706 C, 10 kPa) gives -16,450 kW, 1.2 % below
+  Q-104's 16,645 kW. That is within ±10 %.
+  - **Vapour at the paper's own state.** CHEPTA finds WATER REC 6.3 % vapour there (465 kmol/h water, 156 EO). This
+    follows from the paper's composition, T and P with CHEPTA's model. Water's vapour pressure at 48.17 C is about
+    11 kPa, and 1.73 mol % dissolved EO (normal boiling point about 10.7 C) adds enough partial pressure to pass the
+    15 kPa. So the stream lies above its bubble point. The paper prints no phase for WATER REC.
+  - **Why the plant is -13.9 %.** The plant's chiller inlet carries about 2.4 MW more enthalpy than the paper's
+    WATER REC state: -105,975 against -108,360 kW. Its vapour fraction is 0.082 at 49.56 C. Lab's breakdown:
+    - about 1.2 MW comes from the dehydration distillate. It leaves at 59.31 C because a CHEPTA column has one
+      pressure (20 kPa; adjustment table), against the paper's 50.74 C at 15 kPa. That is 6,801 kmol/h, 8.6 K warmer.
+    - about 0.6 MW comes from stream 17, which leaves E-102 with more uncondensed vapour (item below).
+    - the rest is not split further.
+  - **Ruling for E-101.** The miss follows from Lab's one-pressure column and CHEPTA's EVA_1 vapour, not from the
+    chiller.
+- **E-102 from Table 3:** stream 7 by difference (202.8 C, 1600 kPa, all vapour in CHEPTA) to stream 17 (156.5 C,
+  1495 kPa) gives -8,096 kW, 3.0 % below the paper's 8,348 kW. That is within ±10 %.
+  - **Vapour at the outlet.** Stream 17 keeps VF 0.093 (48 EO, 27 water) at the paper's own state. That is a
+    consequence of EO's volatility in CHEPTA's model. Fig. 5 gives no phase for 17.
+  - **Why the plant is 10.4 % low.** The plant's vapour 7 has a different composition: 114.6 EO and 689.6 water
+    against 79.8 and 726.3 by difference. CHEPTA's EVA_1 runs 3.1 K cooler and strips EO faster, so less water
+    condenses.
+  - **Ruling for E-102.** The miss follows from CHEPTA's EVA_1 equilibrium, not from the cooler.
+
+**4. The 1 kmol/h purge: a model addition.**
+- **Not in the paper.** Fig. 5 and Table 3 have no purge.
+- **What w01-r2 gives.** 1.000 kmol/h at 1.91 C and 3500 kPa: water 0.9803, EO 0.0173, MEG 0.00242, DEG 0.00001
+  kmol/h. That is the composition of stream 11.
+- **Why it is needed.** Stream 11 is fixed at 9,870 kmol/h by the splitter (the maintainer's rule: fix a recycle flow
+  and let the make-up follow). The loop's **water** then needs an outlet whose flow follows its inventory, and the
+  splitter's remainder is that outlet. The make-up is found by a design spec so that the purge is 1 kmol/h. EO and the
+  glycols already have such exits: the reactor consumes EO at its imposed conversions, and the glycols leave in the
+  column products.
+- **What goes wrong without it.** The loop's water balance closes only if the make-up equals consumption plus product
+  losses exactly. With the recycle flow also fixed, the water inventory is then either over-specified or undetermined.
+  w02 shows the failure mode: at a make-up 2.3 kmol/h too low, the tear lost 1.17 kmol/h water per pass and did not
+  converge.
+- **A no-purge closure was not tried.** It would need a different formulation: no splitter, and a design spec on 11's
+  flow that varies the make-up. Within the three-attempt limit it was not run.
+- **Effect on the products, w01-r2:**
+  - MEG: 0.00242 kmol/h is lost in the purge, 0.0002 % of the 1,111.11 kmol/h MEG product, so 0.00 % to two
+    decimals.
+  - Water: 0.980 kmol/h, **0.09 %** of the 1,132.49 kmol/h make-up. The make-up is that much larger than without the
+    purge.
+  - EO: 0.0173 kmol/h, 0.0015 % of the fresh EO.
+  - w03-r2: the same to 0.01 % (MEG 0.00212 kmol/h; water 0.09 % of 1,134.63).
+
+**Draft verdict after the rulings (2026-12-09): partial.** The compared run is w01-r2, the text's side-stream
+column.
+- **Item 1 (closed): holds.** Read from the summary (above).
+- **Item 2 (compared quantities):**
+  - Within tolerance: MEG flow −0.13 %, water removed −0.36 %, WATER REC +0.04 %, dehydration distillate −0.01 %,
+    evaporators Q1+Q2+Q3 +1.9 %, and the dehydration and MEG reboilers.
+  - **MEG purity fails:** +0.19 points, the product purer than the paper's, caused by Lab's 5 kmol/h top stream.
+    The tolerance stays ±0.10.
+  - **E-100 (+25.0 %) and the reactor (+31.0 %):** explained by the stream 3 phase at the paper's own state
+    (+24.5 % and +30.5 % from Table 3; the pair +7.5 %). Accepted as a paper problem under the ruling only if the
+    maintainer counts w01's purity, which exceeds the paper's and meets the grade, as "met".
+  - **Chiller and E-102:** within ±10 % when computed from the paper's states (−1.2 % and −3.0 % in heat removed).
+    The plant's −13.9 % and +10.4 % follow from Lab's one-pressure dehydration column and CHEPTA's EVA_1, as
+    explained above.
+  - EVA_1's temperature is 3.1 K below the paper's. This is informational, since the ±3 K tolerance is not named for
+    ethylene glycol.
+- **Items 3 and 4 (imposed quantities listed, adjustments documented): hold.** The purge is labelled a model
+  addition.
+- **What stays open, for the maintainer:**
+  - whether w01's purity (+0.19 points, the purer side) counts as "met";
+  - if it does not, whether the top stream should be sized to the paper's purity instead of the grade.
 
 ## Chepta 0.6.4 (Lab Turn 1, 2026-12-08): unit by unit, plant not closed
 

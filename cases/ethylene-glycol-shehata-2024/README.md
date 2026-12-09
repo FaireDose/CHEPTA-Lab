@@ -7,7 +7,7 @@
 | Transcribed | the 14 streams of Table 3 (mass t/yr, kmol/h, 8 mole fractions) and the T and P printed on Fig. 5 for 30 streams in [streams.json](streams.json); every block, connection, setting of Table 1 and p.8, and the 15 energy streams of Table 8 in [equipment.json](equipment.json); each value with its locator and as printed |
 | Paper's own balances | **close within rounding except in three places**: the water recycle (11 is 3 kmol/h above WATER REC), and so the plant's water (+3.5 kmol/h); the MEG column, whose feed has no water (0.0) while its products carry 0.0023 (2.6 kmol/h). Two streams' mole fractions do not sum to 1 (MEG Column FEED 0.9978, DEG+TEG 1.0023). Everything else, reactor atoms included, closes ([STREAM_AUDIT.md](STREAM_AUDIT.md)) |
 | Text against tables | 11 disagreements kept (below), among them the feed heater (4.446 MW in the text, 44,462.57 kW in Table 8), the evaporators' share of the water (75 % in the text, 29.8 % from Table 3) and the reactor selectivity (85/15 in Table 1, 98/2 from Table 3) |
-| Simulated | **CHEPTA main abe544f (built from source; reports 0.6.4), 2026-12-09: plant closed** on the first attempt (w01, 54 s), no 195 C cap (proposal 0033); R1-R3 agree with CHEPTA's coordinator; draft verdict against the draft pass criteria **partial** (E-100 +25 %, reactor duty +31 %, chiller +14 %, E-102 -10.4 %; MEG purity +0.19 points in the side-draw layout). See "Stage on CHEPTA main abe544f" below. Earlier: chepta 0.6.4 (2026-12-08), Table 3 baseline unit by unit, plant not closed in 4 attempts. The 0.6.3 runs in before-rule-a-stop/ stay quarantined and void |
+| Simulated | **CHEPTA main abe544f (built from source; reports 0.6.4), 2026-12-09: plant closed** on the first attempt (w01, 54 s; pin read from the summary of its rerun w01-r2), no 195 C cap (proposal 0033); R1-R3 agree with CHEPTA's coordinator. Compared run: w01-r2 (MEG as a side stream, as the text p.8 says). Draft verdict after the maintainer's rulings: **partial**, on the MEG purity (+0.19 points, purer than the paper's, from Lab's 5 kmol/h top stream); E-100 and reactor duties are explained from the paper's own balance (+24.5 / +30.5 %, the pair +7.5 %); chiller and E-102 within ±10 % from the paper's states. See "Stage on CHEPTA main abe544f" below. Earlier: chepta 0.6.4 (2026-12-08), Table 3 baseline unit by unit, plant not closed in 4 attempts. The 0.6.3 runs in before-rule-a-stop/ stay quarantined and void |
 | For the maintainer | [DATASET_TABLE.md](DATASET_TABLE.md): one page with streams, units, what is known and missing, the planned blocks and method, open questions |
 | Reviewed | AI full check (Claude Opus 5.5, 2026-11-27): [dataset/reviews/eg-dataset-table-review.md](../../dataset/reviews/eg-dataset-table-review.md), 2 major, 8 minor, 7 nits, fixed or answered in its "Follow-up by the builder". **Person spot check: not yet** (the maintainer records it). Draft, written by an AI session on 2026-11-27 |
 
@@ -43,10 +43,24 @@ abe544f section.
 - **Sensitivity, Fig. 5's MEG column (MEG as distillate)**: w02 failed on Lab's make-up start value (exit 5, the loop
   draining water); w03, with the start value from the water balance, **closed** (48.6 s): MEG 1,113.63 kmol/h (+0.06 %),
   0.9977 mol (+0.003 points).
-- **Draft verdict against the draft pass criteria: partial.** Closed; fails item 2 on E-100 (+25 %), Q-100 (+31 %),
-  the chiller E-101 (+14 %, WATER REC 8 % vapour in CHEPTA) and E-102 (-10.4 %); w01 also on the MEG purity (+0.19
-  points, the side draw's 5 kmol/h top stream removes the water the paper's product carries). The maintainer decides
-  which MEG layout is compared and whether E-100 and Q-100 are compared as a pair.
+- **Draft verdict against the draft pass criteria, first version: partial**, before the maintainer's rulings: E-100
+  +25 %, Q-100 +31 %, E-101 +14 %, E-102 -10.4 %; w01's MEG purity +0.19 points.
+- **The maintainer's rulings (2026-12-09)** and their results (COMPARISON.md, "The maintainer's rulings"):
+  - **Duties from the paper's own balance** (run x02, CHEPTA as a property calculator):
+    - E-100 is +24.5 % and the reactor +30.5 % from Table 3's own states, against +25.0 % and +31.0 % in the plant;
+      the pair is +7.5 %. The gap sits at stream 3, which CHEPTA finds 12.15 % vapour at 200 C and 3480 kPa.
+      Neither Table 3 nor Fig. 5 gives its phase.
+    - From the paper's states the chiller is -16,450 kW against 16,645 (1.2 % less heat removed) and E-102 is
+      -8,096 against 8,348 (3.0 % less), both within ±10 %. The plant's misses follow from the one-pressure
+      dehydration column (distillate 8.6 K warmer) and CHEPTA's EVA_1 vapour.
+  - **MEG column as the text defines it** ("withdrawn as a side stream", p.8): the compared run is **w01 (w01-r2)**
+    and no rerun is needed. Its purity is +0.19 points over the paper's, from Lab's top stream; w03 stays a
+    sensitivity run.
+  - **The 1 kmol/h purge** is a model addition: water 0.98 kmol/h, 0.09 % of the make-up; MEG 0.0002 %. No
+    no-purge closure was tried.
+- **Draft verdict after the rulings: partial.** Closed. The item that fails is the MEG purity (+0.19 points); the
+  tolerance is not loosened. The duty explanations hold if the maintainer counts w01's purity (purer than the paper's,
+  on grade) as "met".
 - No unit stopped the plant: **no new engine request.**
 
 ## Stage on chepta 0.6.4 (2026-12-08): rule A met, Table 3 baseline unit by unit, plant not closed (3 attempts)
