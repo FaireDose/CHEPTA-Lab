@@ -47,3 +47,42 @@ def plant_w(time_s=3200, solver_extra=None):
 
 RUNS = [("w01-plant-p03-nocap", plant_w,
          "whole plant, attempt 1 of 3 on abe544f: p03 (free rates, MEG side draw free) without the 195 C cap; EVA_1 at 1600 kPa, T by design spec; purge 1 kmol/h; Broyden")]
+
+# Attempt 2 (a sensitivity, not a repair: w01 closed). w01's MEG product is 0.99961 mol MEG against Table 3's 0.9977,
+# outside the draft criterion's +-0.10 points, because Lab's 5 kmol/h top product (the side-draw layout, the
+# maintainer's choice) takes the water the paper's product carries. The MEG column as drawn on Fig. 5 (MEG as the
+# distillate, run h06: 0.99743 alone) tests whether the plant then meets the purity. Everything else as w01.
+MEG_DIST = {"mode": "rigorous", "stages": 28, "feed_stage": 14, "P_kPa": 13.0, "condenser": "total",
+            "condenser_duty_kW": 21513.56,
+            "specifications": [{"kind": "component_flow", "product": "bottoms", "component": "ethylene-glycol", "flow_kmol_h": 0.4719}]}
+
+
+def plant_w2():
+    r = plant_w()
+    for b in r["input"]["flowsheet"]["blocks"]:
+        if b["id"] == "MEGCOL":
+            b["spec"] = copy.deepcopy(MEG_DIST)
+    fs = r["input"]["flowsheet"]
+    fs["streams"] = [s for s in fs["streams"] if s["id"] not in ("MEG", "MEGCOL-top")] + [st("MEG", "MEGCOL.distillate", "P101.in")]
+    return r
+
+
+RUNS.append(("w02-plant-meg-distillate", plant_w2,
+             "whole plant, attempt 2 of 3 (sensitivity): as w01 with the MEG column as drawn on Fig. 5 (MEG as distillate, h06 specs), to test the paper's purity"))
+
+# Attempt 3 (last). w02 failed at its start values: the tear lost 1.17 kmol/h of water per pass, because without the
+# MEG column's top stream about 2.3 kmol/h of water leaves in the MEG product instead of returning to the loop, so the
+# make-up guess 1132.5 left no room for the 1 kmol/h purge. The make-up start value from the water balance (Lab's
+# derivation from w01: reaction 1131.38 + MEG product about 2.27 + purge 0.98 = 1134.6 kmol/h); nothing else changed.
+
+
+def plant_w3():
+    r = plant_w2()
+    for d in r["input"]["flowsheet"]["designSpecs"]:
+        if d["id"] == "DS-makeup":
+            d["vary"]["guess"] = 1134.6
+    return r
+
+
+RUNS.append(("w03-plant-meg-distillate-makeup-guess", plant_w3,
+             "whole plant, attempt 3 of 3 (last; sensitivity): w02 with the make-up start value 1134.6 kmol/h from the water balance"))

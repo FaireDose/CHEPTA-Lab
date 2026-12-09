@@ -5,6 +5,8 @@ coordinator decides). Public: no held-out material. Engine: chepta 0.6.4, branch
 earlier component request ([CHEPTA_COMPONENT_REQUEST.md](CHEPTA_COMPONENT_REQUEST.md), item 1: triethylene glycol)
 is met by 0.6.4 ([RULE_A.md](RULE_A.md)).
 
+**Status on CHEPTA main abe544f (2026-12-09, Lab Turn 3):** R1, R2 and R3 are fixed there. Lab reran the three reduced files unchanged and each agrees with CHEPTA's coordinator's expected answer (runs q01-q04 in [chepta-abe544f/results/](chepta-abe544f/results/); [COMPARISON.md](COMPARISON.md), abe544f section). The text below is kept as written.
+
 ## R1. A bubble-point feed (or a P + VF flash) at high pressure is refused when a heavy component is listed
 
 | | |

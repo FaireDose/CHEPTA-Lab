@@ -1,11 +1,31 @@
 # Ethylene glycol (Shehata et al. 2024, direct hydration): Table 3 baseline; 75 % water removal as a sensitivity
 
-**Disposition (Turn 1, 2026-12-08): Table 3 baseline reproduced unit by unit on chepta 0.6.4; plant not closed; the
-plant close depends on engine work** (requests R2 and R3 below). A justified stop, not a reproduced plant. Pull request
-[#46](https://github.com/FaireDose/CHEPTA-Lab/pull/46) (draft, stacked on #43, branch-pinned 0.6.4) awaits its AI
-review and the person's spot check. The 49 runs made before the rule-A stop (TEG as local user data) stay quarantined
-and void. The case record owns the
-result: [cases/ethylene-glycol-shehata-2024/](../../cases/ethylene-glycol-shehata-2024/README.md).
+**Disposition (Turn 3, 2026-12-09): plant closed on CHEPTA main `abe544f` (built from source, reports 0.6.4); draft
+verdict against the draft pass criteria: partial.** Draft, by an AI worker session; no person has checked it. Turn 1
+(chepta 0.6.4): Table 3 baseline reproduced unit by unit, plant not closed (kept below). The 49 runs made before the
+rule-A stop stay quarantined and void. The case record owns the result:
+[cases/ethylene-glycol-shehata-2024/](../../cases/ethylene-glycol-shehata-2024/README.md).
+
+## Turn 3 outcome (CHEPTA main abe544f, 2026-12-09)
+
+The engine fixed Lab's requests R1-R3; proposal 0033 (accepted 2026-12-09) lets ethylene oxide sit, dilute, above its
+critical temperature in the Wilson liquid, so **the 195 C cap is lifted**.
+
+- **R1-R3 reduced requests:** all three agree with CHEPTA's coordinator (R1 422.686 K; R2 VF 0.104, x_EO 0.0452, 0033
+  warning; R3 31 s, side draw 1,113.02 kmol/h). Saved runs a03 and a05 now solve (x_EO 0.0446, 0.0155).
+- **Units at the paper's temperatures:** E-100 55.6 MW (+25 % against 44.46 MW), reactor -42.9 MW (+30.5 % against
+  -32.9 MW), their sum +9.3 %: CHEPTA puts 12 % of the EO-rich reactor feed in the vapour, whose heat moves from the
+  reactor to E-100 (Lab's diagnosis; a liquid feed at 200 C is outside 0033's bound). The three effects at the paper's
+  pressures: **18,100 kW against 17,757 kW (+1.9 %)**, EVA_1 at 199.6 C (paper 202.8 C).
+- **Plant closed** at the first attempt (w01, 54 s): MEG 1,111.5 kmol/h (-0.13 %), water removed -0.36 %, WATER REC
+  +0.04 %, column reboilers within 0.6 %. With the MEG column as drawn on Fig. 5 (MEG at the top; w03, after one
+  failure on Lab's start value) MEG purity 0.9977 matches the paper's.
+- **Draft verdict: partial.** Outside the draft tolerances: E-100 (+25 %), the reactor (+31 %), the chiller E-101
+  (+14 %; WATER REC is 8 % vapour in CHEPTA), E-102 (-10.4 %), and in the side-draw layout the MEG purity (+0.19
+  points: the 5 kmol/h top stream removes the water the paper's product carries; the product meets the polyester-grade
+  water limit).
+- **For the maintainer:** which MEG layout is compared (side draw, your choice, or Fig. 5's distillate); whether E-100
+  and the reactor duty are compared as a pair; the chiller's vapour inlet. No new engine request.
 
 ## The plant in ordinary words
 
@@ -27,7 +47,7 @@ dehydration tower is combined (WATER REC), chilled, pumped and recycled to the r
 - Earlier decisions (2026-12-01): units the paper runs at 199–203 C run at 195 C (below ethylene oxide's critical
   temperature in CHEPTA), recorded as an adjustment; Wilson for the whole plant.
 
-## Turn 1 outcome
+## Turn 1 outcome (chepta 0.6.4, 2026-12-08)
 
 **Rule A is met.** TEG is released in 0.6.4 (ChemSep records; vapour pressure 265.95–731.02 K, covering every unit).
 Every pair exists with Wilson: five fitted or databank sets (water with MEG, DEG and TEG, the last with CHEPTA's

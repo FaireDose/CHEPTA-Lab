@@ -1,6 +1,6 @@
-# Comparison with Table 3 and Table 8: Table 3 baseline, unit by unit, chepta 0.6.4
+# Comparison with Table 3 and Table 8: CHEPTA main abe544f (plant closed) and chepta 0.6.4 (unit by unit)
 
-Written 2026-12-08 by an AI worker session (Claude Opus 5.5). Every run: **chepta 0.6.4, branch-pinned (stacked on
+The 0.6.4 sections (Lab Turn 1): written 2026-12-08 by an AI worker session (Claude Opus 5.5). Every run there: **chepta 0.6.4, branch-pinned (stacked on
 PR #43)**, Wilson for the whole plant, ideal-gas vapour. Draft; no person has checked it.
 
 Paper numbers: Table 3 (p.10) streams as transcribed in [streams.json](streams.json) (kmol/h x mole fraction,
@@ -14,7 +14,187 @@ agreement is two models agreeing.
 Tolerances declared before the runs (record.json, approved 2026-11-27): MEG purity +-0.001, flows +-1 %, duties
 reported.
 
-## Summary
+## CHEPTA main abe544f (Lab Turn 3, 2026-12-09): plant closed; draft verdict partial
+
+Written 2026-12-09 by an AI worker session (Claude Opus 5.5). **Engine: CHEPTA main
+`abe544f566db0688fee503c587bfe22116044b91`, built from source (the library reports "0.6.4"; not an npm release)**,
+recorded in every row of [chepta-abe544f/results/runs.json](chepta-abe544f/results/runs.json) (`engine`,
+`engine_commit`). Wilson for the whole plant, as before. The 195 C cap is lifted (proposal 0033, accepted 2026-12-09:
+a supercritical component in an activity-model liquid up to 1.2 Tc and 0.05 summed mole fraction). Draft: no person
+has checked it; no human review is recorded. The 0.6.4 sections below are kept unchanged.
+
+### Reduced requests R1-R3 on abe544f (runs q01-q04): all agree with CHEPTA's coordinator
+
+| Request | Expected (CHEPTA's coordinator) | abe544f (Lab) | Agreement |
+|---|---|---|---|
+| R1 `r1-eo-teg-bubble` | ok, 422.686 K | ok, 422.6863 K (q01); the EO-only control gives the same, 422.6863 K (q02) | yes |
+| R2 `r2-eo-water-200C` | ok, VF 0.104, liquid x_EO 0.0452, 0033 warning | ok, VF 0.10398, liquid x_EO 0.04524, the 0033 warning (implied Henry constant about 52.1 MPa) (q03) | yes |
+| R3 `r3-side-draw-free-in-loop` | ok in about 24-32 s; side 1,113.02, EG in bottoms 0.4719, bottoms 20.09 kmol/h | ok in 30.9 s; side 1,113.020, EG in bottoms 0.4719, bottoms 20.093 kmol/h (q04) | yes |
+
+The request files are those in [chepta-0.6.4/reduced/](chepta-0.6.4/reduced/), unchanged.
+
+### Saved runs a01-a06 rerun without the cap (steps_a of 0.6.4, unchanged)
+
+All six are `ok` (on 0.6.4 a01, a03 and a05 were refused). a03 (E-100 to 200 C): liquid x_EO 0.0446, 0033 warning,
+duty 55,561 kW. a05 (reactor at 199 C on a 195 C inlet): liquid x_EO 0.0155, 0033 warning, duty -39,251 kW. a01 (the
+fresh EO as P 3534 kPa + VF 0): 149.54 C, so the R1 work-around (149.5 C given) is no longer needed, though kept in the
+plant for comparability.
+
+### Units the cap changed, at the paper's temperatures (runs a03, u01-u06)
+
+| Unit | Run | Setting (paper) | CHEPTA | Paper | Deviation |
+|---|---|---|---|---|---|
+| E-100 | a03 | 41.12 to 200 C, 3450 kPa (Fig. 5) | 55,561 kW; outlet VF 0.124 (856 kmol/h EO, 650 water in the vapour) | 44,462.57 kW (Table 8) | +25.0 % |
+| Reactor | u01 | stream 3 at 200 C, outlet 199 C, 3480 kPa | -42,947 kW; stream 4 equal to Table 3 by construction (largest -0.25 kmol/h water) | Q-100 -32,917.29 kW | +30.5 % more heat removed |
+| E-100 + reactor | a03 + u01 | | 12,614 kW net | 11,545.28 kW net | +9.3 % |
+| EVA_1 alone | u02 | 202.8 C, 1600 kPa on stream 4 at 199 C | 1571 kmol/h vapour, 15,781 kW | 810 kmol/h (by difference), Q1 8,879.99 kW | vapour +94 % |
+| EVA_1 alone | u03 | 1600 kPa, VF 810/11000 (refused on 0.6.4, R1) | 199.63 C, 7,385 kW | 202.8 C | -3.17 K |
+| Three effects | u04 | paper pressures 1600 / 804.5 / 400 kPa, each T by a design spec on its vapour | 199.63 / 174.40 / 148.70 C; streams 5, 6, 1 within 0.9 kmol/h; water removed 2,875 kmol/h | 202.8 / 175 / 150 C; 2,885 kmol/h | -3.17 / -0.60 / -1.30 K; -0.35 % |
+| Three effects, duties | u04 | | 7,385 + 5,425 + 5,290 = **18,100 kW** | 8,879.99 + 3,839.25 + 5,037.75 = 17,757 kW | **+1.9 %** (0.6.4 at the cap: +8.9 %) |
+| Vapour coolers | u04 | Fig. 5 outlet T | E-102 7,481 / E-104 12,887 / E-103 11,849 kW | 8,348.11 / 12,793.01 / 11,709.60 kW | -10.4 / +0.7 / +1.2 % |
+
+**Kept from 0.6.4, unchanged:** the dehydration tower and the MEG column were run on Table 3's own inlets (streams 1
+and MEG Column FEED), which the cap did not touch. Their 0.6.4 requests replayed on abe544f give identical results
+(v01 = g02: distillate 6801.21 kmol/h, reboiler 94,771.83 kW; v02 = h07: side draw 1107.99 kmol/h, reboiler
+21,016.64 kW). The 0.6.4 unit-by-unit tables below still hold for them.
+
+**Why E-100 is +25 % and the reactor +31 % (Lab's diagnosis).** CHEPTA puts 12.4 % of stream 3 in the vapour at 200 C
+and 3450 kPa (1,505 kmol/h, 57 % of it EO): the heat to make that vapour is about 15.7 MW (Lab's estimate from the
+phase enthalpies of run a03, vapour flow x (h_V - h_L)). E-100 pays it and the reactor gets it back when the vapour
+dissolves and reacts. Without it E-100 would be about 39.9 MW (-10.3 %) and the reactor about -27.6 MW (-16 %). The
+sum E-100 + reactor is within 9.3 % of the paper's. The paper's stream 3 is a liquid reactor feed (its reactor's vapour
+outlet 10 is 0 kmol/h). The direct test, a liquid stream 3 at 200 C (8000 kPa, u05), is refused by proposal 0033's
+bound: the liquid would hold 0.109 EO, above 0.05. The slope below the cap agrees: 190, 195, 200 C give 48,073,
+51,838, 55,561 kW with VF 0.077, 0.100, 0.124 (u06, a02, a03); the vapour, not the sensible heat, carries most of the
+rise. On 0.6.4 (195 C) the same mechanism gave +16.6 % and +23 %; the 5 K to 200 C add 3.7 MW to E-100, 3.0 MW of it
+vapour heat.
+
+### Whole plant on abe544f (runs w01-w03): closed
+
+| Attempt | Changes | Outcome (CHEPTA code) | Time (CHEPTA / wall) | Where and why |
+|---|---|---|---|---|
+| w01 | 0.6.4's p03 (free product rates; MEG column side draw free, distillate 5 kmol/h, condenser 21,513.56 kW, MEG 0.4719 kmol/h in bottoms; tower by reflux 0.3304 + water 0.0020 in bottoms), no cap: E-100 200 C, reactor 199 C, EVA_1 at 1600 kPa with its T by the design spec; purge 1 kmol/h kept; Broyden | **ok** (exit 0) | 54.3 s / 54.6 s | tear 11 residual 3.4e-12 (tolerance 1e-8); four design specs met; material balance 3.3e-8 kmol/h (limit 0.229) |
+| w02 | sensitivity: as w01 with the MEG column as drawn on Fig. 5 (MEG as distillate, h06 specifications), to test the paper's purity | NO_CONVERGENCE (exit 5) | 23.3 s / 23.7 s | at the design specs' start values the loop lost 1.17 kmol/h water per pass: without the top stream about 2.3 kmol/h water leaves in the MEG product, and the make-up start 1132.5 kmol/h left the 1 kmol/h purge no room. Lab's start value, not an engine fault |
+| w03 | w02 with the make-up start 1134.6 kmol/h (water balance from w01: reaction 1131.38 + MEG product 2.27 + purge 0.98) | **ok** (exit 0) | 48.6 s / 48.9 s | tear residual 8.8e-13; design specs met; balance 8.7e-9 kmol/h |
+
+Time limit for every plant run: `--time-ms 3300000` and the flowsheet's `timeLimit_s` 3200, as in the saved runs.
+**No unit stopped the plant, so no engine request is written.** The 1 kmol/h purge is a model addition (the loop's
+water needs an exit that follows its inventory: with 11 fixed at 9870 kmol/h and no purge the make-up would have to
+match consumption exactly and the inventory would be undetermined); it carries 0.98 kmol/h water and 0.02 EO.
+
+CHEPTA's warnings on w01 and w03 (listed as the criteria ask): the proposal 0033 warning on streams 3, 4, 5 and 7 (EO
+above 468.92 K; liquid x_EO up to 0.0454 in stream 3, close to the 0.05 bound); five Wilson pairs estimated by Modified
+UNIFAC 2.0 (EO + MEG, EO + DEG, EO + TEG, MEG + TEG, DEG + TEG); extrapolations of EO's liquid heat capacity (up to
+56.17 K above 416.98 K), heat of vaporization (up to 21.02 K above 445.47 K) and vapour pressure (4.23 K above 468.92
+K), and MEG's vapour pressure 16.08 K below its range (in the chilled water loop); Wilson above 10 bar (method
+warning); the mixer MIX101 at 15 kPa above its 13 kPa inlet (the MEG column's top; a pump needed in a real plant).
+
+### Against the draft pass criteria (reports/lab-turn3/PASS_CRITERIA.md, PR #48, draft)
+
+w01 is the maintainer's layout (MEG as a side draw with a 5 kmol/h top stream, README); w03 is Fig. 5 as drawn (MEG as
+distillate). Tables printed by [chepta-abe544f/plant_criteria.py](chepta-abe544f/plant_criteria.py). Default
+tolerances of the draft; temperatures at ±3 K are listed for information (the ethylene glycol row names flows,
+purity and duties).
+
+**w01-plant-p03-nocap**: outcome ok, CHEPTA run 54.3 s; tear residual 3.4e-12 (tolerance 1e-08); design specs met: True; material balance 3.3e-08 kmol/h (limit 0.229)
+
+| Quantity | CHEPTA | Paper | Deviation | Tolerance | Verdict | Paper locator / note |
+|---|---|---|---|---|---|---|
+| MEG product flow, kmol/h | 1,111.5450 | 1,113.0000 | -0.13 % | ±2 % | within | Table 3 MEG |
+| MEG product purity, mol fraction MEG | 0.9996 | 0.9977 | +0.191 points | ±0.1 points | **outside** | Table 3 MEG 0.9977 |
+| Water removed by the three effects, kmol/h | 2,874.5393 | 2,885.0000 | -0.36 % | ±5 % | within | Table 3 by difference (STREAM_AUDIT.md) |
+| WATER REC, kmol/h | 9,871.0000 | 9,867.0000 | +0.04 % | ±5 % | within | Table 3 WATER REC |
+| Dehydration distillate, kmol/h | 6,801.0000 | 6,802.0000 | -0.01 % | ±5 % | within | Table 3 by difference |
+| Evaporators Q1+Q2+Q3, kW | 18,090.8750 | 17,757.0000 | +1.88 % | ±10 % | within | Table 8: 8879.99 + 3839.25 + 5037.75 |
+| E-100 feed heater, kW | 55,592.2572 | 44,462.5700 | +25.03 % | ±10 % | **outside** | Table 8 Feed Heater Duty |
+| Reactor Q-100, kW (heat removed) | 43,120.8791 | 32,917.2900 | +31.00 % | ±10 % | **outside** | Table 8 Q-100 -32917.29 |
+| Dehydration condenser, kW | 107,020.4545 | 107,392.7500 | -0.35 % | ±10 % | within | Table 8 DEH CON Q (reflux 0.3304 derived from it, g02) |
+| Dehydration reboiler, kW | 94,523.9889 | 94,108.2400 | +0.44 % | ±10 % | within | Table 8 DEH REQ Q |
+| MEG column reboiler, kW | 20,990.0284 | 20,870.4700 | +0.57 % | ±10 % | within | Table 8 MEG Q (condenser imposed) |
+| E-101 chiller Q-104, kW | 18,953.9089 | 16,645.2700 | +13.87 % | ±10 % | **outside** | Table 8 Q-104 |
+| P-100 Q-105, kW | 237.9100 | 231.2700 | +2.87 % | ±10 % | within | Table 8 Q-105 |
+| P-101 Q-101, kW | 47.1436 | 47.1300 | +0.03 % | ±10 % | within | Table 8 Q-101 |
+| E-102 First Effect cooler, kW | 7,479.9149 | 8,348.1100 | -10.40 % | ±10 % | **outside** | Table 8 First Effect |
+| E-104 Second Effect cooler, kW | 12,885.9038 | 12,793.0100 | +0.73 % | ±10 % | within | Table 8 Second Effect |
+| E-103 Third Effect cooler, kW | 11,849.3932 | 11,709.6000 | +1.19 % | ±10 % | within | Table 8 Third Effect |
+| EVA_1 / stream 5 T, C | 199.6627 | 202.8000 | -3.14 K | ±3 K | **outside** | Fig. 5 |
+| EVA_2 / stream 6 T, C | 174.4362 | 175.0000 | -0.56 K | ±3 K | within | Fig. 5 |
+| EVA_3 / stream 1 T, C | 148.7485 | 150.0000 | -1.25 K | ±3 K | within | Table 3 |
+| WATER REC T, C | 49.5554 | 48.1700 | +1.39 K | ±3 K | within | Table 3 |
+| MEG Column FEED T, C | 149.3957 | 149.0000 | +0.40 K | ±3 K | within | Table 3 (20 kPa) |
+| MEG product T, C | 139.0054 | 136.7000 | +2.31 K | ±3 K | within | Table 3 (12.5 kPa; ours 13 kPa) |
+| Heavy product T, C | 187.8455 | 190.0000 | -2.15 K | ±3 K | within | Table 3 (13 kPa) |
+
+Heavy product (proposed not physical as printed, compared by balance): 19.96 kmol/h, MEG 0.4719, DEG 10.69, TEG 8.80 kmol/h; DEG + TEG made in the reactor 19.80 kmol/h (Table 3: 20.43 kmol/h printed; DEG + TEG fed to the column 19.94).
+MEG product: 0.127 kmol/h water, 0.309 DEG; MEG 99.949 wt % (Lab's conversion, molar masses rounded).
+
+**w03-plant-meg-distillate-makeup-guess**: outcome ok, CHEPTA run 48.6 s; tear residual 8.8e-13 (tolerance 1e-08); design specs met: True; material balance 8.7e-09 kmol/h (limit 0.229)
+
+| Quantity | CHEPTA | Paper | Deviation | Tolerance | Verdict | Paper locator / note |
+|---|---|---|---|---|---|---|
+| MEG product flow, kmol/h | 1,113.6338 | 1,113.0000 | +0.06 % | ±2 % | within | Table 3 MEG |
+| MEG product purity, mol fraction MEG | 0.9977 | 0.9977 | +0.003 points | ±0.1 points | within | Table 3 MEG 0.9977 |
+| Water removed by the three effects, kmol/h | 2,874.6107 | 2,885.0000 | -0.36 % | ±5 % | within | Table 3 by difference (STREAM_AUDIT.md) |
+| WATER REC, kmol/h | 9,871.0000 | 9,867.0000 | +0.04 % | ±5 % | within | Table 3 WATER REC |
+| Dehydration distillate, kmol/h | 6,806.0000 | 6,802.0000 | +0.06 % | ±5 % | within | Table 3 by difference |
+| Evaporators Q1+Q2+Q3, kW | 18,089.1540 | 17,757.0000 | +1.87 % | ±10 % | within | Table 8: 8879.99 + 3839.25 + 5037.75 |
+| E-100 feed heater, kW | 55,591.0743 | 44,462.5700 | +25.03 % | ±10 % | **outside** | Table 8 Feed Heater Duty |
+| Reactor Q-100, kW (heat removed) | 43,126.9184 | 32,917.2900 | +31.02 % | ±10 % | **outside** | Table 8 Q-100 -32917.29 |
+| Dehydration condenser, kW | 107,099.0102 | 107,392.7500 | -0.27 % | ±10 % | within | Table 8 DEH CON Q (reflux 0.3304 derived from it, g02) |
+| Dehydration reboiler, kW | 94,595.8832 | 94,108.2400 | +0.52 % | ±10 % | within | Table 8 DEH REQ Q |
+| MEG column reboiler, kW | 20,944.4460 | 20,870.4700 | +0.35 % | ±10 % | within | Table 8 MEG Q (condenser imposed) |
+| E-101 chiller Q-104, kW | 18,946.9633 | 16,645.2700 | +13.83 % | ±10 % | **outside** | Table 8 Q-104 |
+| P-100 Q-105, kW | 237.7698 | 231.2700 | +2.81 % | ±10 % | within | Table 8 Q-105 |
+| P-101 Q-101, kW | 47.1284 | 47.1300 | -0.00 % | ±10 % | within | Table 8 Q-101 |
+| E-102 First Effect cooler, kW | 7,479.5464 | 8,348.1100 | -10.40 % | ±10 % | **outside** | Table 8 First Effect |
+| E-104 Second Effect cooler, kW | 12,885.5430 | 12,793.0100 | +0.72 % | ±10 % | within | Table 8 Second Effect |
+| E-103 Third Effect cooler, kW | 11,849.0895 | 11,709.6000 | +1.19 % | ±10 % | within | Table 8 Third Effect |
+| EVA_1 / stream 5 T, C | 199.6469 | 202.8000 | -3.15 K | ±3 K | **outside** | Fig. 5 |
+| EVA_2 / stream 6 T, C | 174.4202 | 175.0000 | -0.58 K | ±3 K | within | Fig. 5 |
+| EVA_3 / stream 1 T, C | 148.7319 | 150.0000 | -1.27 K | ±3 K | within | Table 3 |
+| WATER REC T, C | 49.5479 | 48.1700 | +1.38 K | ±3 K | within | Table 3 |
+| MEG Column FEED T, C | 149.3971 | 149.0000 | +0.40 K | ±3 K | within | Table 3 (20 kPa) |
+| MEG product T, C | 137.9502 | 136.7000 | +1.25 K | ±3 K | within | Table 3 (12.5 kPa; ours 13 kPa) |
+| Heavy product T, C | 187.8239 | 190.0000 | -2.18 K | ±3 K | within | Table 3 (13 kPa) |
+
+Heavy product (proposed not physical as printed, compared by balance): 20.01 kmol/h, MEG 0.4719, DEG 10.74, TEG 8.80 kmol/h; DEG + TEG made in the reactor 19.80 kmol/h (Table 3: 20.43 kmol/h printed; DEG + TEG fed to the column 19.94).
+MEG product: 2.267 kmol/h water, 0.258 DEG; MEG 99.901 wt % (Lab's conversion, molar masses rounded).
+
+**Imposed, not compared** (criterion item 3): reactor conversions (Table 3 extents); each effect's vapour flow (810,
+1203, 1052 kmol/h, by difference) through design specs; the tower's reflux 0.3304, taken from run g02 at the paper's
+condenser duty, so the tower's condenser (-0.35 %) is effectively imposed and its reboiler (+0.44 %) is the predicted
+check; the MEG column's condenser duty 21,513.56 kW and MEG 0.4719 kmol/h in its bottoms; w01's 5 kmol/h top stream;
+the 1 kmol/h purge; 11 at 9870 kmol/h; E-100 200 C, reactor 199 C, the effects' pressures, the coolers' outlet T.
+
+**The proposed "not physical" heavy product:** compared by balance. w01 gives 19.96 kmol/h (MEG 0.4719, DEG 10.69,
+TEG 8.80); the reactor makes 19.80 kmol/h DEG + TEG (Table 3 extents), 0.31 kmol/h DEG leaves in the MEG. The printed
+20.43 kmol/h with 0.472 MEG cannot be met with 19.94 kmol/h of DEG + TEG fed; nothing new changes that reading.
+
+**Duties outside ±10 % and why (Lab's reading):**
+- **E-100 +25.0 %, reactor Q-100 +31.0 %:** the EO-rich vapour CHEPTA forms in stream 3 (above). Their sum is +8.0 %
+  (w01: 12,471 vs 11,545 kW). A pairwise comparison would need the maintainer's ruling.
+- **E-101 chiller +13.9 %:** WATER REC leaves the adiabatic mixer at 15 kPa 8.2 % vapour in CHEPTA (808 kmol/h:
+  648 water, 160 EO); condensing it is about 9.7 MW of the chiller's 18.95 MW (Lab's estimate, as above). The paper
+  prints WATER REC at 48.17 C, not its phase. The recycled EO itself agrees (stream 11: 170.7 vs 170.8 kmol/h, Table 3).
+- **E-102 -10.4 % (just outside):** CHEPTA's vapour 7 carries more EO and less water than the paper's (114.6 / 689.6
+  kmol/h against 79.8 / 726.3 by difference from Table 3 streams 4 and 5), and 133.5 kmol/h stays uncondensed at
+  156.5 C (85 of it EO). The faster EO stripping is the same as on 0.6.4.
+- Per-effect duties (Q1 -16.7 %, Q2 +41 %, Q3 +4.8 %) are not compared one by one: the criterion is their sum
+  (+1.9 %).
+
+**Draft verdict: partial.** Item 1 (closed) holds for w01 and w03. **Item 2 fails** on the E-100 and reactor duties
+(and E-101; E-102 by 0.4 points), and, for w01 only, on the MEG purity: 0.99961 against 0.9977 (+0.19 points),
+because the 5 kmol/h top stream takes the water the paper's product carries (w01: 0.127 kmol/h water in the MEG,
+99.949 wt % MEG, meeting the polyester-grade water limit; w03: 2.27 kmol/h, 99.901 wt %, purity +0.003 points).
+EVA_1 is 3.1 K below 202.8 C (informational ±3 K). Items 3 and 4 hold once the adjustment table (README) is read with
+this section. What would change the verdict is a maintainer's ruling, not more tuning: (a) which MEG layout is
+compared (side draw, the maintainer's choice, or Fig. 5's distillate); (b) whether E-100 and Q-100 are compared as a
+pair, given the stream 3 vapour that proposal 0033's bound does not let Lab remove at 200 C; (c) the chiller's vapour
+inlet.
+
+## Chepta 0.6.4 (Lab Turn 1, 2026-12-08): unit by unit, plant not closed
+
+### Summary
 
 | Unit | Inlet | Imposed | Reproduces Table 3? | Largest deviations | Duty: CHEPTA vs Table 8 |
 |---|---|---|---|---|---|
@@ -26,7 +206,7 @@ reported.
 | MEG column, MEG as distillate | MEG Column FEED (water 0.0023) (h06) | condenser 21,513.56 kW, MEG 0.472 kmol/h in heavy | **yes**: MEG product 1112.96 vs 1113 kmol/h | heavy 187.96 vs 190 C; DEG 0.25 kmol/h in MEG | **reboiler 20,961 vs 20,870 kW (+0.4 %)** |
 | MEG column, MEG as side draw (the maintainer's choice) | same (h07) | condenser 21,513.56 kW, distillate 5 kmol/h, MEG 0.472 in heavy | **yes within 1 %**: MEG product 1107.99 vs 1113 kmol/h (-0.45 %) | water to the 5 kmol/h top; product 0.0039 wt % water | **reboiler 21,017 vs 20,870 kW (+0.7 %)** |
 
-## Feed heater and reactor (runs a02, a04; refusals a03, a05)
+### Feed heater and reactor (runs a02, a04; refusals a03, a05)
 
 - E-100 from stream 22 (41.12 C, 3450 kPa; Fig. 5) to 195 C: **51,838 kW predicted**. Table 8 prints 44,462.57 kW
   (to 200 C), the text 4.446 MW (p.8). CHEPTA's value is ten times the text's and 16.6 % above Table 8: it
@@ -38,7 +218,7 @@ reported.
   10 (0 kmol/h). Duty -40,528 kW predicted (heats of reaction from CHEPTA's formation enthalpies) vs Q-100
   -32,917.29 kW: the inlet's 9.7 % vapour condenses in the reactor at 195 C. At 199 C refused (run a05).
 
-## The three effects (runs b01-b06, c01-c04, d01-d02, e01-e04)
+### The three effects (runs b01-b06, c01-c04, d01-d02, e01-e04)
 
 At the paper's settings, CHEPTA vaporizes far more than Table 3: EVA_2 at 175 C, 804.5 kPa on stream 5: 2112 vs
 1203 kmol/h (b03); EVA_3 at 150 C, 400 kPa on stream 6: 2576 vs 1052 kmol/h (b05). EVA_1 at the cap 195 C and
@@ -72,7 +252,7 @@ Individual effect duties differ more than their sum: CHEPTA's EVA_1 is 7.8 K coo
 enters there and more in EVA_2. The +8.9 % on the sum includes the reactor outlet at 195 instead of 199 C (about
 1 MW more heat needed downstream, Lab's estimate from the stream's heat capacity) and the faster EO stripping.
 
-## Dehydration tower (runs f01, f02, g01, g02)
+### Dehydration tower (runs f01, f02, g01, g02)
 
 Specified by the separation (bottoms 1133 kmol/h, water 0.0023 mol; the maintainer's reading of Table 3), 17
 equilibrium stages, one pressure:
@@ -91,7 +271,7 @@ paper's condenser duty (g02) the **reboiler is 94,772 kW vs 94,108 kW (+0.7 %)**
 0.0020. CHEPTA's energy balance agrees with the paper's; the paper's column runs at about 13 times the reflux its
 bottoms purity needs (Lab's derivation from g01 and g02).
 
-## MEG column (runs h01-h07)
+### MEG column (runs h01-h07)
 
 - h01 and h04 (MEG as distillate, heavy product 20.43 kmol/h with 0.472 kmol/h MEG): **refused / out of time**:
   the best reached 0.489 kmol/h MEG even at reflux 115-176. **The target is infeasible by mass balance**: the feed's
@@ -117,7 +297,7 @@ Product grade (rule D; MEGlobal polyester grade: at least 99.9 wt % MEG, at most
 README): the side draw meets it (water 0.004, DEG 0.045 wt %); the distillate layout and the paper's own product
 (0.067-0.068 wt % water) do not. The side draw is what makes the water limit; DEG (0.045 wt %) is close to its limit.
 
-## Whole plant (runs p01-p03): not closed
+### Whole plant (runs p01-p03): not closed
 
 | Attempt | Changes | Outcome (CHEPTA code) | Time | Where and why |
 |---|---|---|---|---|
@@ -137,7 +317,7 @@ on 0.6.4; R3 and the reformulation recorded.**
 The tear stream changed by 2.8e-3 and 3.4e-4 (relative) on the first passes of p01 and p02, so the loop itself was
 contracting; each failure was a column's. No plant number is reported as a result. That formulation was run as p04 (above) and failed in the MEG column.
 
-## What is imposed and what is predicted
+### What is imposed and what is predicted
 
 | Quantity | Imposed (from the paper) | Predicted by CHEPTA |
 |---|---|---|
