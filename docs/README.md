@@ -27,7 +27,7 @@ engine revision and any dated correction beside the result, and links the raw ru
 | Build a paper case (sources, transcription, comparisons, pre-run specification) | [building-cases skill](../.claude/skills/building-cases/SKILL.md) |
 | Run a unit or plant in CHEPTA (models, recycles, "before you run") | [solving-simulations skill](../.claude/skills/solving-simulations/SKILL.md) |
 | Choose a route, a separation, a grade or equipment | [process-design skill](../.claude/skills/process-design/SKILL.md) |
-| Tuning has stopped teaching | Turn 1: [the interim worker instruction](HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction). Turn 3: CHEPTA's `developing-process-options` skill at the commit the maintainer supplies (planned) |
+| Tuning has stopped teaching | CHEPTA's shared skill [developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md) (CHEPTA main `abe544f`, linked in Turn 3) |
 
 ## Cases and their evidence
 
