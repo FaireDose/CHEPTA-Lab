@@ -45,6 +45,13 @@ queue only; change it only when a decision changes them (rule 5).
    and once more only if blocked. No polling, no scheduled check-ins.
 7. **Cheap checks.** Read files in parts; run `python scripts/validate_catalog.py`,
    `python scripts/dataset_pipeline.py validate` and `python -m unittest discover -s tests` once before pushing.
+8. **The coordinator is the meta level only** (the maintainer, 2026-12-09): project manager and brain. It plans,
+   dispatches, reviews, decides what to ask the maintainer, and keeps the records: docs, criteria, dispositions and
+   handoffs. **It never runs a simulation itself.** No CHEPTA run, no flowsheet or case build, no engine probe, no
+   screen or sensitivity study, not even a quick or reduced one. All such work goes to a worker (rules 1, 2 and 4),
+   private work included: a private case goes to a worker told to keep it out of git. To review, the coordinator
+   reads a worker's saved outputs and may run the repo's cheap checks (rule 7) and a read-only summary of a saved
+   result. If no worker slot is free, the coordinator waits or asks the maintainer; it does not do the run itself.
 
 ## Working with CHEPTA
 
