@@ -180,5 +180,6 @@ Result, limit, runs) lives once, in the knowledge base; follow the links. All ar
 7. **Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted.** Rule:
    `methanol-co2-campos-2022.lesson-fair-speed-comparison` (PR #43 replay).
 
-When the same failure recurs or another adjustment is unlikely to teach anything, use the interim worker instruction
-in [HANDOVER.md](HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction).
+When the same failure recurs or another adjustment is unlikely to teach anything, use CHEPTA's shared skill
+[developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md)
+(linked in Turn 3; see [HANDOVER.md](HANDOVER.md#when-tuning-stops-teaching)).

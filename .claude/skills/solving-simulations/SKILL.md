@@ -29,8 +29,8 @@ decision and brief: [docs/plants/](../../../docs/plants/); the current turn, pin
 - Check simple alternatives on fixed feeds before reconnecting a recycle.
 - Label the engine: a run on a version not yet pinned on main is "branch-pinned".
 - When the same failure recurs or another adjustment is unlikely to teach anything, stop tuning and follow
-  [the interim worker instruction](../../../docs/HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction)
-  (until CHEPTA's shared `developing-process-options` skill is linked in Turn 3).
+  CHEPTA's shared skill [developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md)
+  (at CHEPTA main `abe544f`, linked in Turn 3).
 
 **The principle (the maintainer).** The paper's settings belong to the paper's thermodynamics:
 - Match purities, recoveries and the balances. The plant must converge, even with small deviations from the paper.

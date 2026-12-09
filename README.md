@@ -34,7 +34,7 @@ flowchart TD
 | Building cases | [.claude/skills/building-cases/SKILL.md](.claude/skills/building-cases/SKILL.md) |
 | Solving simulations | [.claude/skills/solving-simulations/SKILL.md](.claude/skills/solving-simulations/SKILL.md) |
 | Process design | [.claude/skills/process-design/SKILL.md](.claude/skills/process-design/SKILL.md) |
-| Shared options skill when tuning stalls | Turn 1 (interim): [the short worker instruction in HANDOVER](docs/HANDOVER.md#when-tuning-stops-teaching-interim-worker-instruction). Planned: CHEPTA's `ai/skills/developing-process-options/SKILL.md`, linked at the commit the maintainer supplies in Turn 3 |
+| Shared options skill when tuning stalls | CHEPTA's [developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md), at CHEPTA main `abe544f` (linked in Turn 3) |
 | Plant decisions and case briefs | [Start here: plant decisions](docs/README.md#start-here--plant-decisions), one brief per plant in [docs/plants/](docs/plants/) |
 | Case records | [cases/README.md](cases/README.md), then `cases/<case>/` (tables, comparison, adjustments, saved runs) and its review in [dataset/reviews/](dataset/reviews/) |
 | General lessons from all simulations | [Rules in plain words](dataset/index/rules-readable.md) (topic pages), [lessons across the plants by topic](dataset/index/lessons-by-topic.md), [problem index](dataset/index/problems.md) for lookup by symptom; structured evidence in [dataset/records/](dataset/records/) |
