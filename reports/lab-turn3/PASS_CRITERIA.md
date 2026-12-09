@@ -1,8 +1,10 @@
 # Pass criteria for the four plants (DRAFT for review)
 
 **Status: draft.** Written by the Lab coordinator (an AI session) on 2026-12-09, as the first item of Lab Turn 3
-(CHEPTA decision 2026-12-09-01, section 6). Next steps:
-1. CHEPTA's coordinator reviews the engine items: method, pin and solver states.
+(CHEPTA decision 2026-12-09-01, section 6). Steps:
+1. CHEPTA's coordinator reviews the engine items: method, pin and solver states. **Done on 2026-12-09**, checked
+   against the code on `abe544f`. Its points are folded in below: criterion 1, the record, the ethylene glycol and
+   butyl acetate rows, and the ethyl acetate pin.
 2. The maintainer approves or changes it.
 3. Only then does it apply, and only then is the fifth case run.
 
@@ -14,16 +16,31 @@ Nothing here is a review by a person. The fifth case's own criterion is private 
 
 A plant is **complete** when all four of these hold:
 
-1. **Closed.** One whole-plant run on the pinned engine:
-   - outcome `ok`;
-   - every recycle tear converged below CHEPTA's tolerance;
-   - every design specification met;
-   - the overall component balance closed within CHEPTA's balance check.
+1. **Closed.** One whole-plant run on the pinned engine. Read from CHEPTA's own result fields (engine review,
+   2026-12-09):
+   - **Outcome.** `outcome: "ok"` and `status: "done"`. Every other outcome fails: `not_converged`, `out_of_time`,
+     `invalid_input` (including OUT_OF_RANGE), `missing_data`, `unsupported`, `cancelled`, `error`.
+   - **Balance.** `balance.warnings` holds **no entry with `code: "BALANCE"`** ("This answer is not a steady state of
+     the plant"), at the default `balance_tolerance` of 1e-4 of the fresh feed. In lenient range mode an unbalanced
+     run can still return `ok`, so `ok` alone is not enough. A request that raises `solver.balanceTolerance` above
+     1e-4 does not count as closed.
+   - **Tears.** For every `loops[]` entry, `last_change` ≤ `tolerance` (solver default 1e-8). A loosened
+     `solver.tolerance` is allowed only as a documented adjustment, and the balance condition still holds.
+     `loops[].safeguards` (damping and similar) and the clipping of negligible negatives are listed, not blocking.
+   - **Specifications.** Every `design_specs[].met`, every `columns[id].specifications[].met` and every
+     `columns[id].converged` is true. A design specification with its own tolerance (`tolerance_default: false`) is
+     listed as an adjustment. A design specification that carries a warning is listed; it is still decided by `met`.
+   - **No stand-in** for a unit the paper simulates.
+   - **Warnings that do not block** but are listed with the result:
+     - range extrapolations (`range_warnings`; lenient mode, with `rangeMode` recorded);
+     - estimated pairs and parameter sets (`qualifications`);
+     - the proposal 0033 warning;
+     - `other_warnings`.
 
-   A run that stopped on its time limit, a `not_converged` run, or a run with a **stand-in** for a unit the paper
-   simulates does not count.
+     If a compared quantity depends on one of these and misses its tolerance, the warning goes into that quantity's
+     explanation. It does not change the verdict by itself.
 2. **Every compared quantity** (section 2, per plant) is **within its tolerance**, or is excused by a recorded
-   "not physical" ruling (section 1.4).
+   "not physical" ruling (see "A paper value that is not physical" below).
 3. **The imposed quantities are listed**, and no compared quantity is itself imposed. A quantity given to CHEPTA from
    the paper (a conversion, a column specification equal to a paper flow) is not agreement, and is not counted in
    item 2.
@@ -78,8 +95,15 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 ### Property method, pin and record
 
 - **One property method per plant**, chosen for CHEPTA (rule E), named below.
-- **The engine is named exactly:** the npm version, or the CHEPTA commit for a build from source.
-- **The compared run must be reproducible** from its saved request on that engine.
+- **The engine is named exactly.**
+  - For npm, the version: `which.engine.commit` is always `null` for an npm install.
+  - For a build from source, the full CHEPTA commit with `which.engine.local_changes: false`. A `null` commit means
+    the run did not come from CHEPTA's own clone, so the pin is not shown. `library: "0.6.4"` is not the pin.
+- **The reproduction record** of each compared run is the engine plus `which.input_hash` and
+  `which.databank_hash`, saved with the run.
+- **The compared request is kept public, as a single file.** At the release closeout CHEPTA replays each plant's
+  compared request on the release-candidate commit, with no new tuning. For the three 0.6.4 plants, that replay
+  reports any change from R1 (bubble and dew brackets taken only from the components present).
 - **The CHEPTA warnings attached to the result are listed**: extrapolations, estimated pairs, the proposal 0033
   warning.
 
@@ -105,14 +129,14 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 | Compared | product 16 flow (±2 %) and purity (±0.10 points, mass %); plant streams (±5 %); column and reactor duties (±10 %) |
 | Imposed, not compared | reactor conversion; splitter flows 26 and 23; column 11 reflux 3 and distillate 260 kmol/h; column 15 bottoms purity; feeds at 15 C; ethanol feed |
 | Not physical | none proposed. Column 11 alone, on the paper's inlet, gives 99.897 %, so the paper's 99.90 % is consistent at the unit level |
-| Draft verdict on saved results | **partial**: purity 99.5607 against 99.90 mass % (−0.34 points) on 0.6.4; the gap is located upstream, in the extraction and ethanol balance. Plant-wide streams are within −1.2 to +6.5 % on the settled 0.6.2 plant (the largest deviations exceed ±5 %). It can count as complete only by the maintainer's release decision |
+| Draft verdict on saved results | **partial**: purity 99.5607 against 99.90 mass % (−0.34 points) on 0.6.4; the gap is located upstream, in the extraction and ethanol balance. **To do before approval:** take the plant-wide stream and duty comparison from the 0.6.4 compared run (one pin). The figures in the plant brief (−1.2 to +6.5 %) come from the settled 0.6.2 plant. It can count as complete only by the maintainer's release decision |
 
 ### n-Butyl acetate (Al-Rabiah 2022)
 
 | Item | Criterion |
 |---|---|
 | Engine | chepta 0.6.4 (npm) |
-| Method | NRTL. Fitted and databank sets, and three pairs estimated by Modified UNIFAC 2.0, among them acetic acid + n-butanol (BA-CR2, data task in CHEPTA's next turn) |
+| Method | NRTL, with the acetic acid vapour dimer **on** (the flowsheet cannot switch it off, BA-CR3; CHEPTA's acid pairs were fitted with it on). Fitted and databank sets, and three pairs estimated by Modified UNIFAC 2.0, among them acetic acid + n-butanol (BA-CR2, data task in CHEPTA's next turn) |
 | Compared | product stream 6 flow (±2 %) and ester purity (±0.10 points, mol %); acid in the product (wt %); wastewater water fraction (±0.005 mole fraction); recycle 12 (±5 %); major duties (±10 %) |
 | Imposed, not compared | reactor R-101 (stream 4 equal to Table 7); T-102 bottoms 524.82 kmol/h; fresh butanol 100.931 kmol/h |
 | Not physical | none proposed. The T-101 split is not reproducible in CHEPTA: the estimated acid + butanol maximum-boiling azeotrope, the acid dimer and the acid + ester pair. That is a property-data question, not a non-physical paper value |
@@ -122,19 +146,19 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 
 | Item | Criterion |
 |---|---|
-| Engine | **CHEPTA main `abe544f`** (built from source; the library reports "0.6.4"; the commit is recorded) |
+| Engine | **CHEPTA main `abe544f566db0688fee503c587bfe22116044b91`**, built from source: `which.engine.commit` equal to it and `which.engine.local_changes: false`. The library reports "0.6.4", which is not the pin. **Lenient range mode only:** proposal 0033 is refused in strict mode (OUT_OF_RANGE), so the compared run is lenient, with `rangeMode` recorded |
 | Method | Wilson for the whole plant. Five pairs estimated by Modified UNIFAC 2.0, listed in the case. Units above ethylene oxide's critical temperature use proposal 0033 (accepted 2026-12-09), with its warning listed |
 | Compared | MEG product (side draw) flow 1,113 kmol/h (±2 %) and purity (±0.10 points, mol %); water removed by the three effects 2,885 kmol/h (±5 %); WATER REC (±5 %); dehydration distillate (±5 %); evaporator duty Q1+Q2+Q3 against 17,757 kW (Table 8) and the other Table 8 duties (±10 %) |
 | Imposed, not compared | reactor conversions; each effect set by its Table 3 vapour flow; the dehydration tower's condenser duty; MEG column condenser duty, distillate and MEG in the bottoms |
 | Not physical (proposed) | Table 3's heavy product (20.43 kmol/h with 0.472 MEG): infeasible by mass balance, since the feed carries 19.94 kmol/h of DEG + TEG. It is compared by balance, not by its printed flow. The text's E-100 duty "4.446 MW" is a typo for Table 8's 44.46 MW: Table 8 is used |
 | Draft verdict | **open**: the plant run on `abe544f` is the first Turn 3 work. The 195 °C cap is lifted. Units on the paper's inlets already meet most items on 0.6.4; the reactor duty +23 % and E-100 +16.5 % are outside ±10 % and need an explanation or a ruling |
 
-## 3. Questions for the reviewers
+## 3. Questions
 
-**For CHEPTA's coordinator** (engine items):
-1. Are the convergence items right for each pin? These are: outcome `ok`, tears below tolerance, design
-   specifications met, and CHEPTA's balance check.
-2. Is `abe544f` built from source the right pin for ethylene glycol, recorded with `which.engine.commit`?
+**Answered by CHEPTA's coordinator (2026-12-09):** the convergence items (now criterion 1 as written) and the pin
+record (full commit, `local_changes: false`, input and databank hashes). It confirmed the method assignments, which
+match CHEPTA's decisions. It noted that the tolerances, the "not physical" rule and the stand-in rule are the
+maintainer's.
 
 **For the maintainer:**
 1. Are the default tolerances acceptable? They are ±2 % product flow, ±0.10 points purity, ±5 % other streams,
