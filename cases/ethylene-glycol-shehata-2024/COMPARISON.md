@@ -76,6 +76,13 @@ vapour heat.
 | w01 | 0.6.4's p03 (free product rates; MEG column side draw free, distillate 5 kmol/h, condenser 21,513.56 kW, MEG 0.4719 kmol/h in bottoms; tower by reflux 0.3304 + water 0.0020 in bottoms), no cap: E-100 200 C, reactor 199 C, EVA_1 at 1600 kPa with its T by the design spec; purge 1 kmol/h kept; Broyden | **ok** (exit 0) | 54.3 s / 54.6 s | tear 11 residual 3.4e-12 (tolerance 1e-8); four design specs met; material balance 3.3e-8 kmol/h (limit 0.229) |
 | w02 | sensitivity: as w01 with the MEG column as drawn on Fig. 5 (MEG as distillate, h06 specifications), to test the paper's purity | NO_CONVERGENCE (exit 5) | 23.3 s / 23.7 s | at the design specs' start values the loop lost 1.17 kmol/h water per pass: without the top stream about 2.3 kmol/h water leaves in the MEG product, and the make-up start 1132.5 kmol/h left the 1 kmol/h purge no room. Lab's start value, not an engine fault |
 | w03 | w02 with the make-up start 1134.6 kmol/h (water balance from w01: reaction 1131.38 + MEG product 2.27 + purge 0.98) | **ok** (exit 0) | 48.6 s / 48.9 s | tear residual 8.8e-13; design specs met; balance 8.7e-9 kmol/h |
+| w01-r2, w03-r2 | w01 and w03 rerun with their requests unchanged, with `chepta request --summary --out` ([run_summary.py](chepta-abe544f/run_summary.py)), from the abe544f clone with `git status --porcelain` empty; summaries kept as `results/<rid>.summary.json` (the Lab coordinator's review of PR #49, 2026-12-09) | **ok**, status done | 60.3 s; 53.1 s (CHEPTA) | **criterion 1 read from the summary:** loop last_change 3.4e-12 / 8.8e-13 (tolerance 1e-8), four design specs met, material balance 3.3e-8 / 8.7e-9 kmol/h. Every stream flow, temperature and block duty equal to w01 / w03 exactly (largest difference 0) |
+
+**Pin, from the summaries:** `which.engine.commit` = `abe544f566db0688fee503c587bfe22116044b91`, `which.engine.local_changes`
+= false, library "0.6.4", method Wilson with ideal-gas vapour, `user_data_hash` null; w01-r2 `input_hash`
+`a84ed3670435529c`, w03-r2 `input_hash` `1ee4dbb8a0123b0e`, both `databank_hash` `40e86661e135e4f8`. w01 and w03
+themselves were run without `--summary` (their pin is the clone's commit recorded by run.py); the -r2 reruns are the
+pin record.
 
 Time limit for every plant run: `--time-ms 3300000` and the flowsheet's `timeLimit_s` 3200, as in the saved runs.
 **No unit stopped the plant, so no engine request is written.** The 1 kmol/h purge is a model addition (the loop's
