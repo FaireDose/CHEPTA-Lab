@@ -5,7 +5,9 @@
 1. CHEPTA's coordinator reviews the engine items: method, pin and solver states. **Done on 2026-12-09**, checked
    against the code on `abe544f`. Its points are folded in below: criterion 1, the record, the ethylene glycol and
    butyl acetate rows, and the ethyl acetate pin.
-2. The maintainer approves or changes it.
+2. The maintainer approves or changes it. **Decisions given in CHEPTA's session on 2026-12-09 and passed on by
+   CHEPTA's coordinator** (section 3). Lab records them as the maintainer's once the maintainer confirms them in
+   Lab's session.
 3. Only then does it apply, and only then is the fifth case run.
 
 Nothing here is a review by a person. The fifth case's own criterion is private to Lab and not in this file.
@@ -151,7 +153,7 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 | Compared | MEG product (side draw) flow 1,113 kmol/h (±2 %) and purity (±0.10 points, mol %); water removed by the three effects 2,885 kmol/h (±5 %); WATER REC (±5 %); dehydration distillate (±5 %); evaporator duty Q1+Q2+Q3 against 17,757 kW (Table 8) and the other Table 8 duties (±10 %) |
 | Imposed, not compared | reactor conversions; each effect set by its Table 3 vapour flow; the dehydration tower's condenser duty; MEG column condenser duty, distillate and MEG in the bottoms |
 | Not physical (proposed) | Table 3's heavy product (20.43 kmol/h with 0.472 MEG): infeasible by mass balance, since the feed carries 19.94 kmol/h of DEG + TEG. It is compared by balance, not by its printed flow. The text's E-100 duty "4.446 MW" is a typo for Table 8's 44.46 MW: Table 8 is used |
-| Draft verdict | **open**: the plant run on `abe544f` is the first Turn 3 work. The 195 °C cap is lifted. Units on the paper's inlets already meet most items on 0.6.4; the reactor duty +23 % and E-100 +16.5 % are outside ±10 % and need an explanation or a ruling |
+| Draft verdict | **partial** (PR #49): the whole plant closes on `abe544f`. Criterion 1 is met in runs w01-r2 and w03-r2, read from CHEPTA's summary: commit abe544f, `local_changes: false`, databank hash 40e86661e135e4f8. Products, water and evaporators are within tolerance. Item 2 fails on major duties: E-100 is +25 % and the reactor +31 %, because 12 % of stream 3 is vapour in CHEPTA (the two together are +8-9 %). The chiller E-101 is +14 % and E-102 is −10.4 %. Open maintainer rulings: the MEG layout compared, E-100 and Q-100 as a pair, the chiller's vapour inlet, and the 1 kmol/h purge |
 
 ## 3. Questions
 
@@ -160,7 +162,23 @@ record (full commit, `local_changes: false`, input and databank hashes). It conf
 match CHEPTA's decisions. It noted that the tolerances, the "not physical" rule and the stand-in rule are the
 maintainer's.
 
-**For the maintainer:**
+**Maintainer's decisions, given in CHEPTA's session (2026-12-09) and passed on by CHEPTA's coordinator. They
+apply once the maintainer confirms them in Lab's session:**
+1. **Tolerances are accepted as a starting point.** A quantity outside its tolerance is the start of an
+   explanation, not the verdict. Do not loosen the tolerance. Go deeper with the skills (especially
+   developing-process-options) and reason it out from the process logic. Possible causes:
+   - the paper used another thermodynamic model or other fitted pairs;
+   - the paper has a mistake;
+   - the difference follows from another one. The maintainer's example: less CO2 dissolved means less gas
+     compressed, so the compressor flows and duties must differ a lot.
+
+   Each miss is reported with that reasoning.
+2. **The "not physical" rule is accepted, with one addition.** An excluded value leaves the tolerance test but
+   stays monitored. It is reported in every comparison, together with the quantities that follow from it and the
+   reasoning.
+3. **A stand-in for a unit the paper simulates makes the plant partial:** agreed.
+
+**The questions as they were asked:**
 1. Are the default tolerances acceptable? They are ±2 % product flow, ±0.10 points purity, ±5 % other streams,
    ±10 % major duties and ±3 K.
 2. Do you accept the "not physical" rule and the two proposed rulings: methanol's 18.5 % CO2, and ethylene glycol's
