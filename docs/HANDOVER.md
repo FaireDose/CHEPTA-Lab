@@ -84,6 +84,19 @@ source locator; failed runs are kept; tasks stay `draft` and no human review is 
 checks; open one pull request (do not merge); report once to the coordinator's session id with the link, what to
 check, what to decide; commit trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` (or the model used).
 
+**Engine installs are the coordinator's job, not the maintainer's** (the maintainer, 2026-12-09, after a private
+worker's `npm install chepta@0.6.4` was refused by its session's permission check). When starting a worker that
+installs or builds CHEPTA:
+- pass `extra_allowed_tools` for exactly the install and build steps it needs:
+  `Bash(npm install chepta@*)`, `Bash(npm ci)`, `Bash(npm run build)`, `Bash(git clone https://github.com/FaireDose/CHEPTA*)`;
+- write the install as the prompt's first step, saying it is the maintainer's standing authorization and naming the
+  exact version or commit;
+- word any privacy instruction as the maintainer's rule 7 (what to keep out of git and away from CHEPTA), not as a
+  request to avoid oversight.
+
+If a worker is still refused, it reports once and stops. The coordinator then tells the maintainer which command was
+refused and in which session. It never asks a worker to work around a refusal.
+
 ## Where things stand
 
 The results are in README.md ("Where things stand") and cases/README.md; the decisions are in the merged pull
