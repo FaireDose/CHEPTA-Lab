@@ -4,6 +4,12 @@
 no further runs. The case record owns the result and its revisions:
 [cases/methanol-co2-campos-2022/](../../cases/methanol-co2-campos-2022/README.md). This page explains it.
 
+**Lab Turn 5 (2026-12-12), against the pass criteria approved after that decision:** replayed on CHEPTA main `939ec66`,
+the plant still closes and the product and water purities hold. The duty checks the criteria left to confirm find three
+duties outside ±10 % that are not excused, the same on 0.6.4: column reboiler +21.0 %, HE1 −42.3 %, HE2 −28.9 %
+(PR #52). Under decision 1 they are being explained; until then the pass-criteria verdict is partial. The maintainer's
+acceptance above is unchanged.
+
 ## The plant in ordinary words
 
 Hydrogen and carbon dioxide are compressed and react to methanol and water in two cooled tubular reactors. The hot
