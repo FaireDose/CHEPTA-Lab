@@ -74,6 +74,11 @@ queue only; change it only when a decision changes them (rule 5).
   maintainer files it with CHEPTA's capability request form).
 - Rule 7: no session that writes CHEPTA code sees Lab's held-out evaluation cases. Do not paste them into messages to
   CHEPTA's coordinator. Where they are kept is an open decision (D3 in WHERE_WE_ARE_HEADING.md).
+- **Held-out cases, from 2026-12-12 (the maintainer):** the fifth case (HDA, Almutaz & Al-Rabiah 2026) is no longer
+  held out; it is a normal public case under `cases/`. A worker given secrecy-framed private tasks was refused its
+  engine build, so future held-out cases keep rule 7 but are worded plainly ("this is the evaluation hold-out; keep
+  its files out of the repository and out of messages to CHEPTA"), and the maintainer starts or confirms those
+  sessions. The coordinator does not start a held-out worker on its own.
 
 ## How to start a worker
 
@@ -310,7 +315,8 @@ confirmed the direct channel in the Lab coordinator's session the same day.
 2. **Ethylene glycol on `abe544f`:**
    - the public requests R1, R2 and R3, and the saved runs a03 and a05, without the 195 °C cap;
    - then the plant (p03/p04), with the side draw free.
-3. **The fifth case**, with its predeclared specification. Private to Lab (rule 7).
+3. **The fifth case**, with its predeclared specification. Private to Lab (rule 7) until 2026-12-12; now public (see
+   rule 7 above).
 4. **Return LAB FINAL EVIDENCE READY:** a private maintainer report and an engine-safe summary sent to CHEPTA's
    coordinator. Report zero workers.
 
@@ -324,6 +330,21 @@ confirmed the direct channel in the Lab coordinator's session the same day.
 - **Parked:** the 20 advanced studies (after 0.7); ethyl acetate SCDS15 (request 19) and grade work (only if a grade
   is named); the design-specification campaign and toolkit v2; K2–K4; new exchanger development, heat integration
   and costing (0.7 → 0.8; existing duties and utilities stay available for the 0.7 comparisons).
+
+## Lab Turn 5 of 0.6.4 → 0.7 (started 2026-12-12)
+
+CHEPTA ended its Turn 4 on main `939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0` (built from source; the library reports
+0.6.4). Its changes for Lab: BA-CR2 (`fitted-grob2004`, acetic acid + 1-butanol), T3-1 (bubble pressure by T + VF),
+T3-3 (shortcut column `dP_kPa` / `P_bottom_kPa`), T3-2 (H2 and CH4 pairs with benzene and toluene), rigorous columns
+with dissolved light gases on a partial condenser, and EOS flash at VF 0/1. CHEPTA's 0.7 decision waits for Lab's
+Turn 5 summary.
+
+Work, at most two workers at a time:
+1. Butyl acetate T-101 with `fitted-grob2004`: is the stand-in still needed?
+2. HDA (the fifth case, now public) on `939ec66`, with the specification fixed before the Turn 3 run and its Turn 5
+   addendum, both kept verbatim with their hashes.
+3. Methanol PR rerun and an ethylene glycol replay on `939ec66`; then the ethyl acetate plant-wide one-pin comparison.
+4. Turn end: an engine-safe summary to CHEPTA's coordinator, then the message that Lab's turn has ended.
 
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 
