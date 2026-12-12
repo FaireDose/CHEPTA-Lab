@@ -328,3 +328,121 @@ T-103 and the recycle), do not wait for it.**
 
 No request for T-101 itself: no evidence of a CHEPTA defect (balances close, the refusals are documented), and the
 disagreement with the paper is in the thermodynamics.
+
+## 8. CHEPTA 939ec66: the fitted acid + butanol pair, and the plant without the stand-in (Lab Turn 5, 2026-12-12)
+
+Added by a CHEPTA-Lab worker session (Claude) on 2026-12-12. **Not reviewed by a person; not yet checked by a separate
+AI reviewer.** Engine: CHEPTA commit `939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0`, built from source. The library still
+reports "0.6.4", and every run has `local_changes: false`. Acetic acid + 1-butanol is `fitted-grob2004` (CHEPTA
+BA-CR2), the default. Every run, the screen, the T-101 scan, T-102 alone, the plant runs and the H^E check are in
+[results-chepta-939ec66/](results-chepta-939ec66/README.md), with `runs.json` (commit, `input_hash`,
+`databank_hash`). The sections above stay as they were run on 0.6.4.
+
+### In one look
+
+| | Result on 939ec66 |
+|---|---|
+| Azeotrope screen | acid + butanol azeotrope 122.5 °C at 1 atm (0.6.4: 126.0, above the ester), 161.6 °C at 324 kPa (ester 170.0). The ternary azeotropes at 1 atm are gone, and at 304–324 kPa the three volatilities are 7.7–8.0 % apart (0.6.4: 0.8 %). No flag at the column pressures |
+| T-101 alone, paper's inlet | **reaches the paper's split** with the paper's purity and recovery as specifications from 60 stages up: 80 stages, feed 40, reflux 13.78 gives bottoms 0.00 / 1.10 / 99.90 (butanol / acid / ester) and top 43.20 / 41.70 / 0.90 / water 99.90 (paper: 0.1 / 1.0 / 99.9 and 43.1 / 41.8 / 0.9 / 99.9, Table 7 streams 6 and 5). At 20 and 40 stages the paper's specifications run out of time, as b02 did on 0.6.4 |
+| Why it needs that much reflux | the column's middle sits at the acid + butanol azeotrope composition (x(acid) 0.63 on an acid + butanol basis), where acid and butanol are only 10–17 % more volatile than the ester; at the top, water carries ester up (ester + water pair) |
+| Whole plant without the stand-in | **closed** (h03, 40 passes, 809 s): T-101 rigorous by reflux 13.78 and boil-up ratio 29.34; T-102 by water recovery 0.999 in place of c03a's fixed bottoms. Criterion 1 holds |
+| Against the pass criteria | product flow and purity **within**; wastewater water fraction, recycle 12 and T-103's net duty **outside**: **partial on criterion 2**, no longer on criterion 1 |
+| H^E sign issue | T-101's net duty moves by ≤ 25 kW (under 1 %) and its condenser and reboiler by about 1 %. It matters more at V-101, where acid and butanol mix cold (up to about 89 kW of −473 kW) |
+
+### The whole plant (h03) against the approved pass criteria
+
+Criterion 1 is read from CHEPTA's summary (`h03-plant-t101ratios-t102wrec0.999.summary.json`; `compare_939ec66.py`):
+`outcome: ok`, `status: done`. The loop over tears 12 and 14 took 40 passes, with last change 8.56e-6 ≤ tolerance
+1e-5, the c03a solver tolerance, a documented adjustment of 0.6.4. The balance has no `BALANCE` warning: material
+6.9e-4 kmol/h, limit 0.0202 at `balance_tolerance` 1e-4. T-101, T-102 and T-103 converged, T-102's one
+specification is met, and there is no stand-in. Warnings that do not block are listed in the summary: range
+extrapolations (heat capacities of butanol, acid and diol above their ranges; 1-butanol + water used above its data's
+389 K) and estimated pairs (acid + diol, ester + diol).
+
+| Quantity (pass criteria, butyl acetate row) | Paper (Table 7, p.14) | CHEPTA h03 | Deviation | Tolerance | Within |
+|---|---:|---:|---:|---|---|
+| product stream 6/7 flow, kmol/h | 101.0 | 100.07 | −0.92 % | ±2 % | yes |
+| product ester purity, mol % | 98.91 | 98.89 | −0.02 points | ±0.10 points | yes |
+| acid in the product, wt % | 0.51 | 0.54 | +0.02 points | no tolerance set (reported) | — |
+| wastewater 10 water, mole fraction | 0.995 | 0.981 | −0.014 | ±0.005 | **no** |
+| recycle 12, kmol/h | 85.7 | 80.37 | −6.2 % | ±5 % | **no** |
+| (recycle 12: butanol / acid, kmol/h) | 43.0 / 41.8 | 42.11 / 38.08 | −2.1 % / −8.9 % | (shown) | |
+| E-101 duty, kW (derived from Table 7) | −998 | −958 | −4.0 % | ±10 % | yes |
+| E-102 duty, kW (derived) | −6143 | −5911 | −3.8 % | ±10 % | yes |
+| T-101 net duty, kW (derived) | +2692 | +2829 | +5.1 % | ±10 % | yes |
+| T-102 net duty, kW (derived, cooled solvent) | +2897 | +3061 | +5.7 % | ±10 % | yes |
+| T-103 net duty, kW (derived) | +1245 | +823 | −33.9 % | ±10 % | **no** |
+
+Streams (kmol/h: butanol / acid / ester / water / diol; paper first, Table 7):
+
+| Stream | Paper | CHEPTA h03 |
+|---|---|---|
+| 4, T-101 feed | 43.2 / 42.8 / 100.8 / 99.9 / 0, 363.3 K | 43.18 / 39.12 / 99.86 / 99.96 / 0.07, 363.0 K |
+| 5, T-101 top | 43.1 / 41.8 / 0.9 / 99.9 / 0, 411.1 K | 43.18 / 38.09 / 0.90 / 99.96 / 0, 414.5 K (one column pressure, 324 kPa) |
+| 6, product | 0.1 / 1.0 / 99.9 / 0 / 0, 444.9 K | 0.003 / 1.04 / 98.97 / 0 / 0.07, 443.0 K |
+| 10, wastewater | 0.1 / 0 / 0 / 99.9 / 0.4 | 1.07 / 0.004 / 0.89 / 99.86 / 0.001 |
+| 12, recycle | 43.0 / 41.8 / 0.9 / 0 / 0, 393.6 K | 42.11 / 38.08 / 0.001 / 0.10 / 0.07, 405.8 K |
+| 14, solvent | 0 / 0 / 0 / 0 / 439.9 | 0 / 0.06 / 0 / 0 / 439.89 |
+
+Rule G: every flow is of the paper's size except two minor ones. Butanol in the wastewater is 1.07 against 0.1
+kmol/h (11 times). The 0.9 kmol/h ester leaves in the wastewater instead of the recycle. Both are what CHEPTA's T-102
+already did on 0.6.4 (c01d: 0.931 butanol; the fresh-butanol adjustment of 2026-12-08 offsets it).
+
+**The misses, explained (no tolerance was loosened):**
+
+- **Wastewater water 0.981 (−0.014).** T-102 sends 1.07 kmol/h butanol and the 0.89 ester overhead with the water.
+  This is the same T-102 result as on 0.6.4 (b20: 0.982 on the paper's stream 5; c01d). It does not come from T-101,
+  whose top matches the paper's stream 5 except the acid. The ester + water two-liquid region carries the ester to
+  the top.
+- **Recycle 12, −6.2 % (acid −8.9 %).** Acid leaves the plant only with the product, so the reactant loop holds as
+  much acid as makes T-101's bottoms carry the fresh-acid excess. That excess is 100.9 − 99.86 reacted = 1.04 kmol/h:
+  the conversion is imposed, and the butanol lost to the wastewater lowers the extent. At T-101's reflux and boil-up
+  ratios, CHEPTA's equilibrium reaches that point with 38.1 kmol/h acid in the recycle, against the paper's 41.8. A
+  T-101 set to strip the product's acid more sharply would raise it. The recycle is therefore a consequence of T-101's
+  split and the imposed reactor, not an independent test. (h02, with the paper's purity and recovery imposed on
+  T-101, is reported below.)
+- **T-103 net duty −34 %.** This predates the T-101 change. On 0.6.4 the closed solvent loop on near-paper flows gave
+  802 kW (c01d), and here it is 823 kW. CHEPTA's T-102 bottoms (stream 11) leave at 476.1 K against the paper's
+  462.6 K, at the same 142 kPa and with nearly the same composition: CHEPTA puts that diol-rich mixture's bubble point
+  hotter (the cause was not investigated further). So T-103's feed brings more heat, and its reboiler needs less. As a sensible-heat estimate (Lab's, derived): 520 kmol/h × 13.5 K × about
+  0.25 kJ/(mol K) ≈ 490 kW, the size of the 422 kW gap.
+
+**Imposed, not compared (criterion 3):** reactor conversion 0.698113 (stream 4 follows the recycle); fresh butanol
+100.931 kmol/h; T-102 water recovery to the distillate 0.999 (from Table 7 streams 10 and 5; it fixes the
+wastewater's water flow, not its water fraction); T-103 bottoms 439.95 kmol/h; make-up 0.07 kmol/h. T-101's
+reflux 13.78 and boil-up 29.34 are not paper values (the paper prints none). They are the ratios at which T-101
+alone meets the paper's split (g06), so the product's purity and flow in h03 are predictions of the plant around
+them, not imposed values.
+
+**Not compared but worth the maintainer's eye: steam.** T-101 needs a 27.7 MW reboiler at 80 stages (22.1 MW at 100,
+19.6 MW at 120, alone). The four reboilers total 35.5 MW. The case's audit derives 27.3 MW of steam for the whole plant from
+the paper's Table 10 at 8000 h/yr (README, "What the audit found"). That is a derived figure, and "major duties" in the
+approved criteria are the derived net duties, so it is not scored. It says CHEPTA's T-101 split is far harder than the
+paper's simulator found it, consistent with the paper's milder property set (T101_DIAGNOSIS, section 4).
+
+### h01 and h02
+
+- **h01** (T-101 on the paper's purity and recovery; T-102 on c03a's bottoms 524.82): **not converged** in 400 passes
+  (803 s). The tears drift steadily by −0.084 kmol/h acid and +0.084 water per pass. With the rigorous T-101, T-102's
+  fixed bottoms takes water into the recycle (k01: 0.61 kmol/h on the paper's stream 5), and because the total is
+  fixed, acid leaves in the wastewater instead. This is the same kind of drift as c02b–c02e (section 4), now from the
+  other end of the flow balance. Hence T-102's water recovery in h02 and h03.
+- **h02** (T-101 on the paper's purity and recovery; T-102 on water recovery 0.999): H02_RESULT
+
+### Adjustments added on 939ec66 (to section 5)
+
+| Unit | Setting | Paper | Ours | Change | Why | Runs |
+|---|---|---|---|---|---|---|
+| T-101 | stages, feed stage | not printed | 80, 40 (rigorous; replaces the stand-in) | — | the paper's split needs at least 60 stages in CHEPTA (20 and 40 run out of time); 80 is the smallest tested that keeps reflux below 15. Smallest change: 60 met it at reflux 31.7 | g01, g06 |
+| T-101 | reflux and boil-up ratio (plant) | not printed | 13.78 and 29.34 | — | the ratios at which T-101 alone meets the paper's purity and recovery (g06, g07); used in the plant so the product is predicted, not imposed | g06, g07, h03 |
+| T-102 | flow specification | — | water recovery to the distillate 0.999 instead of bottoms 524.82 kmol/h | changed | with the rigorous T-101 the fixed bottoms let water into the recycle and the loop drifted (h01; k01) | k01–k03, h01–h03 |
+
+The T-101 stand-in row of section 5 no longer applies to the 939ec66 plant. It stays for the 0.6.4 runs (c03a).
+
+### What the 0.6.4 diagnosis now says (T101_DIAGNOSIS.md)
+
+Section 6's cause 1, the estimated acid + butanol azeotrope, is removed by the fitted pair. Making the fitted pair
+ideal now makes T-101 worse (g05: ester overhead 16.2 → 25.0 at 80/20/R6). Cause 2, the acid dimer, could not be tested;
+flowsheets still cannot switch it off (BA-CR3). The column now separates with the dimer on, so BA-CR3 is not needed
+for T-101. Cause 3 remains at low reflux: the ester + water databank pair carries ester up (ideal: 16.2 → 6.9). It is
+overcome by the 80-stage, reflux-13.8 column.
