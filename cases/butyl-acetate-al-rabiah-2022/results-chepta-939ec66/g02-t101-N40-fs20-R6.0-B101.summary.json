@@ -1,0 +1,803 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "fdbc7871eede6dc2",
+    "databank_hash": "168c67c127e8c867",
+    "user_data_hash": null,
+    "method": {
+      "model": "NRTL",
+      "vapour": "ideal"
+    },
+    "components": [
+      "1-butanol",
+      "acetic-acid",
+      "n-butyl-acetate",
+      "water",
+      "bdo"
+    ],
+    "run_id": "run-mxku120y-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/butyl-acetate-al-rabiah-2022/results-chepta-939ec66/g02-t101-N40-fs20-R6.0-B101.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/butyl-acetate-al-rabiah-2022/results-chepta-939ec66/g02-t101-N40-fs20-R6.0-B101.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 12715.627943,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 12.667,
+    "blocks_calculated": 4,
+    "block_calls": 4,
+    "slowest_blocks": [
+      {
+        "block": "T101",
+        "s": 12.649,
+        "calls": 1
+      },
+      {
+        "block": "F4",
+        "s": 0.013,
+        "calls": 1
+      },
+      {
+        "block": "P1",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 6.821210263296962e-13,
+    "energy_kW": 6.0982756622252055e-9,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.028669999999999994,
+    "warnings": null
+  },
+  "columns": {
+    "T101": {
+      "converged": true,
+      "iterations": 6
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "1-Butanol",
+          "Acetic acid"
+        ],
+        "set": "fitted-grob2004",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "1-Butanol",
+          "n-Butyl acetate"
+        ],
+        "set": "fitted-lladosa2008-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "1-Butanol",
+          "Water"
+        ],
+        "set": "fitted-lladosa2008",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "1-Butanol",
+          "1,4-Butanediol"
+        ],
+        "set": "fitted-yang2016",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Acetic acid",
+          "n-Butyl acetate"
+        ],
+        "set": "fitted-lladosa2008",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Acetic acid",
+          "Water"
+        ],
+        "set": "fitted-chang2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "n-Butyl acetate",
+          "Water"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Water",
+          "1,4-Butanediol"
+        ],
+        "set": "fitted-seo2024",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Acetic acid",
+          "1,4-Butanediol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      },
+      {
+        "pair": [
+          "n-Butyl acetate",
+          "1,4-Butanediol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "missing_pairs": [],
+    "estimated_pairs": [
+      {
+        "pair": [
+          "Acetic acid",
+          "1,4-Butanediol"
+        ],
+        "ideal": false,
+        "message": "Acetic acid + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": -284.11528,
+          "b_ji": 149.03863,
+          "alpha": 0.3
+        },
+        "T_K": [
+          391.05,
+          445.79,
+          500.53
+        ],
+        "rms_ln_gamma": 0.0733
+      },
+      {
+        "pair": [
+          "n-Butyl acetate",
+          "1,4-Butanediol"
+        ],
+        "ideal": false,
+        "message": "n-Butyl acetate + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 487.89512,
+          "b_ji": 230.25067,
+          "alpha": 0.3
+        },
+        "T_K": [
+          399.09,
+          449.81,
+          500.53
+        ],
+        "rms_ln_gamma": 0.0765
+      }
+    ],
+    "notes": [
+      {
+        "block": "T101",
+        "note": "Rigorous column: 40 stages (1 the partial condenser, 40 the reboiler), feed on stage 20, at 324 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the continuation in the relative volatilities (4 steps), in 6 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "T101",
+        "note": "Vapour by the chemical theory for Acetic acid: monomers and dimers in equilibrium on every stage (the stage's apparent mole fractions count a dimer as two molecules); the vapour's enthalpy holds the enthalpy of dimerization. Cross-dimers between two acids are not modelled."
+      },
+      {
+        "block": "T101",
+        "note": "NRTL parameters of 1-Butanol + Water (set \"fitted-lladosa2008\") come from data at 288.2-389.44 K; the stages' 413.94-440.58 K are outside that range."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data)."
+      },
+      {
+        "block": "T101",
+        "note": "n-Butyl acetate + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data)."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 413.94 K is 23.13 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 413.94 K is 13.94 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 413.94 K is 60.79 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 426.13 K is 35.32 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 426.13 K is 26.13 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 426.13 K is 72.98 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 431.01 K is 40.2 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 431.01 K is 31.01 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 431.01 K is 77.86 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 432.4 K is 41.59 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 432.4 K is 32.4 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 432.4 K is 79.25 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 432.81 K is 42 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 432.81 K is 32.81 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 432.81 K is 79.66 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 432.97 K is 42.16 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 432.97 K is 32.97 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 432.97 K is 79.82 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.07 K is 42.26 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.07 K is 33.07 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.07 K is 79.92 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.16 K is 42.35 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.16 K is 33.16 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.16 K is 80.01 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.23 K is 42.42 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.23 K is 33.23 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.23 K is 80.08 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.3 K is 42.49 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.3 K is 33.3 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.3 K is 80.15 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.37 K is 42.56 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.37 K is 33.37 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.37 K is 80.22 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.43 K is 42.62 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.43 K is 33.43 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.43 K is 80.28 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.49 K is 42.68 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.49 K is 33.49 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.49 K is 80.34 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.55 K is 42.74 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.55 K is 33.55 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.55 K is 80.4 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.61 K is 42.8 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.61 K is 33.61 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.61 K is 80.46 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.67 K is 42.86 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.67 K is 33.67 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.67 K is 80.52 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.73 K is 42.92 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.73 K is 33.73 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.73 K is 80.58 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.78 K is 42.97 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.78 K is 33.78 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.78 K is 80.63 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.84 K is 43.03 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.84 K is 33.84 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.84 K is 80.69 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 433.9 K is 43.09 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 433.9 K is 33.9 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 433.9 K is 80.75 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 436.37 K is 45.56 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 436.37 K is 36.37 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 436.37 K is 83.22 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 436.87 K is 46.06 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 436.87 K is 36.87 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 436.87 K is 83.72 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 436.99 K is 46.18 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 436.99 K is 36.99 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 436.99 K is 83.84 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.05 K is 46.24 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.05 K is 37.05 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.05 K is 83.9 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.1 K is 46.29 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.1 K is 37.1 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.1 K is 83.95 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.15 K is 46.34 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.15 K is 37.15 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.15 K is 84 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.2 K is 46.39 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.2 K is 37.2 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.2 K is 84.05 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.27 K is 46.46 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.27 K is 37.27 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.27 K is 84.12 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.35 K is 46.54 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.35 K is 37.35 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.35 K is 84.2 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.44 K is 46.63 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.44 K is 37.44 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.44 K is 84.29 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.55 K is 46.74 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.55 K is 37.55 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.55 K is 84.4 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.68 K is 46.87 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.68 K is 37.68 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.68 K is 84.53 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 437.84 K is 47.03 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 437.84 K is 37.84 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 437.84 K is 84.69 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 438.04 K is 47.23 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 438.04 K is 38.04 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 438.04 K is 84.89 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 438.28 K is 47.47 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 438.28 K is 38.28 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 438.28 K is 85.13 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 438.59 K is 47.78 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 438.59 K is 38.59 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 438.59 K is 85.44 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 438.97 K is 48.16 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 438.97 K is 38.97 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 438.97 K is 85.82 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 439.43 K is 48.62 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 439.43 K is 39.43 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 439.43 K is 86.28 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 439.98 K is 49.17 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 439.98 K is 39.98 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 439.98 K is 86.83 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1-Butanol: liquid heat capacity at 440.58 K is 49.77 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "Acetic acid: liquid heat capacity at 440.58 K is 40.58 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      },
+      {
+        "block": "T101",
+        "note": "1,4-Butanediol: liquid heat capacity at 440.58 K is 87.43 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data."
+      }
+    ],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Acetic acid + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). Where: T101.",
+      "n-Butyl acetate + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). Where: T101.",
+      "1-Butanol: liquid heat capacity at 440.58 K is 49.77 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: T101.",
+      "Acetic acid: liquid heat capacity at 440.58 K is 40.58 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: T101.",
+      "1,4-Butanediol: liquid heat capacity at 440.58 K is 87.43 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: T101.",
+      "1-Butanol + Water: NRTL set \"fitted-lladosa2008\" at 440.58 K is 51.14 K above its range (288.2-389.44 K): the set's temperature dependence is used as it is (fitted to data at 288.2-389.44 K). This is an extrapolation, not data. Where: T101."
+    ],
+    "streams": {
+      "count": 15,
+      "distinct": 11,
+      "messages": [
+        {
+          "warning": "Acetic acid + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "streams": [
+            "in0",
+            "out-distillate",
+            "out-bottoms"
+          ]
+        },
+        {
+          "warning": "n-Butyl acetate + 1,4-Butanediol: no measured NRTL parameters; estimated from Modified UNIFAC 2.0 (predicted, not data).",
+          "streams": [
+            "in0",
+            "out-distillate",
+            "out-bottoms"
+          ]
+        },
+        {
+          "warning": "1,4-Butanediol: liquid heat capacity at 363.01 K is 9.86 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "in0"
+          ]
+        },
+        {
+          "warning": "NRTL parameters of 1-Butanol + Water (set \"fitted-lladosa2008\") come from data at 288.2-389.44 K; 413.94 K is outside that range.",
+          "streams": [
+            "out-distillate"
+          ]
+        },
+        {
+          "warning": "1-Butanol: liquid heat capacity at 413.94 K is 23.13 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-distillate"
+          ]
+        },
+        {
+          "warning": "Acetic acid: liquid heat capacity at 413.94 K is 13.94 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-distillate"
+          ]
+        },
+        {
+          "warning": "1,4-Butanediol: liquid heat capacity at 413.94 K is 60.79 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-distillate"
+          ]
+        },
+        {
+          "warning": "NRTL parameters of 1-Butanol + Water (set \"fitted-lladosa2008\") come from data at 288.2-389.44 K; 440.58 K is outside that range.",
+          "streams": [
+            "out-bottoms"
+          ]
+        },
+        {
+          "warning": "1-Butanol: liquid heat capacity at 440.58 K is 49.77 K above its range (184.51-390.81 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-bottoms"
+          ]
+        },
+        {
+          "warning": "Acetic acid: liquid heat capacity at 440.58 K is 40.58 K above its range (289.69-400 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-bottoms"
+          ]
+        },
+        {
+          "warning": "1,4-Butanediol: liquid heat capacity at 440.58 K is 87.43 K above its range (283.15-353.15 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "out-bottoms"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "6 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "3 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "4 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "4 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "10 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
