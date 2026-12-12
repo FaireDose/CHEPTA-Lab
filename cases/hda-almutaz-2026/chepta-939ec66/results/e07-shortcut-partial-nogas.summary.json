@@ -1,0 +1,183 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "6ba24db76765e632",
+    "databank_hash": "d326f5a9be8a1567",
+    "user_data_hash": null,
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "components": [
+      "hydrogen",
+      "methane",
+      "benzene",
+      "toluene"
+    ],
+    "run_id": "run-mxkw547g-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/e07-shortcut-partial-nogas.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/e07-shortcut-partial-nogas.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 38.12961100000001,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.022,
+    "blocks_calculated": 4,
+    "block_calls": 4,
+    "slowest_blocks": [
+      {
+        "block": "C",
+        "s": 0.012,
+        "calls": 1
+      },
+      {
+        "block": "F",
+        "s": 0.005,
+        "calls": 1
+      },
+      {
+        "block": "B",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 0,
+    "energy_kW": -1.4210854715202004e-13,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.014100000000000001,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Benzene"
+        ],
+        "set": "fitted-connolly1962-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Benzene"
+        ],
+        "set": "fitted-lin1979",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Benzene",
+          "Toluene"
+        ],
+        "set": "fitted-li2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "C",
+        "note": "Shortcut column (Fenske, Underwood, Gilliland in Eduljee's form): constant relative volatility (taken at the feed's bubble point, 396.5 K) and constant molar overflow are assumed, and there must be no azeotrope between the keys. Gilliland's correlation is a fit to columns: its number of stages is an estimate."
+      },
+      {
+        "block": "C",
+        "note": "25.49 equilibrium stages (the reboiler included, the partial condenser included) at a reflux ratio of 1.45 (1.3 times the minimum, 1.115); at total reflux 12.05. Whole stages: 26 numbered from the top (1 the condenser), the feed on stage 14."
+      },
+      {
+        "block": "C",
+        "note": "Pressure drop 30 kPa: the condenser and the distillate at 250 kPa (the top), the reboiler and the bottoms at 280 kPa (the bottom); the feed's q and the relative volatilities of Fenske and Underwood at 280 kPa (the feed's pressure), as DWSIM's shortcut column takes them at the feed's conditions. The stages between are not given pressures."
+      }
+    ],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Benzene + Toluene: SRK k_ij set at 353.15 K is 1.01 K below its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: F.",
+      "Benzene + Toluene: SRK k_ij set at 422.35 K is 43.21 K above its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: C."
+    ],
+    "streams": {
+      "count": 4,
+      "distinct": 4,
+      "messages": [
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 353.15 K is outside that range.",
+          "streams": [
+            "f"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 385.95 K is outside that range.",
+          "streams": [
+            "d"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 422.35 K is outside that range.",
+          "streams": [
+            "b"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 422.35 K is outside that range.",
+          "streams": [
+            "b"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "2 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "3 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "4 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "4 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "6 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "hydrogen",
+      "methane",
+      "toluene"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Hydrogen + Methane",
+        "property": "SRK k_ij set",
+        "kind": "pairSet",
+        "range": [
+          100.1,
+          120.5
+        ],
+        "at": 311.15,
+        "side": "above",
+        "distance": 190.64999999999998,
+        "how": "the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K)",
+        "message": "Hydrogen + Methane: SRK k_ij set at 311.15 K is 190.65 K above its range (100.1-120.5 K): the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K). This is an extrapolation, not data. Where: F.",
+        "where": [
+          "F"
+        ],
+        "short": "Hydrogen + Methane: SRK k_ij set extrapolated 190.65 K above its range"
+      }
+    ],
+    "streams": {
+      "s": {
+        "id": "s",
+        "name": null,
+        "spec": "TVF",
+        "components": [
+          "hydrogen",
+          "methane",
+          "toluene"
+        ],
+        "flow_kmol_h": {
+          "hydrogen": 0.03,
+          "methane": 0.559,
+          "toluene": 140.9
+        },
+        "flows": [
+          0.03,
+          0.559,
+          140.9
+        ],
+        "F_kmol_h": 141.489,
+        "mass_kg_h": 12991.331779600001,
+        "z": [
+          0.0002120306172211267,
+          0.0039508371675536615,
+          0.9958371322152252
+        ],
+        "T_K": 311.15,
+        "P_kPa": 260.4786195698923,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.0002120306172211267,
+              0.0039508371675536615,
+              0.9958371322152252
+            ],
+            "h_J_mol": -36058.05413025807,
+            "F_kmol_h": 141.489,
+            "flow_kmol_h": {
+              "hydrogen": 0.03,
+              "methane": 0.559,
+              "toluene": 140.9
+            }
+          }
+        ],
+        "h_J_mol": -36058.05413025807,
+        "H_kW": -1417.1716724544679,
+        "MW": 91.81866985843422,
+        "warnings": [
+          "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 311.15 K is outside that range."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Hydrogen",
+              "Methane"
+            ],
+            "set": "fitted-hu2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 24 bubble pressures of 1 articles (Hu et al. (2014); each article the same total weight), 100.1-120.5 K, 237-2272 kPa: AAD 4.5 % in P (max 22.3 %), gas solubility at the measured T and P AAD 5.3 % (max 18.1 %); data: validation/data/eos/thermoml_hydrogen_methane_10-1016-j-fluid-2014-01-002.json; T = 100.1-120.5 K, P = 237-2272 kPa",
+            "source_ids": [
+              "hu2014-hydrogen-methane"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Toluene"
+            ],
+            "set": "fitted-simnick1978-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.4081, b = -300.46 K; constant k_ij 0.5074: AAD 11.5 % in P) to the 60 bubble pressures of 3 articles (Simnick et al. (1978), Saajanlehto et al. (2014), Aslam et al. (2016); each article the same total weight), 293-575.15 K, 510-25370 kPa: AAD 6.4 % in P (max 27.1 %), gas solubility at the measured T and P AAD 8.2 % (max 26.6 %), 0.0297 in y (max 0.1048, 25 points); data: validation/data/eos/sds56_hydrogen_toluene_simnick1978.json, validation/data/eos/thermoml_hydrogen_toluene_10-1016-j-fluid-2014-08-035.json, validation/data/eos/aslam2016_hydrogen_toluene.json; T = 293-575.15 K, P = 510-25370 kPa",
+            "source_ids": [
+              "simnick1978-hydrogen-toluene",
+              "saajanlehto2014-hydrogen-toluene",
+              "aslam2016-hydrogen-toluene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Toluene"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep srk.ipd (ChemSep, Artistic License 2.0): Methane/Toluene p474",
+            "source_ids": [
+              "chemsep-eos-ipd"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {},
+    "blocks": {
+      "F": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "P": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "F",
+      "P"
+    ],
+    "loops": [],
+    "balance": {
+      "material_kmol_h": {
+        "hydrogen": 0,
+        "methane": 0,
+        "toluene": 0
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 0.0141489,
+      "energy_kW": 0
+    }
+  },
+  "checks": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "blocks": {
+      "F": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "P": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.0141489,
+    "loops": []
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [],
+    "warnings": []
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "c01837dee2de65d9",
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "databank_hash": "f18e65d2d8fda412",
+    "user_data_hash": null,
+    "engine_commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+    "engine_local_changes": false
+  },
+  "run": {
+    "id": "run-mxkvm1dg-1",
+    "input_hash": "c01837dee2de65d9",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "done",
+    "elapsed_ms": 23.694019999999995,
+    "timing": {
+      "total_s": 0.013,
+      "blocks": {
+        "F": {
+          "calls": 1,
+          "s": 0.009
+        },
+        "P": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [],
+      "columnRestart": "previous"
+    }
+  }
+}

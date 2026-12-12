@@ -1,0 +1,121 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "53811d2f15fbc8f6",
+    "databank_hash": "f18e65d2d8fda412",
+    "user_data_hash": null,
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "components": [
+      "hydrogen",
+      "methane",
+      "toluene"
+    ],
+    "run_id": "run-mxkvm1l0-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/e04-t3-1-T400-VF0.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/e04-t3-1-T400-VF0.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 22.249855999999994,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.013,
+    "blocks_calculated": 2,
+    "block_calls": 2,
+    "slowest_blocks": [
+      {
+        "block": "F",
+        "s": 0.009,
+        "calls": 1
+      },
+      {
+        "block": "P",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.0141489,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Hydrogen + Methane: SRK k_ij set at 400 K is 279.5 K above its range (100.1-120.5 K): the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K). This is an extrapolation, not data. Where: F."
+    ],
+    "streams": {
+      "count": 1,
+      "distinct": 1,
+      "messages": [
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 400.00 K is outside that range.",
+          "streams": [
+            "s"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "1 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "1 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "0 entries",
+    "$.value.blocks": "2 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "2 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "2 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "3 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
