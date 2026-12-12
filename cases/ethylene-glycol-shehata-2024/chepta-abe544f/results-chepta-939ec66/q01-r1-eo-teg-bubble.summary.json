@@ -1,0 +1,137 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "cb715b42ca72a8db",
+    "databank_hash": "7f8ad8ad5ecef66c",
+    "user_data_hash": null,
+    "method": {
+      "model": "WILSON",
+      "vapour": "ideal"
+    },
+    "components": [
+      "ethylene-oxide",
+      "triethylene-glycol"
+    ],
+    "run_id": "run-mxkvmodi-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/ethylene-glycol-shehata-2024/chepta-abe544f/results-chepta-939ec66/q01-r1-eo-teg-bubble.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/ethylene-glycol-shehata-2024/chepta-abe544f/results-chepta-939ec66/q01-r1-eo-teg-bubble.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 57.743442999999985,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.01,
+    "blocks_calculated": 2,
+    "block_calls": 2,
+    "slowest_blocks": [
+      {
+        "block": "EO",
+        "s": 0.007,
+        "calls": 1
+      },
+      {
+        "block": "P",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.116,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "set": "estimated-mod-unifac-2",
+        "tier": "predicted"
+      }
+    ],
+    "missing_pairs": [],
+    "estimated_pairs": [
+      {
+        "pair": [
+          "Ethylene oxide",
+          "Triethylene glycol"
+        ],
+        "ideal": false,
+        "message": "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+        "method": "Modified UNIFAC 2.0",
+        "params": {
+          "b_ij": 187.7697,
+          "b_ji": 65.452404
+        },
+        "T_K": [
+          283.66,
+          416.83,
+          550
+        ],
+        "rms_ln_gamma": 0.339
+      }
+    ],
+    "notes": [],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Ethylene oxide: liquid heat capacity at 422.69 K is 5.71 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: EO."
+    ],
+    "streams": {
+      "count": 3,
+      "distinct": 3,
+      "messages": [
+        {
+          "warning": "Wilson at 3534 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "streams": [
+            "s"
+          ]
+        },
+        {
+          "warning": "Ethylene oxide + Triethylene glycol: no measured Wilson parameters; estimated from Modified UNIFAC 2.0 (predicted, not data). The estimate follows Modified UNIFAC 2.0 within 0.339 in ln gamma (root mean square; at most 1.56).",
+          "streams": [
+            "s"
+          ]
+        },
+        {
+          "warning": "Ethylene oxide: liquid heat capacity at 422.69 K is 5.71 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "s"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "1 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "1 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "0 entries",
+    "$.value.blocks": "2 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "2 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "2 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "1 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
