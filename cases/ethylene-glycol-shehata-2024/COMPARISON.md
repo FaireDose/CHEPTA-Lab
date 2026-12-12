@@ -342,6 +342,14 @@ column.
   - whether w01's purity (+0.19 points, the purer side) counts as "met";
   - if it does not, whether the top stream should be sized to the paper's purity instead of the grade.
 
+## Replay on CHEPTA main 939ec66 (Lab Turn 5, 2026-12-12): nothing moves
+
+The compared plant run w01-r2 and the public requests q01, q03, q04, a03, a05 were replayed unchanged on CHEPTA main
+939ec66 (`which.engine.commit` 939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0, `local_changes: false`). Every number is identical to
+abe544f, so every item above keeps its verdict, and the draft verdict stays **partial** (MEG purity +0.19 points).
+Table and details: [chepta-abe544f/results-chepta-939ec66/README.md](chepta-abe544f/results-chepta-939ec66/README.md).
+Draft, AI session; no person has checked it.
+
 ## Chepta 0.6.4 (Lab Turn 1, 2026-12-08): unit by unit, plant not closed
 
 ### Summary

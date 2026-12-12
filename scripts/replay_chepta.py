@@ -46,18 +46,33 @@ def main():
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--time-ms", default="1800000")
     ap.add_argument("--wall-s", type=int, default=0, help="Lab's own stop (0: time-ms/1000 + 300)")
+    ap.add_argument("--engine-dir", help="a CHEPTA clone built from source (npm run build); runs bin/chepta.mjs with node "
+                    "instead of the npm pin. Needs --engine-commit; results go to results-chepta-<7-char commit>/")
+    ap.add_argument("--engine-commit", help="the full commit the clone is checked out at (verified with git)")
     ap.add_argument("runs", nargs="+")
     a = ap.parse_args()
     case = (ROOT / a.case).resolve()
-    chepta = ROOT / "node_modules" / ".bin" / "chepta"
-    version = subprocess.run([str(chepta), "--version"], capture_output=True, text=True).stdout.strip()
-    pin = json.loads((ROOT / "package.json").read_text())["dependencies"]["chepta"]
-    if version != pin:
-        sys.exit(f"node_modules has chepta {version!r}, package.json pins {pin}; run npm ci")
+    source = bool(a.engine_dir)
+    if source:
+        eng = Path(a.engine_dir).resolve()
+        head = subprocess.run(["git", "-C", str(eng), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(eng), "status", "--porcelain", "--untracked-files=no"],
+                               capture_output=True, text=True).stdout.strip()
+        if not a.engine_commit or head != a.engine_commit or dirty:
+            sys.exit(f"engine clone is at {head!r} (local changes: {bool(dirty)}), asked {a.engine_commit!r}")
+        chepta = [str(eng / "bin" / "chepta.mjs")]
+        chepta = ["node"] + chepta
+        version = a.engine_commit[:7]
+    else:
+        chepta = [str(ROOT / "node_modules" / ".bin" / "chepta")]
+        version = subprocess.run(chepta + ["--version"], capture_output=True, text=True).stdout.strip()
+        pin = json.loads((ROOT / "package.json").read_text())["dependencies"]["chepta"]
+        if version != pin:
+            sys.exit(f"node_modules has chepta {version!r}, package.json pins {pin}; run npm ci")
     out = case / f"results-chepta-{version}"
     out.mkdir(exist_ok=True)
     wall = a.wall_s or int(a.time_ms) // 1000 + 300
-    lock = json.loads((ROOT / "package-lock.json").read_text())["packages"]["node_modules/chepta"]
+    lock = {} if source else json.loads((ROOT / "package-lock.json").read_text())["packages"]["node_modules/chepta"]
 
     def one(spec):
         src = case / f"{spec}.request.json"
@@ -73,7 +88,7 @@ def main():
                 shutil.copyfile(src, f)
         res_f = out / f"{run_id}.output.json"
         t0 = datetime.datetime.now(datetime.timezone.utc)
-        cmd = [str(chepta), "request", "--time-ms", a.time_ms, "--summary", "--out", str(res_f), str(f)]
+        cmd = chepta + ["request", "--time-ms", a.time_ms, "--summary", "--out", str(res_f), str(f)]
         try:
             p = subprocess.run(cmd, capture_output=True, text=True, timeout=wall)
         except subprocess.TimeoutExpired:
@@ -90,7 +105,7 @@ def main():
         run = res.get("run") or {}
         err = res.get("error") or {}
         rec = {"id": run_id, "replay_of": f"{spec}", "source_request_sha256": sha(src),
-               "command": f"chepta request --time-ms {a.time_ms} --summary --out {res_f.name} {f.name}",
+               "command": f"{'node bin/chepta.mjs' if source else 'chepta'} request --time-ms {a.time_ms} --summary --out {res_f.name} {f.name}",
                "started_at": t0.isoformat(), "wall_s": round((t1 - t0).total_seconds(), 1),
                "exit_code": p.returncode, "exit_meaning": EXIT.get(p.returncode, "unknown"),
                "outcome": res.get("outcome"), "error_code": err.get("code"), "error_message": err.get("message"),
@@ -101,9 +116,10 @@ def main():
             print(run_id, rec["exit_meaning"], rec["timing_total_s"], (err.get("message") or "")[:200], flush=True)
             mf = out / "run-manifest.json"
             man = json.loads(mf.read_text()) if mf.exists() else {"runs": []}
-            man.update({"engine": f"chepta {version} (npm, Lab's pin; integrity {lock.get('integrity')})",
-                        "chepta_tag_commit": TAG_COMMIT.get(version),
-                        "reporting_note": "on chepta 0.6.4 a result's which.engine.commit is null (on 0.6.3 it named the caller's, Lab's, HEAD); CHEPTA's version is which.engine.library and the engine line above (corrected 2026-12-04 after the AI review, finding 9)",
+            man.update({"engine": (f"chepta main {a.engine_commit} (built from source; library reports 0.6.4; local_changes false)"
+                                   if source else f"chepta {version} (npm, Lab's pin; integrity {lock.get('integrity')})"),
+                        "chepta_tag_commit": a.engine_commit if source else TAG_COMMIT.get(version),
+                        "reporting_note": ("source build: which.engine.commit and local_changes are read from each summary" if source else "on chepta 0.6.4 a result's which.engine.commit is null (on 0.6.3 it named the caller's, Lab's, HEAD); CHEPTA's version is which.engine.library and the engine line above (corrected 2026-12-04 after the AI review, finding 9)"),
                         "node": subprocess.run(["node", "--version"], capture_output=True, text=True).stdout.strip(),
                         "interface": "chepta request --time-ms N --summary --out RESULT <file> (command line)",
                         "runner": "scripts/replay_chepta.py", "runner_sha256": sha(__file__),
