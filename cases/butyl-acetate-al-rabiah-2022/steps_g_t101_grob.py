@@ -78,3 +78,9 @@ for rid, pairs in [("g05-diag-ideal-acid+buac", ["acetic-acid+n-butyl-acetate"])
                    ("g05-diag-ideal-acid+buoh", ["acetic-acid+1-butanol"]),
                    ("g05-diag-ideal-acid+buac-buac+water", ["acetic-acid+n-butyl-acetate", "n-butyl-acetate+water"])]:
     RUNS.append((rid, diag(pairs), "diagnostic: pairs ideal " + ", ".join(pairs)))
+
+# 6. the paper's specifications again, at the column size g03 shows can separate (added after g03-N80-fs40-R10)
+for N, fs in [(80, 40), (100, 50), (120, 60)]:
+    RUNS.append((f"g06-t101-paperspecs-N{N}-fs{fs}", t101(N, fs, specs=PAPER_SPECS), "paper's purity + recovery, larger column"))
+for R in [8.0, 12.0, 15.0]:
+    RUNS.append((f"g06-t101-N80-fs40-R{R}-B101", t101(80, 40, R=R, B=101.0), "reflux scan at 80/40, bottoms 101.0"))
