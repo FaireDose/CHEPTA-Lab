@@ -126,7 +126,7 @@ T-103 20/8/R2/bottoms 439.95, make-up 0.07, direct substitution at 1e-5, and the
 | Run | T-101 | T-102 flow specification | Outcome | Time |
 |---|---|---|---|---:|
 | h01 | paper's purity + recovery | bottoms 524.82 (c03a) | **not converged**: 400 passes. The tears drift by −0.084 kmol/h acid and +0.084 water per pass. T-102's fixed bottoms takes water into the recycle (k01: 0.61 kmol/h), and with the total fixed, the acid is pushed out | 803 s |
-| h02 | paper's purity + recovery | water recovery 0.999 | see `runs.json` and the case's COMPARISON.md, section 8 | |
+| h02 | paper's purity + recovery | water recovery 0.999 | **not converged**: 400 passes, +0.025 kmol/h acid per pass. The imposed purity fixes the product's impurities (about 1.09 kmol/h); the diol make-up takes 0.07 of them, so less acid can leave than the fresh excess brings (COMPARISON.md, section 8) | 1227 s |
 | **h03** | **reflux 13.78, boil-up 29.34** (g06's ratios, not paper values) | water recovery 0.999 | **closed**: `outcome: ok`, `status: done`, 40 passes, tears 8.56e-6 ≤ 1e-5, no `BALANCE` warning, every column converged and every specification met, no stand-in | 809 s |
 
 h03 sets T-101 by ratios so that the product's purity and flow are predicted. With the paper's purity as a

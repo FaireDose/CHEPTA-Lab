@@ -427,7 +427,13 @@ paper's simulator found it, consistent with the paper's milder property set (T10
   fixed bottoms takes water into the recycle (k01: 0.61 kmol/h on the paper's stream 5), and because the total is
   fixed, acid leaves in the wastewater instead. This is the same kind of drift as c02b–c02e (section 4), now from the
   other end of the flow balance. Hence T-102's water recovery in h02 and h03.
-- **h02** (T-101 on the paper's purity and recovery; T-102 on water recovery 0.999): H02_RESULT
+- **h02** (T-101 on the paper's purity and recovery; T-102 on water recovery 0.999): **not converged** in 400 passes (1227 s). The tears gain 0.025 kmol/h acid per pass, steady
+  for 397 passes. Lab's reading (derived, not a CHEPTA statement): with the paper's purity (0.989109) and ester
+  recovery (0.991071) imposed, the product's impurity flow is fixed at about 98.97 / 0.989109 − 98.97 ≈ 1.09 kmol/h.
+  In CHEPTA the diol make-up (0.07 kmol/h) leaves with the product (h03: 0.069), so about 1.02 kmol/h is left for the
+  acid, below the 1.04 kmol/h fresh-acid excess. The acid then has no full exit and accumulates, at about the rate
+  CHEPTA reports. The paper's own product carries no diol. Imposing the paper's purity is therefore over-specified in
+  CHEPTA's plant, and h03 sets T-101 by ratios instead.
 
 ### Adjustments added on 939ec66 (to section 5)
 
