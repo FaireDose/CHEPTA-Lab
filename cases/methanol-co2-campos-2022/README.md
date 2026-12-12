@@ -1,5 +1,10 @@
 # CO2 + H2 to methanol plant (Lacerda de Oliveira Campos et al. 2022): one-step process, prepared for CHEPTA
 
+> **Replay on CHEPTA main 939ec66 (Lab Turn 5, 2026-12-12; draft, AI session, no review recorded):** the compared run
+> `plant-pr-B4581` moves slightly (31-MEOH 4,550.5 kmol/h at 99.706 mol %; water purity unchanged) and every compared item stays on
+> the same side of its tolerance. Three duties are outside ±10 % and not excused, on 0.6.4 as well: column reboiler +21 %,
+> HE1 -42 %, HE2 -29 %. See [results-chepta-939ec66/README.md](results-chepta-939ec66/README.md).
+
 > **Disposition (the maintainer, 2026-12-08): accepted for comparison with the paper.** Plain-language brief:
 > [docs/plants/methanol.md](../../docs/plants/methanol.md). Method: Peng–Robinson with binary interaction coefficients;
 > the water-rich bottoms 30-WATER fixed at 4,581 kmol/h (**imposed**, the paper's own flow). Predicted against the
