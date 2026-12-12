@@ -84,3 +84,12 @@ for N, fs in [(80, 40), (100, 50), (120, 60)]:
     RUNS.append((f"g06-t101-paperspecs-N{N}-fs{fs}", t101(N, fs, specs=PAPER_SPECS), "paper's purity + recovery, larger column"))
 for R in [8.0, 12.0, 15.0]:
     RUNS.append((f"g06-t101-N80-fs40-R{R}-B101", t101(80, 40, R=R, B=101.0), "reflux scan at 80/40, bottoms 101.0"))
+
+# 7. T-101 set by ratios only (reflux and boil-up from g06-t101-paperspecs-N80-fs40), so that in the plant the product's
+#    purity and flow are predicted, not imposed (pass criteria, item 3)
+G07 = t101(80, 40)
+for _b in G07["input"]["flowsheet"]["blocks"]:
+    if _b["id"] == "T101":
+        _b["spec"]["reflux_ratio"] = 13.780458459471042
+        _b["spec"]["boilup_ratio"] = 29.34245288713444
+RUNS.append(("g07-t101-N80-fs40-R13.78-BR29.34", G07, "reflux + boil-up ratio from g06 (not paper values)"))

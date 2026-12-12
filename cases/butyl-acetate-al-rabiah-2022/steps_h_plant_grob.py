@@ -47,3 +47,34 @@ def report(rid):
     for sid in ("7", "10", "12", "5"):
         fl = st[sid]["flow_kmol_h"]
         print(f"   {sid}: " + " ".join(f"{k[:6]} {v:.3f}" for k, v in fl.items()), f"T {st[sid]['T_K']:.1f}", flush=True)
+
+
+def plant_wrec(wrec=0.999):
+    """h02: as h01, with T-102 given the water recovery to the distillate (0.999, k02) in place of c03a's bottoms
+    524.82 kmol/h. Why: in h01 the fixed bottoms let water into recycle 12 (k01: 0.61 kmol/h water in T-102's bottoms
+    on the paper's stream 5), and the tears drifted, -0.084 kmol/h acid and +0.084 water per pass, for 400 passes."""
+    r = plant()
+    for b in r["input"]["flowsheet"]["blocks"]:
+        if b["id"] == "T102":
+            b["spec"].pop("bottoms_kmol_h", None)
+            b["spec"]["specifications"] = [{"kind": "recovery", "product": "distillate", "component": "water", "value": wrec}]
+    return r
+
+
+RUNS.append(("h02-plant-t101rigorous-t102wrec0.999", plant_wrec(), "whole plant, rigorous T-101, T-102 water recovery 0.999"))
+
+
+def plant_ratios(wrec=0.999):
+    """h03: as h02, with T-101 set by its reflux ratio 13.78 and boil-up ratio 29.34 (g06/g07, not paper values) in
+    place of the paper's purity and recovery, so that the product's purity and flow are predicted (pass criteria,
+    item 3: a column specification equal to a paper value is not agreement)."""
+    r = plant_wrec(wrec)
+    for b in r["input"]["flowsheet"]["blocks"]:
+        if b["id"] == "T101":
+            b["spec"]["specifications"] = []
+            b["spec"]["reflux_ratio"] = 13.780458459471042
+            b["spec"]["boilup_ratio"] = 29.34245288713444
+    return r
+
+
+RUNS.append(("h03-plant-t101ratios-t102wrec0.999", plant_ratios(), "whole plant, T-101 by reflux + boil-up ratio, T-102 water recovery 0.999"))
