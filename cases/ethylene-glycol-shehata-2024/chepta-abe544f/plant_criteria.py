@@ -3,11 +3,13 @@ on branch claude/lab-turn3-start, PR #48, draft): compared quantities against Ta
 (../streams.json, ../equipment.json). Reader only: runs nothing. Prints a Markdown table.
   python3 plant_criteria.py <run id>"""
 import json
+import os
 import sys
 from pathlib import Path
 
 H = Path(__file__).resolve().parent
 CASE = H.parent
+RESULTS = os.environ.get("EG_RESULTS", "results")  # results-chepta-939ec66 for the replay
 ST = {s["stream"]: s for s in json.loads((CASE / "streams.json").read_text())["streams"]}
 
 
@@ -29,7 +31,7 @@ def row(name, ours, paper, tol, kind="pct", note=""):
 
 
 def main(rid):
-    d = json.loads((H / "results" / f"{rid}.output.json").read_text())
+    d = json.loads((H / RESULTS / f"{rid}.output.json").read_text())
     v = d["value"]
     S, B = v["streams"], v["blocks"]
     st = lambda b: B[b].get("state") or B[b].get("result") or {}
