@@ -1,0 +1,167 @@
+{
+ "source_id": "almutaz-2026",
+ "transcription": "From source/supplementary-S1.pdf (pdftotext -layout) and source/main-text.txt, 2026-12-12, Lab Turn 5 worker (AI); not checked by a person.",
+ "basis": [
+  {
+   "item": "simulator",
+   "value": "CHEMCAD 8.2, steady state",
+   "locator": "Table S1 'Simulation platform'"
+  },
+  {
+   "item": "property method",
+   "value": "SRK",
+   "locator": "Table S1 'Thermodynamic method'; main text Section 2.2"
+  },
+  {
+   "item": "components",
+   "value": [
+    "hydrogen",
+    "methane",
+    "benzene",
+    "toluene"
+   ],
+   "locator": "Table S1"
+  },
+  {
+   "item": "reaction",
+   "value": "C7H8 + H2 -> C6H6 + CH4",
+   "locator": "Table S1; Eq. (1)"
+  }
+ ],
+ "units": [
+  {
+   "unit": "reactor",
+   "spec": {
+    "model": "adiabatic stoichiometric",
+    "P_bar": 24,
+    "toluene_conversion": 0.75,
+    "feed": "stream 6 + part of compressed recycle (7)"
+   },
+   "locator": "Table S1 'Reactor representation', 'Reactor feed arrangement', 'Reactor pressure', 'Single-pass toluene conversion'",
+   "lab_use": "imposed (conversion-reactor, duty 0, 2400 kPa)"
+  },
+  {
+   "unit": "high-pressure flash",
+   "spec": {
+    "T_C": 38.0,
+    "P_bar": 23.9
+   },
+   "locator": "Table S2 stream 8; main text 'cooled to 38 °C and flashed'",
+   "lab_use": "imposed"
+  },
+  {
+   "unit": "low-pressure flash",
+   "spec": {
+    "T_C": 38.3,
+    "P_bar": 2.8
+   },
+   "locator": "Table S2 streams 17, 18",
+   "lab_use": "valve to 280 kPa + adiabatic flash (T calculated)"
+  },
+  {
+   "unit": "18-heater and stabiliser vessel",
+   "spec": {
+    "T_C": "not reported",
+    "P_bar": "not reported"
+   },
+   "locator": "Fig. 1 (Heater after stream 18, vessel before stream 10); no table entry",
+   "lab_use": "PREDECLARED item 5 / addendum item 4"
+  },
+  {
+   "unit": "benzene column",
+   "spec": {
+    "model": "shortcut FUG, Fenske feed tray, total condenser",
+    "P_bar": 2.5,
+    "dP_bar": 0.3,
+    "LK": "benzene, split 0.99",
+    "HK": "toluene, split 0.011428",
+    "R_over_Rmin": 1.3,
+    "reflux_computed": 1.48676
+   },
+   "locator": "Table S1 'Benzene column'",
+   "lab_use": "imposed except reflux (compared)"
+  },
+  {
+   "unit": "compressors",
+   "spec": {
+    "model": "polytropic",
+    "efficiency": 0.9
+   },
+   "locator": "Table S1 'Compressor model'",
+   "lab_use": "converted to isentropic (PREDECLARED item 2), k = 1.40"
+  },
+  {
+   "unit": "membrane (Copolymer IV)",
+   "spec": {
+    "H2_GPU": 700,
+    "CH4_GPU": 5.38,
+    "selectivity": 130,
+    "area_m2": 4000,
+    "flow": "countercurrent hollow fibre",
+    "permeate_P_bar": [
+     5,
+     10
+    ],
+    "segments": 100,
+    "fibre_length_m": 1,
+    "fibre_ID_um": 150,
+    "fibre_OD_um": 300,
+    "fibres": 5305170,
+    "bore_dP_bar_5bar_case": 0.183863
+   },
+   "locator": "Table 1 row 'Copolymer IV'; Table S3; Table S5",
+   "lab_use": "CHEPTA membrane block, 50 cells (100 post-hoc), no bore-side pressure loss (declared difference)"
+  },
+  {
+   "unit": "pretreatment",
+   "spec": "ideal component separator: aromatics from the membrane feed to the distillation feed",
+   "locator": "main text Section 2.5; Table S1 'Pretreatment arrangement'",
+   "lab_use": "separator (PRET)"
+  },
+  {
+   "unit": "added compressor (membrane case)",
+   "spec": "permeate to the suction pressure of the existing compressor",
+   "locator": "Table S3 note 'Compression arrangement'; main text Section 4.1",
+   "lab_use": "K2 to 2390 kPa, then K1 to 2550 kPa"
+  }
+ ],
+ "duties": [
+  {
+   "case": "Conventional",
+   "heating_GJ_h": 51.67,
+   "cooling_GJ_h": 55.52,
+   "compressor_kW": 41.91,
+   "fuel_gas_LHV_GJ_h": 151.9,
+   "reboiler_kW": 2336.31,
+   "locator": "Table S4 column 'Conventional'"
+  },
+  {
+   "case": "Single stage 5 bar",
+   "heating_GJ_h": 39.64,
+   "cooling_GJ_h": 47.57,
+   "compressor_kW": 1192.6,
+   "fuel_gas_LHV_GJ_h": 99.8,
+   "reboiler_kW": 2418.81,
+   "locator": "Table S4 column 'Single stage 5 bar'"
+  },
+  {
+   "case": "Single stage 10 bar",
+   "heating_GJ_h": 41.38,
+   "cooling_GJ_h": 47.1,
+   "compressor_kW": 579.1,
+   "fuel_gas_LHV_GJ_h": 105.2,
+   "reboiler_kW": 2418.66,
+   "locator": "Table S4 column 'Single stage 10 bar'"
+  },
+  {
+   "case": "Selected cascade",
+   "heating_GJ_h": 39.66,
+   "cooling_GJ_h": 47.59,
+   "compressor_kW": 1194.1,
+   "fuel_gas_LHV_GJ_h": 99.8,
+   "reboiler_kW": 2418.82,
+   "locator": "Table S4 column 'Selected cascade'"
+  }
+ ],
+ "duty_note": "Table S4 footnote: 'The reboiler is an individual equipment duty and must not be added to the aggregate heating requirement as an extra load.' Lab reads this as: the reboiler is already inside the heating total (CHEPTA's post-hoc run p01 gives 51.59 GJ/h with the reboiler included, 43.09 without). The predeclared definition (heaters, furnace, reboiler) is kept."
+}

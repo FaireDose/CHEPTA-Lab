@@ -1,0 +1,148 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "not_converged",
+  "error": {
+    "code": "NO_CONVERGENCE",
+    "message": "STAB, H2RATIO: the flowsheet could not be solved at HTR18 temperature = 396.597 K, the total flow of F3 = 84.8061 kmol/h (solve 7, Broyden iteration 3): The loop through SP2, MIX1, MIXH, PUMP, MIX2, HTR, FURN, MIXR, REAC, COOL, V1, PRET, VL1, MEM, V2, K2, HTR18, K1, V3, MIXC, COL did not converge: at iteration 4, Conversion reactor REAC: C7H8 + H2 -> C6H6 + CH4 (Eq. 1) at a conversion of 0.75 of Toluene needs 102.244 kmol/h of Hydrogen, but only 84.2364 kmol/h come in. Lower the conversion, or feed more Hydrogen. (on an accelerated guess, broyden, 83 % of the tear flows beyond the last pass's result; the last pass changed the tears by 8.84e-2. Check the specifications and the start values of the loop first; direct substitution, which never extrapolates, shows whether the guess was the cause). What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear streams (12, 11) close to the answer, another tear stream, another convergence method, or more iterations.",
+    "where": [],
+    "details": {
+      "loop": [
+        "V3",
+        "HTR18",
+        "V2",
+        "VL1",
+        "COL",
+        "MIXC",
+        "MIXH",
+        "SP2",
+        "K1",
+        "K2",
+        "MEM",
+        "PRET",
+        "V1",
+        "COOL",
+        "REAC",
+        "MIXR",
+        "FURN",
+        "HTR",
+        "MIX2",
+        "PUMP",
+        "MIX1"
+      ],
+      "tears": [
+        "12",
+        "11"
+      ],
+      "history": [
+        0.23989411206013347,
+        0.06914040603502021,
+        0.08843545573730646
+      ],
+      "safeguards": [
+        {
+          "iteration": 3,
+          "action": "bounded",
+          "fraction": 0.2443488068937852,
+          "reason": "the Broyden step would make 1 component flow negative (hydrogen in 12: -1120 kmol/h, the pass gave 366); the step beyond the pass's result was shortened to 0.244 of its length",
+          "negative": [
+            {
+              "tear": "12",
+              "component": "hydrogen",
+              "step_kmol_h": -1115.8294843091078,
+              "pass_kmol_h": 365.6556922440276,
+              "bounded_kmol_h": 3.656556922440302
+            }
+          ]
+        }
+      ],
+      "negligibleNegative": {
+        "passes": 1,
+        "largest_kmol_h": 5.5090219569970835e-39
+      },
+      "cause": "Conversion reactor REAC: C7H8 + H2 -> C6H6 + CH4 (Eq. 1) at a conversion of 0.75 of Toluene needs 102.244 kmol/h of Hydrogen, but only 84.2364 kmol/h come in. Lower the conversion, or feed more Hydrogen.",
+      "netChange_kmol_h": {
+        "hydrogen": -38.66866231481009,
+        "methane": 0.29719629036237905,
+        "benzene": 0.026407746835644952,
+        "toluene": 1.1437746295881688
+      },
+      "designSpecs": [
+        "STAB",
+        "H2RATIO"
+      ],
+      "at": {
+        "STAB": 396.59669737222566,
+        "H2RATIO": 84.80606793456262
+      },
+      "solves": 7,
+      "trail": [
+        {
+          "x": [
+            391.15,
+            115
+          ],
+          "reached": [
+            0.09075262554648868,
+            0.77915453879838
+          ]
+        },
+        {
+          "x": [
+            392.02,
+            115
+          ],
+          "reached": [
+            0.07675670543178915,
+            0.7819806621208402
+          ]
+        },
+        {
+          "x": [
+            391.15,
+            118.8
+          ],
+          "reached": [
+            0.09055471590727263,
+            0.8549096185039337
+          ]
+        },
+        {
+          "x": [
+            394.4865908095086,
+            305
+          ],
+          "reached": [
+            0.01746792910757653,
+            28.678247806890973
+          ]
+        },
+        {
+          "x": [
+            395.96281706605794,
+            146.54107739436662
+          ],
+          "reached": [
+            0.01277446784266572,
+            12.071252351577694
+          ]
+        }
+      ]
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "dd8e7a9a8ead7e31",
+    "engine_commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+    "engine_local_changes": false
+  },
+  "run": {
+    "id": "run-mxkvt8zh-1",
+    "input_hash": "dd8e7a9a8ead7e31",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "failed",
+    "elapsed_ms": 13697.146905000001
+  }
+}

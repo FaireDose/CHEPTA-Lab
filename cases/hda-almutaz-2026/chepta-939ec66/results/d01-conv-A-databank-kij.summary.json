@@ -1,0 +1,744 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "5a063aef6a56e709",
+    "databank_hash": "0a3ac79728212f2d",
+    "user_data_hash": null,
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "components": [
+      "hydrogen",
+      "methane",
+      "benzene",
+      "toluene"
+    ],
+    "run_id": "run-mxkw4qg7-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/d01-conv-A-databank-kij.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-939ec66/results/d01-conv-A-databank-kij.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 4977.513387,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 4.964,
+    "blocks_calculated": 27,
+    "block_calls": 729,
+    "slowest_blocks": [
+      {
+        "block": "K1",
+        "s": 2.013,
+        "calls": 38
+      },
+      {
+        "block": "MIXH",
+        "s": 1.98,
+        "calls": 38
+      },
+      {
+        "block": "VL1",
+        "s": 0.151,
+        "calls": 38
+      }
+    ],
+    "loops": [
+      {
+        "tears": [
+          "12",
+          "11"
+        ],
+        "passes": 5,
+        "s": 0.595
+      }
+    ],
+    "design_spec_evaluations": 5,
+    "columnRestart": "previous"
+  },
+  "design_specs": [
+    {
+      "id": "STAB",
+      "varied": {
+        "block": "HTR18",
+        "key": "T_K",
+        "value": 396.4848435934015,
+        "start": 391.15,
+        "min": 311.15,
+        "max": 398.15,
+        "unit": "K"
+      },
+      "target": {
+        "stream": "10",
+        "quantity": "component_flow_kmol_h",
+        "component": "methane",
+        "unit": "kmol/h",
+        "asked": 0.01,
+        "reached": 0.010000003061499977,
+        "residual": 3.0614999771416684e-9,
+        "tolerance": 0.000001,
+        "tolerance_default": true,
+        "absolute": false
+      },
+      "met": true,
+      "method": "brent",
+      "solves": 5,
+      "bracket": [
+        392.02,
+        396.4866132347191
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "tears": [
+        "12",
+        "11"
+      ],
+      "iterations": 5,
+      "last_change": 8.327543530319042e-9,
+      "tolerance": 1e-8
+    }
+  ],
+  "balance": {
+    "material_kmol_h": 0.000006703671004970602,
+    "energy_kW": -0.000006331006034088205,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.04097,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Benzene"
+        ],
+        "set": "fitted-connolly1962-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Benzene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Benzene",
+          "Toluene"
+        ],
+        "set": "fitted-li2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "PUMP",
+        "note": "Efficiency 75 % (a typical value; give the pump's own). Volume flow 15.161 m³/h from the liquid densities."
+      },
+      {
+        "block": "VL1",
+        "note": "Part of the liquid flashes across the valve: vapour fraction 0 to 0.02."
+      },
+      {
+        "block": "COL",
+        "note": "Shortcut column (Fenske, Underwood, Gilliland in Eduljee's form): constant relative volatility (taken at the feed's bubble point, 396.5 K) and constant molar overflow are assumed, and there must be no azeotrope between the keys. Gilliland's correlation is a fit to columns: its number of stages is an estimate."
+      },
+      {
+        "block": "COL",
+        "note": "25.21 equilibrium stages (the reboiler included, the total condenser not) at a reflux ratio of 1.552 (1.3 times the minimum, 1.194); at total reflux 12.01. Whole stages: 27 numbered from the top (1 the condenser), the feed on stage 15."
+      },
+      {
+        "block": "COL",
+        "note": "Pressure drop 30 kPa: the condenser and the distillate at 250 kPa (the top), the reboiler and the bottoms at 280 kPa (the bottom); the feed's q and the relative volatilities of Fenske and Underwood at 280 kPa (the feed's pressure), as DWSIM's shortcut column takes them at the feed's conditions. The stages between are not given pressures."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "PUMP",
+        "code": "DENSITY_MISSING",
+        "message": "Hydrogen (mole fraction 1.95e-41 in the liquid) has no liquid density here (Hydrogen: no liquid density (saturated) at 327.41 K, at or above its critical temperature (33.1443 K): there is no liquid there (its record covers 13.96-31.48 K)); it is left out of the liquid volume, an approximation of about its mole fraction in the power.",
+        "remedy": "Give a liquid density of Hydrogen in My data."
+      },
+      {
+        "block": "PUMP",
+        "code": "DENSITY_MISSING",
+        "message": "Methane (mole fraction 4.71e-33 in the liquid) has no liquid density here (Methane: no liquid density (saturated) at 327.41 K, at or above its critical temperature (190.564 K): there is no liquid there (its record covers 90.7-181.03 K)); it is left out of the liquid volume, an approximation of about its mole fraction in the power.",
+        "remedy": "Give a liquid density of Methane in My data."
+      }
+    ]
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Hydrogen + Methane: SRK k_ij set \"chemsep\" at 924.95 K is 751.3 K above its range (103.15-173.65 K): the set's temperature dependence is used as it is (fitted to data at 103.15-173.65 K). This is an extrapolation, not data. Where: F3, SP2, MIX1, MIXH, PUMP, MIX2, HTR, FURN, MIXR, REAC, COOL, V1, SP1, VL1, K1, V2, HTR18, V3, COL, PCOOL, VST, V17, VPRG, MIXF.",
+      "Methane + Benzene: SRK k_ij set \"chemsep\" at 308.6 K is 112.4 K below its range (421-501 K): the set's temperature dependence is used as it is (fitted to data at 421-501 K). This is an extrapolation, not data. Where: SP2, MIX1, MIXH, PUMP, MIX2, COOL, V1, SP1, VL1, K1, V2, HTR18, V3, COL, PCOOL, VST, V17, VPRG, MIXF.",
+      "Benzene + Toluene: SRK k_ij set at 308.6 K is 45.56 K below its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: SP2, MIX1, MIXH, PUMP, MIX2, COOL, V1, SP1, VL1, K1, V2, PCOOL, V17, VPRG, MIXF.",
+      "Benzene + Toluene: SRK k_ij set at 924.95 K is 545.81 K above its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: HTR, FURN, MIXR, REAC, HTR18, V3, COL, VST.",
+      "Methane: ideal-gas heat capacity at 924.95 K is 299.95 K above its range (90.7-625 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data. Where: FURN, MIXR, REAC.",
+      "Benzene: ideal-gas heat capacity at 924.95 K is 199.95 K above its range (278.68-725 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data. Where: FURN, MIXR, REAC.",
+      "Toluene: ideal-gas heat capacity at 924.95 K is 224.95 K above its range (178-700 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data. Where: FURN, MIXR, REAC.",
+      "Hydrogen + Benzene: SRK k_ij set at 924.95 K is 391.8 K above its range (303.15-533.15 K): its k_ij = 1.3707 - 331.44 K / T is held, joined smoothly over 10 K beyond 533.15 K, the nearer end of its data (303.15-533.15 K). This is an extrapolation, not data. Where: FURN, MIXR, REAC.",
+      "Methane + Benzene: SRK k_ij set \"chemsep\" at 924.95 K is 423.95 K above its range (421-501 K): the set's temperature dependence is used as it is (fitted to data at 421-501 K). This is an extrapolation, not data. Where: FURN, MIXR, REAC."
+    ],
+    "streams": {
+      "count": 164,
+      "distinct": 68,
+      "messages": [
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 298.15 K is outside that range.",
+          "streams": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "warning": "No databank SRK set for Hydrogen + Benzene: the default set \"fitted-connolly1962-etal\" (fitted) is used.",
+          "streams": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2a",
+            "h",
+            "4a",
+            "rin",
+            "9c",
+            "rc",
+            "prg",
+            "prgv",
+            "liq1",
+            "liq1v",
+            "17v",
+            "18h",
+            "stv",
+            "stvv",
+            "dist"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 298.15 K is outside that range.",
+          "streams": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 298.15 K is outside that range.",
+          "streams": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "warning": "No databank SRK set for Benzene + Toluene: the default set \"fitted-li2014\" (fitted) is used.",
+          "streams": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "15",
+            "16",
+            "17",
+            "18",
+            "2a",
+            "h",
+            "4a",
+            "rin",
+            "9c",
+            "rc",
+            "prg",
+            "prgv",
+            "liq1",
+            "liq1v",
+            "17v",
+            "18h",
+            "stv",
+            "stvv",
+            "dist"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 328.37 K is outside that range.",
+          "streams": [
+            "2"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 328.37 K is outside that range.",
+          "streams": [
+            "2"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 328.37 K is outside that range.",
+          "streams": [
+            "2"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 498.15 K is outside that range.",
+          "streams": [
+            "4"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 498.15 K is outside that range.",
+          "streams": [
+            "4"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 317.01 K is outside that range.",
+          "streams": [
+            "5",
+            "7",
+            "12"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 317.01 K is outside that range.",
+          "streams": [
+            "5",
+            "7",
+            "12"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 317.01 K is outside that range.",
+          "streams": [
+            "5",
+            "7",
+            "12"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 873.15 K is outside that range.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Benzene (1.3707 - 331.44 K / T) comes from data at 303.15-533.15 K; 873.15 K is outside that range.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 873.15 K is outside that range.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 873.15 K is outside that range.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "Methane: ideal-gas heat capacity at 873.15 K is 248.15 K above its range (90.7-625 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "Benzene: ideal-gas heat capacity at 873.15 K is 148.15 K above its range (278.68-725 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "Toluene: ideal-gas heat capacity at 873.15 K is 173.15 K above its range (178-700 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "6"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 311.15 K is outside that range.",
+          "streams": [
+            "8",
+            "15",
+            "9c",
+            "rc",
+            "prg",
+            "liq1"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 311.15 K is outside that range.",
+          "streams": [
+            "8",
+            "15",
+            "9c",
+            "rc",
+            "prg",
+            "liq1"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.15 K is outside that range.",
+          "streams": [
+            "8",
+            "15",
+            "9c",
+            "rc",
+            "prg",
+            "liq1"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 924.95 K is outside that range.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Benzene (1.3707 - 331.44 K / T) comes from data at 303.15-533.15 K; 924.95 K is outside that range.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 924.95 K is outside that range.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 924.95 K is outside that range.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "Methane: ideal-gas heat capacity at 924.95 K is 299.95 K above its range (90.7-625 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "Benzene: ideal-gas heat capacity at 924.95 K is 199.95 K above its range (278.68-725 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "Toluene: ideal-gas heat capacity at 924.95 K is 224.95 K above its range (178-700 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "9"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 396.48 K is outside that range.",
+          "streams": [
+            "10",
+            "18h",
+            "stv"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 396.48 K is outside that range.",
+          "streams": [
+            "10",
+            "18h",
+            "stv"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 396.48 K is outside that range.",
+          "streams": [
+            "10",
+            "18h",
+            "stv"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 422.54 K is outside that range.",
+          "streams": [
+            "11"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 422.54 K is outside that range.",
+          "streams": [
+            "11"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 330.01 K is outside that range.",
+          "streams": [
+            "16"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 330.01 K is outside that range.",
+          "streams": [
+            "16"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 330.01 K is outside that range.",
+          "streams": [
+            "16"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 311.84 K is outside that range.",
+          "streams": [
+            "17",
+            "18",
+            "liq1v"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 311.84 K is outside that range.",
+          "streams": [
+            "17",
+            "18",
+            "liq1v"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.84 K is outside that range.",
+          "streams": [
+            "17",
+            "18",
+            "liq1v"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 327.41 K is outside that range.",
+          "streams": [
+            "2a"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 327.41 K is outside that range.",
+          "streams": [
+            "2a"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 327.41 K is outside that range.",
+          "streams": [
+            "2a"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 311.89 K is outside that range.",
+          "streams": [
+            "h"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 311.89 K is outside that range.",
+          "streams": [
+            "h"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.89 K is outside that range.",
+          "streams": [
+            "h"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 318.93 K is outside that range.",
+          "streams": [
+            "4a"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 318.93 K is outside that range.",
+          "streams": [
+            "4a"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 318.93 K is outside that range.",
+          "streams": [
+            "4a"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 861.34 K is outside that range.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Benzene (1.3707 - 331.44 K / T) comes from data at 303.15-533.15 K; 861.34 K is outside that range.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 861.34 K is outside that range.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 861.34 K is outside that range.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "Methane: ideal-gas heat capacity at 861.34 K is 236.34 K above its range (90.7-625 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "Benzene: ideal-gas heat capacity at 861.34 K is 136.34 K above its range (278.68-725 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "Toluene: ideal-gas heat capacity at 861.34 K is 161.34 K above its range (178-700 K): the record's own equation is evaluated beyond its range (the Aly-Lee form, which follows the molecule's vibrational heat capacity). This is an extrapolation, not data.",
+          "streams": [
+            "rin"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 308.60 K is outside that range.",
+          "streams": [
+            "prgv"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 308.60 K is outside that range.",
+          "streams": [
+            "prgv"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 308.60 K is outside that range.",
+          "streams": [
+            "prgv"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 311.71 K is outside that range.",
+          "streams": [
+            "17v"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 311.71 K is outside that range.",
+          "streams": [
+            "17v"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.71 K is outside that range.",
+          "streams": [
+            "17v"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 395.95 K is outside that range.",
+          "streams": [
+            "stvv"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 395.95 K is outside that range.",
+          "streams": [
+            "stvv"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 395.95 K is outside that range.",
+          "streams": [
+            "stvv"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0459) comes from data at 103.15-173.65 K; 384.64 K is outside that range.",
+          "streams": [
+            "dist"
+          ]
+        },
+        {
+          "warning": "k_ij of Methane + Benzene (0.08) comes from data at 421-501 K; 384.64 K is outside that range.",
+          "streams": [
+            "dist"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "9 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "31 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "12 entries",
+    "$.value.blocks": "27 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "10 entries",
+    "$.value.loops": "1 entries",
+    "$.value.balance": "6 entries",
+    "$.checks.blocks": "27 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "6 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
