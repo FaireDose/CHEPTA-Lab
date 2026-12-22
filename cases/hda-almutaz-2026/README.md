@@ -11,6 +11,7 @@
 | Specification | `predeclared/PREDECLARED.md` amended by `predeclared/PREDECLARED_T5_ADDENDUM.md`, fixed before any run; fingerprints checked (`sha256sum -c predeclared/SHA256SUMS`: both OK) |
 | Verdict | **PARTIAL** for both cases ([COMPARISON.md](COMPARISON.md)). Both plants close (criterion 1); misses come from the predeclared stabiliser flash and fresh-gas rule. Post-hoc readings (separator stabiliser, fresh CH4 15.0) bring every quantity within tolerance except the small H2 residual in the 5-bar fuel gas |
 | Engine findings | CR-1: CHEPTA's shortcut column refuses a partial condenser when the distillate holds dissolved H2/CH4 (case-free request kept). T3-1 now solves on `939ec66` (bubble T 283.83 K, inside the k_ij join) |
+| Maintainer's decisions (2026-12-22, PR #53) | (1) the stabiliser is modelled as industry does it: a stabiliser column; (2) fresh methane is held at 15.0 kmol/h in the membrane cases (a feed specification from the paper's mass balance; no thermodynamic parameter involved); (3) CR-1 goes to CHEPTA (sent 2026-12-12). Written into `predeclared/PREDECLARED_T7_ADDENDUM.md` before any run |
 | Reviewed? | **no**: built by an AI session (Lab Turn 5, 2026-12-12); no AI review session and no person's spot check yet. Tasks draft |
 
 ## Files

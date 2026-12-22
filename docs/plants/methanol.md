@@ -7,8 +7,12 @@ no further runs. The case record owns the result and its revisions:
 **Lab Turn 5 (2026-12-12), against the pass criteria approved after that decision:** replayed on CHEPTA main `939ec66`,
 the plant still closes and the product and water purities hold. The duty checks the criteria left to confirm find three
 duties outside ±10 % that are not excused, the same on 0.6.4: column reboiler +21.0 %, HE1 −42.3 %, HE2 −28.9 %
-(PR #52). Under decision 1 they are being explained; until then the pass-criteria verdict is partial. The maintainer's
-acceptance above is unchanged.
+(PR #52). PR #54 explains them:
+- HE1 and HE2 follow from the smaller CO2 recycle;
+- the reboiler is explained by the property model and the dissolved CO2.
+
+**The maintainer, 2026-12-22, on PR #54:** HE1 and HE2 are tagged as explained, and the reboiler (+21 %, tolerance
+unchanged) meets the criteria. The pass-criteria verdict is complete. The acceptance above is unchanged.
 
 ## The plant in ordinary words
 

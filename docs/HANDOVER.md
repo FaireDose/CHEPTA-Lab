@@ -346,6 +346,29 @@ Work, at most two workers at a time:
 3. Methanol PR rerun and an ethylene glycol replay on `939ec66`; then the ethyl acetate plant-wide one-pin comparison.
 4. Turn end: an engine-safe summary to CHEPTA's coordinator, then the message that Lab's turn has ended.
 
+**Turn 5 ended on 2026-12-12.** Lab sent the case-free summary to CHEPTA's coordinator, with CR-1: the shortcut column
+refuses a partial condenser when dissolved gases are present. Lab then told CHEPTA its turn had ended. PRs #51-#55.
+
+**The maintainer's decisions on the Turn 5 PRs (2026-12-22):**
+- **Butyl acetate (#51):** T-101 at 80 stages is accepted ("ok i accept the 80 stages"). The steam figure counts and
+  is reported ("ok"). The case is released ("can have a release").
+- **HDA (#53):**
+  - The stabiliser follows industrial practice ("what is in industry done we go with that recommendation"): a
+    stabiliser column.
+  - Fresh methane is held at 15.0 kmol/h ("if that is ok with the thermodynamics and makes is work yes"). This is a
+    feed specification from the paper's mass balance; no property parameter is involved.
+  - CR-1 goes to CHEPTA ("ok"; already sent).
+  - Written before any run in `cases/hda-almutaz-2026/predeclared/PREDECLARED_T7_ADDENDUM.md`.
+- **Methanol (#54):** HE1 and HE2 are tagged as explained ("i am ok that the HEs are tagged as solved"). The
+  reboiler, explained but outside ±10 %, meets the criteria ("ok, meets").
+- **Ethyl acetate (#55):** the worker's three recommendations are accepted ("Accept EA advice"):
+  - the pass-criteria row is updated from the one-pin comparison; the verdict stays partial;
+  - the brief's −1.2 to +6.5 % range (from the 0.6.2 plant) is corrected;
+  - column 11's duties are excused, since they follow the imposed distillate.
+
+**Next Lab turn (after CHEPTA's coordinator says its turn has ended):** the HDA run under the T7 addendum, by one worker
+that opens one PR; nothing else is queued.
+
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 
 The maintainer's list "20 advanced process-design studies" (3 December 2026; screened against Lab at 8e5ef70, no
