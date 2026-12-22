@@ -1,0 +1,212 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "f4a05be6131176cb",
+    "databank_hash": "2fb376c4b7fc1501",
+    "user_data_hash": null,
+    "method": {
+      "model": "UNIQUAC",
+      "vapour": "ideal"
+    },
+    "components": [
+      "ethanol",
+      "water",
+      "ethyl-acetate",
+      "acetic-acid"
+    ],
+    "run_id": "run-mxz2yd25-1",
+    "input_file": "loopA.json",
+    "full_result_file": "chepta_loopA.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 37776.806291999994,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 37.764,
+    "blocks_calculated": 6,
+    "block_calls": 21,
+    "slowest_blocks": [
+      {
+        "block": "C",
+        "s": 37.488,
+        "calls": 6
+      },
+      {
+        "block": "M",
+        "s": 0.244,
+        "calls": 6
+      },
+      {
+        "block": "F",
+        "s": 0.014,
+        "calls": 1
+      }
+    ],
+    "loops": [
+      {
+        "tears": [
+          "R"
+        ],
+        "passes": 6,
+        "s": 37.742000000000004
+      }
+    ],
+    "columnRestart": "previous"
+  },
+  "loops": [
+    {
+      "tears": [
+        "R"
+      ],
+      "iterations": 6,
+      "last_change": 5.706815709566442e-10,
+      "tolerance": 1e-8
+    }
+  ],
+  "balance": {
+    "material_kmol_h": 2.414763002889231e-7,
+    "energy_kW": 0.00004338574217399582,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.5350000100000001,
+    "warnings": null
+  },
+  "columns": {
+    "C": {
+      "converged": true,
+      "iterations": 1,
+      "specifications": [
+        {
+          "label": "the mass fraction of Water in the bottoms",
+          "asked": 0.9999,
+          "achieved": 0.9999000000000001,
+          "unit": "mass fraction",
+          "met": true
+        }
+      ]
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Ethanol",
+          "Water"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-calvar2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Acetic acid"
+        ],
+        "set": "fitted-zhu2013",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-grande2005-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Acetic acid"
+        ],
+        "set": "fitted-chang2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethyl acetate",
+          "Acetic acid"
+        ],
+        "set": "fitted-brandt2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "C",
+        "note": "Rigorous column: 18 stages (1 the total condenser, 18 the reboiler), feed on stage 9, at 100 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "C",
+        "note": "Two liquids were looked for on every stage (phases VLL); every stage holds one liquid."
+      },
+      {
+        "block": "C",
+        "note": "Design specifications: the mass fraction of Water in the bottoms: asked 0.9999, reached 0.9999 mass fraction. Found for them: distillate_kmol_h 846.204, by an outer loop around the stage solver (1 columns solved); each specification is met within a scaled tolerance of 0.000001 (state.design_specifications)."
+      },
+      {
+        "block": "C",
+        "note": "Vapour by the chemical theory for Acetic acid: monomers and dimers in equilibrium on every stage (the stage's apparent mole fractions count a dimer as two molecules); the vapour's enthalpy holds the enthalpy of dimerization. Cross-dimers between two acids are not modelled."
+      },
+      {
+        "block": "C",
+        "note": "UNIQUAC parameters of Water + Ethyl acetate come from data at 273.35-343.55 K; the stages' 355.76-372.75 K are outside that range."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "C",
+        "code": "FEED_TWO_LIQUIDS",
+        "message": "The feed (stage 9) holds two liquids at its own temperature and pressure (the second, Ethyl acetate-rich, 4.017 % of the column's feed in mol, 10.41 % by mass). A column is normally fed one liquid: put a decanter before the column.",
+        "remedy": "Separate the two liquids first (a Flash drum as a decanter, or the Decanter), and feed the column the liquid it should distil; or turn on two liquids on the stages (phases \"VLL\")."
+      }
+    ]
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Water + Ethyl acetate: UNIQUAC set at 372.75 K is 29.2 K above its range (273.35-343.55 K): the set's temperature dependence is used as it is (fitted to data at 273.35-343.55 K). This is an extrapolation, not data. Where: C, S."
+    ],
+    "streams": {
+      "count": 1,
+      "distinct": 1,
+      "messages": [
+        {
+          "warning": "UNIQUAC parameters of Water + Ethyl acetate come from data at 273.35-343.55 K; 372.75 K is outside that range.",
+          "streams": [
+            "3"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "1 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "6 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "6 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "1 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "6 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "6 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
