@@ -1,0 +1,1303 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "hydrogen",
+      "methane",
+      "benzene",
+      "toluene"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Hydrogen + Methane",
+        "property": "SRK k_ij set",
+        "kind": "pairSet",
+        "range": [
+          100.1,
+          120.5
+        ],
+        "at": 396.4839683874997,
+        "side": "above",
+        "distance": 275.9839683874997,
+        "how": "the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K)",
+        "message": "Hydrogen + Methane: SRK k_ij set at 396.48 K is 275.98 K above its range (100.1-120.5 K): the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K). This is an extrapolation, not data. Where: FEED, STAB.",
+        "where": [
+          "FEED",
+          "STAB"
+        ],
+        "short": "Hydrogen + Methane: SRK k_ij set extrapolated 275.98 K above its range"
+      },
+      {
+        "component": "Benzene + Toluene",
+        "property": "SRK k_ij set",
+        "kind": "pairSet",
+        "range": [
+          354.16,
+          379.14
+        ],
+        "at": 311.1539256965493,
+        "side": "below",
+        "distance": 43.0060743034507,
+        "how": "the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K)",
+        "message": "Benzene + Toluene: SRK k_ij set at 311.15 K is 43.01 K below its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: FEED, STAB.",
+        "where": [
+          "FEED",
+          "STAB"
+        ],
+        "short": "Benzene + Toluene: SRK k_ij set extrapolated 43.01 K below its range"
+      },
+      {
+        "component": "Benzene + Toluene",
+        "property": "SRK k_ij set",
+        "kind": "pairSet",
+        "range": [
+          354.16,
+          379.14
+        ],
+        "at": 396.4839683874997,
+        "side": "above",
+        "distance": 17.34396838749973,
+        "how": "the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K)",
+        "message": "Benzene + Toluene: SRK k_ij set at 396.48 K is 17.34 K above its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: STAB.",
+        "where": [
+          "STAB"
+        ],
+        "short": "Benzene + Toluene: SRK k_ij set extrapolated 17.34 K above its range"
+      }
+    ],
+    "streams": {
+      "10": {
+        "id": "10",
+        "name": null,
+        "spec": "PVF",
+        "components": [
+          "hydrogen",
+          "methane",
+          "benzene",
+          "toluene"
+        ],
+        "flow_kmol_h": {
+          "hydrogen": 1.7991821416225904e-15,
+          "methane": 3.7314734497653145e-10,
+          "benzene": 106.1528192428953,
+          "toluene": 34.9208117992286
+        },
+        "flows": [
+          1.7991821416225904e-15,
+          3.7314734497653145e-10,
+          106.1528192428953,
+          34.9208117992286
+        ],
+        "F_kmol_h": 141.07363104249706,
+        "mass_kg_h": 11509.340456554226,
+        "z": [
+          1.2753497080404803e-17,
+          2.6450538078524713e-12,
+          0.7524639329012366,
+          0.2475360670961184
+        ],
+        "T_K": 396.4839726224223,
+        "P_kPa": 280,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              1.2753497080404803e-17,
+              2.6450538078524713e-12,
+              0.7524639329012366,
+              0.2475360670961184
+            ],
+            "h_J_mol": -20046.449897524137,
+            "F_kmol_h": 141.07363104249706,
+            "flow_kmol_h": {
+              "hydrogen": 1.7991821416225904e-15,
+              "methane": 3.7314734497653145e-10,
+              "benzene": 106.1528192428953,
+              "toluene": 34.9208117992286
+            }
+          }
+        ],
+        "h_J_mol": -20046.449897524137,
+        "H_kW": -785.5626323764509,
+        "MW": 81.5839244478449,
+        "warnings": [
+          "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 396.48 K is outside that range.",
+          "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 396.48 K is outside that range."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Hydrogen",
+              "Methane"
+            ],
+            "set": "fitted-hu2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 24 bubble pressures of 1 articles (Hu et al. (2014); each article the same total weight), 100.1-120.5 K, 237-2272 kPa: AAD 4.5 % in P (max 22.3 %), gas solubility at the measured T and P AAD 5.3 % (max 18.1 %); data: validation/data/eos/thermoml_hydrogen_methane_10-1016-j-fluid-2014-01-002.json; T = 100.1-120.5 K, P = 237-2272 kPa",
+            "source_ids": [
+              "hu2014-hydrogen-methane"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Benzene"
+            ],
+            "set": "fitted-connolly1962-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.3707, b = -331.44 K; constant k_ij 0.3505: AAD 10.9 % in P) to the 74 bubble pressures of 3 articles (Connolly (1962), Thompson and Edmister (1965), Tsuji et al. (2005); each article the same total weight), 303.15-533.15 K, 525-27580 kPa: AAD 3.9 % in P (max 20.5 %), gas solubility at the measured T and P AAD 5.9 % (max 20.2 %), 0.0084 in y (max 0.039, 72 points); data: validation/data/eos/sds56_hydrogen_benzene_connolly1962.json, validation/data/eos/sds56_hydrogen_benzene_thompson1965.json, validation/data/eos/thermoml_hydrogen_benzene_10-1016-j-fluid-2004-07-013.json; T = 303.15-533.15 K, P = 525-27580 kPa",
+            "source_ids": [
+              "connolly1962-hydrogen-benzene",
+              "thompson1965-hydrogen-benzene",
+              "tsuji2005-hydrogen-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Toluene"
+            ],
+            "set": "fitted-simnick1978-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.4081, b = -300.46 K; constant k_ij 0.5074: AAD 11.5 % in P) to the 60 bubble pressures of 3 articles (Simnick et al. (1978), Saajanlehto et al. (2014), Aslam et al. (2016); each article the same total weight), 293-575.15 K, 510-25370 kPa: AAD 6.4 % in P (max 27.1 %), gas solubility at the measured T and P AAD 8.2 % (max 26.6 %), 0.0297 in y (max 0.1048, 25 points); data: validation/data/eos/sds56_hydrogen_toluene_simnick1978.json, validation/data/eos/thermoml_hydrogen_toluene_10-1016-j-fluid-2014-08-035.json, validation/data/eos/aslam2016_hydrogen_toluene.json; T = 293-575.15 K, P = 510-25370 kPa",
+            "source_ids": [
+              "simnick1978-hydrogen-toluene",
+              "saajanlehto2014-hydrogen-toluene",
+              "aslam2016-hydrogen-toluene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Benzene"
+            ],
+            "set": "fitted-lin1979",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 36 bubble pressures of 2 articles (Lin et al. (1979), Hughes et al. (2015); each article the same total weight), 278.15-501.2 K, 1987-24263 kPa: AAD 3.7 % in P (max 20.3 %), gas solubility at the measured T and P AAD 4 % (max 17.4 %), 0.05 in y (max 0.1384, 18 points); data: validation/data/eos/sds2728_methane_benzene_lin1979.json, validation/data/eos/thermoml_methane_benzene_10-1016-j-jct-2014-12-031.json; T = 278.15-501.2 K, P = 1987-24263 kPa",
+            "source_ids": [
+              "lin1979-methane-benzene",
+              "hughes2015-methane-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Toluene"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep srk.ipd (ChemSep, Artistic License 2.0): Methane/Toluene p474",
+            "source_ids": [
+              "chemsep-eos-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Benzene",
+              "Toluene"
+            ],
+            "set": "fitted-li2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/python/eos_fit_kij.py to the 11 bubble temperatures of Li et al. (2014) at 101.33 kPa: AAD 0.05 K in T (max 0.10 K), 0.0027 in y (max 0.0051); data: validation/data/eos/benzene_toluene_10-1016-j-fluid-2013-12-002_101.33kPa.json; P = 101.33 kPa, T = 354.16-379.14 K",
+            "source_ids": [
+              "li2014-benzene-toluene"
+            ]
+          }
+        ]
+      },
+      "18h": {
+        "id": "18h",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "hydrogen",
+          "methane",
+          "benzene",
+          "toluene"
+        ],
+        "flow_kmol_h": {
+          "hydrogen": 0.025864097998759338,
+          "methane": 0.5718915584849814,
+          "benzene": 106.20613753305472,
+          "toluene": 34.92134444399103
+        },
+        "flows": [
+          0.025864097998759338,
+          0.5718915584849814,
+          106.20613753305472,
+          34.92134444399103
+        ],
+        "F_kmol_h": 141.7252376335295,
+        "mass_kg_h": 11522.781204157414,
+        "z": [
+          0.00018249465254479406,
+          0.0040352132621838885,
+          0.7493805571007797,
+          0.2464017349844916
+        ],
+        "T_K": 353.15,
+        "P_kPa": 280,
+        "VF": 0.0013009611548594885,
+        "phases": [
+          {
+            "type": "vapour",
+            "name": "vapour",
+            "fraction": 0.0013009611548594885,
+            "composition": [
+              0.07556718108896526,
+              0.6085270237192074,
+              0.2793910984834439,
+              0.03651469670838326
+            ],
+            "h_J_mol": 2840.559277810252,
+            "F_kmol_h": 0.18437902882445198,
+            "flow_kmol_h": {
+              "hydrogen": 0.013933003460184909,
+              "methane": 0.11219962164678171,
+              "benzene": 0.05151385940057421,
+              "toluene": 0.006732544316911119
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 0.9986990388451406,
+            "composition": [
+              0.00008429434903949227,
+              0.0032477684632536124,
+              0.7499927916229654,
+              0.24667514556474157
+            ],
+            "h_J_mol": -26789.211931878697,
+            "F_kmol_h": 141.54085860470505,
+            "flow_kmol_h": {
+              "hydrogen": 0.011931094538574431,
+              "methane": 0.45969193683819976,
+              "benzene": 106.15462367365416,
+              "toluene": 34.91461189967412
+            }
+          }
+        ],
+        "h_J_mol": -26750.66475050752,
+        "H_kW": -1053.1234218390443,
+        "MW": 81.30366472873948,
+        "warnings": [
+          "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 353.15 K is outside that range."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Hydrogen",
+              "Methane"
+            ],
+            "set": "fitted-hu2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 24 bubble pressures of 1 articles (Hu et al. (2014); each article the same total weight), 100.1-120.5 K, 237-2272 kPa: AAD 4.5 % in P (max 22.3 %), gas solubility at the measured T and P AAD 5.3 % (max 18.1 %); data: validation/data/eos/thermoml_hydrogen_methane_10-1016-j-fluid-2014-01-002.json; T = 100.1-120.5 K, P = 237-2272 kPa",
+            "source_ids": [
+              "hu2014-hydrogen-methane"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Benzene"
+            ],
+            "set": "fitted-connolly1962-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.3707, b = -331.44 K; constant k_ij 0.3505: AAD 10.9 % in P) to the 74 bubble pressures of 3 articles (Connolly (1962), Thompson and Edmister (1965), Tsuji et al. (2005); each article the same total weight), 303.15-533.15 K, 525-27580 kPa: AAD 3.9 % in P (max 20.5 %), gas solubility at the measured T and P AAD 5.9 % (max 20.2 %), 0.0084 in y (max 0.039, 72 points); data: validation/data/eos/sds56_hydrogen_benzene_connolly1962.json, validation/data/eos/sds56_hydrogen_benzene_thompson1965.json, validation/data/eos/thermoml_hydrogen_benzene_10-1016-j-fluid-2004-07-013.json; T = 303.15-533.15 K, P = 525-27580 kPa",
+            "source_ids": [
+              "connolly1962-hydrogen-benzene",
+              "thompson1965-hydrogen-benzene",
+              "tsuji2005-hydrogen-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Toluene"
+            ],
+            "set": "fitted-simnick1978-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.4081, b = -300.46 K; constant k_ij 0.5074: AAD 11.5 % in P) to the 60 bubble pressures of 3 articles (Simnick et al. (1978), Saajanlehto et al. (2014), Aslam et al. (2016); each article the same total weight), 293-575.15 K, 510-25370 kPa: AAD 6.4 % in P (max 27.1 %), gas solubility at the measured T and P AAD 8.2 % (max 26.6 %), 0.0297 in y (max 0.1048, 25 points); data: validation/data/eos/sds56_hydrogen_toluene_simnick1978.json, validation/data/eos/thermoml_hydrogen_toluene_10-1016-j-fluid-2014-08-035.json, validation/data/eos/aslam2016_hydrogen_toluene.json; T = 293-575.15 K, P = 510-25370 kPa",
+            "source_ids": [
+              "simnick1978-hydrogen-toluene",
+              "saajanlehto2014-hydrogen-toluene",
+              "aslam2016-hydrogen-toluene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Benzene"
+            ],
+            "set": "fitted-lin1979",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 36 bubble pressures of 2 articles (Lin et al. (1979), Hughes et al. (2015); each article the same total weight), 278.15-501.2 K, 1987-24263 kPa: AAD 3.7 % in P (max 20.3 %), gas solubility at the measured T and P AAD 4 % (max 17.4 %), 0.05 in y (max 0.1384, 18 points); data: validation/data/eos/sds2728_methane_benzene_lin1979.json, validation/data/eos/thermoml_methane_benzene_10-1016-j-jct-2014-12-031.json; T = 278.15-501.2 K, P = 1987-24263 kPa",
+            "source_ids": [
+              "lin1979-methane-benzene",
+              "hughes2015-methane-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Toluene"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep srk.ipd (ChemSep, Artistic License 2.0): Methane/Toluene p474",
+            "source_ids": [
+              "chemsep-eos-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Benzene",
+              "Toluene"
+            ],
+            "set": "fitted-li2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/python/eos_fit_kij.py to the 11 bubble temperatures of Li et al. (2014) at 101.33 kPa: AAD 0.05 K in T (max 0.10 K), 0.0027 in y (max 0.0051); data: validation/data/eos/benzene_toluene_10-1016-j-fluid-2013-12-002_101.33kPa.json; P = 101.33 kPa, T = 354.16-379.14 K",
+            "source_ids": [
+              "li2014-benzene-toluene"
+            ]
+          }
+        ]
+      },
+      "stv": {
+        "id": "stv",
+        "name": null,
+        "spec": "PVF",
+        "components": [
+          "hydrogen",
+          "methane",
+          "benzene",
+          "toluene"
+        ],
+        "flow_kmol_h": {
+          "hydrogen": 0.02586409799875754,
+          "methane": 0.5718915581118338,
+          "benzene": 0.0533182901594324,
+          "toluene": 0.0005326447624313986
+        },
+        "flows": [
+          0.02586409799875754,
+          0.5718915581118338,
+          0.0533182901594324,
+          0.0005326447624313986
+        ],
+        "F_kmol_h": 0.6516065910324551,
+        "mass_kg_h": 13.440747603189127,
+        "z": [
+          0.039692812127293704,
+          0.8776638634144035,
+          0.08182589140934078,
+          0.0008174330489620059
+        ],
+        "T_K": 311.1499999999927,
+        "P_kPa": 280,
+        "VF": 1,
+        "phases": [
+          {
+            "type": "vapour",
+            "name": "vapour",
+            "fraction": 1,
+            "composition": [
+              0.039692812127293704,
+              0.8776638634144035,
+              0.08182589140934078,
+              0.0008174330489620059
+            ],
+            "h_J_mol": 452.6106924055686,
+            "F_kmol_h": 0.6516065910324551,
+            "flow_kmol_h": {
+              "hydrogen": 0.025864097998757545,
+              "methane": 0.5718915581118338,
+              "benzene": 0.0533182901594324,
+              "toluene": 0.0005326447624313986
+            }
+          }
+        ],
+        "h_J_mol": 452.6106924055686,
+        "H_kW": 0.08192336398423103,
+        "MW": 20.627089701306705,
+        "warnings": [
+          "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 311.15 K is outside that range.",
+          "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.15 K is outside that range."
+        ],
+        "sources": [
+          {
+            "pair": [
+              "Hydrogen",
+              "Methane"
+            ],
+            "set": "fitted-hu2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 24 bubble pressures of 1 articles (Hu et al. (2014); each article the same total weight), 100.1-120.5 K, 237-2272 kPa: AAD 4.5 % in P (max 22.3 %), gas solubility at the measured T and P AAD 5.3 % (max 18.1 %); data: validation/data/eos/thermoml_hydrogen_methane_10-1016-j-fluid-2014-01-002.json; T = 100.1-120.5 K, P = 237-2272 kPa",
+            "source_ids": [
+              "hu2014-hydrogen-methane"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Benzene"
+            ],
+            "set": "fitted-connolly1962-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.3707, b = -331.44 K; constant k_ij 0.3505: AAD 10.9 % in P) to the 74 bubble pressures of 3 articles (Connolly (1962), Thompson and Edmister (1965), Tsuji et al. (2005); each article the same total weight), 303.15-533.15 K, 525-27580 kPa: AAD 3.9 % in P (max 20.5 %), gas solubility at the measured T and P AAD 5.9 % (max 20.2 %), 0.0084 in y (max 0.039, 72 points); data: validation/data/eos/sds56_hydrogen_benzene_connolly1962.json, validation/data/eos/sds56_hydrogen_benzene_thompson1965.json, validation/data/eos/thermoml_hydrogen_benzene_10-1016-j-fluid-2004-07-013.json; T = 303.15-533.15 K, P = 525-27580 kPa",
+            "source_ids": [
+              "connolly1962-hydrogen-benzene",
+              "thompson1965-hydrogen-benzene",
+              "tsuji2005-hydrogen-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Hydrogen",
+              "Toluene"
+            ],
+            "set": "fitted-simnick1978-etal",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs (k_ij = a + b / T, a = 1.4081, b = -300.46 K; constant k_ij 0.5074: AAD 11.5 % in P) to the 60 bubble pressures of 3 articles (Simnick et al. (1978), Saajanlehto et al. (2014), Aslam et al. (2016); each article the same total weight), 293-575.15 K, 510-25370 kPa: AAD 6.4 % in P (max 27.1 %), gas solubility at the measured T and P AAD 8.2 % (max 26.6 %), 0.0297 in y (max 0.1048, 25 points); data: validation/data/eos/sds56_hydrogen_toluene_simnick1978.json, validation/data/eos/thermoml_hydrogen_toluene_10-1016-j-fluid-2014-08-035.json, validation/data/eos/aslam2016_hydrogen_toluene.json; T = 293-575.15 K, P = 510-25370 kPa",
+            "source_ids": [
+              "simnick1978-hydrogen-toluene",
+              "saajanlehto2014-hydrogen-toluene",
+              "aslam2016-hydrogen-toluene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Benzene"
+            ],
+            "set": "fitted-lin1979",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/fit_kij_aromatics.mjs to the 36 bubble pressures of 2 articles (Lin et al. (1979), Hughes et al. (2015); each article the same total weight), 278.15-501.2 K, 1987-24263 kPa: AAD 3.7 % in P (max 20.3 %), gas solubility at the measured T and P AAD 4 % (max 17.4 %), 0.05 in y (max 0.1384, 18 points); data: validation/data/eos/sds2728_methane_benzene_lin1979.json, validation/data/eos/thermoml_methane_benzene_10-1016-j-jct-2014-12-031.json; T = 278.15-501.2 K, P = 1987-24263 kPa",
+            "source_ids": [
+              "lin1979-methane-benzene",
+              "hughes2015-methane-benzene"
+            ]
+          },
+          {
+            "pair": [
+              "Methane",
+              "Toluene"
+            ],
+            "set": "chemsep",
+            "tier": "databank",
+            "source": "ChemSep srk.ipd (ChemSep, Artistic License 2.0): Methane/Toluene p474",
+            "source_ids": [
+              "chemsep-eos-ipd"
+            ]
+          },
+          {
+            "pair": [
+              "Benzene",
+              "Toluene"
+            ],
+            "set": "fitted-li2014",
+            "tier": "fitted",
+            "source": "Fitted for CHEPTA with validation/python/eos_fit_kij.py to the 11 bubble temperatures of Li et al. (2014) at 101.33 kPa: AAD 0.05 K in T (max 0.10 K), 0.0027 in y (max 0.0051); data: validation/data/eos/benzene_toluene_10-1016-j-fluid-2013-12-002_101.33kPa.json; P = 101.33 kPa, T = 354.16-379.14 K",
+            "source_ids": [
+              "li2014-benzene-toluene"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {
+      "Q-STAB": {
+        "id": "Q-STAB",
+        "block": "STAB",
+        "kind": "heat",
+        "duty_kW": 267.6427128265783
+      }
+    },
+    "blocks": {
+      "FEED": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "STAB": {
+        "type": "column",
+        "duty_kW": 267.6427128265783,
+        "balance": {
+          "material": 2.0054091921084895e-16,
+          "energy_kW": 5.684341886080801e-13
+        },
+        "notes": [
+          "Rigorous column: 10 stages (1 the partial condenser, 10 the reboiler), feed on stage 4, at 280 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters.",
+          "Design specifications: the temperature of stage 1: asked 311.15, reached 311.15 K. Found for them: distillate_kmol_h 0.651607, by an outer loop around the stage solver (12 columns solved); each specification is met within a scaled tolerance of 0.000001 (state.design_specifications).",
+          "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; the stages' 311.15-396.48 K are outside that range.",
+          "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; the stages' 311.15-396.48 K are outside that range."
+        ],
+        "state": {
+          "mode": "rigorous",
+          "P_kPa": 280,
+          "condenser": "partial",
+          "phases": "VL",
+          "stages": 10,
+          "feed_stages": [
+            4
+          ],
+          "specifications": {
+            "reflux_ratio": 1
+          },
+          "design_specifications": [
+            {
+              "kind": "stage_temperature",
+              "stage": 1,
+              "key": "condenser_T_K",
+              "asked": 311.15,
+              "achieved": 311.1499999999909,
+              "error": -9.094947017729282e-12,
+              "unit": "K",
+              "scaled_residual": -9.094947017729282e-13,
+              "met": true,
+              "label": "the temperature of stage 1"
+            }
+          ],
+          "adjusted": {
+            "distillate_kmol_h": 0.6516065910324151
+          },
+          "reflux_ratio": 0.9999999999999316,
+          "boilup_ratio": 0.23667415635899586,
+          "D_kmol_h": 0.6516065910324552,
+          "B_kmol_h": 141.07363104249706,
+          "condenser_kW": 7.26177026484598,
+          "reboiler_kW": 274.9044830914243,
+          "T_distillate_K": 311.1499999999909,
+          "T_bottoms_K": 396.48397262242236,
+          "converged": true,
+          "iterations": 1,
+          "residuals": {
+            "material": 1.509903313490213e-14,
+            "equilibrium": 4.030109579389318e-14,
+            "summation": 2.220446049250313e-16,
+            "energy": 2.2118911147117615e-9,
+            "specifications": 6.839150005809888e-14,
+            "design_specifications": 9.094947017729282e-13
+          },
+          "tolerances": {
+            "material": 3.93681215648693e-9,
+            "energy": 0.0000393681215648693,
+            "equilibrium": 1e-10,
+            "summation": 1e-10,
+            "specifications": 1e-10,
+            "units": {
+              "material": "mol/s",
+              "energy": "W",
+              "equilibrium": "mole fraction",
+              "summation": "mole fraction",
+              "specifications": "relative",
+              "design_specifications": "scaled (logit of a fraction, logarithm of a flow, K / 10)"
+            },
+            "design_specifications": 0.000001
+          },
+          "solver": {
+            "method": "Naphtali-Sandholm (Newton on all MESH equations)",
+            "start": "previous solution",
+            "tried": [
+              "Newton from the previous solution (1 iterations, 16 ms)"
+            ],
+            "specifications": {
+              "method": "outer loop around the stage solver: Newton's method on the design specifications, its Jacobian from the converged column's own (implicit function theorem)",
+              "column_solves": 12,
+              "column_iterations": 47,
+              "tried": [
+                "Newton's method on the specifications from the distillate flow 19.68 mol/s (9 iterations)"
+              ],
+              "tolerance": 0.000001
+            }
+          }
+        },
+        "profile": [
+          {
+            "stage": 1,
+            "name": "condenser",
+            "T_K": 311.1499999999909,
+            "P_kPa": 280,
+            "L_kmol_h": 0.6516065910324107,
+            "V_kmol_h": 0.6516065910324552,
+            "duty_kW": -7.26177026484598,
+            "x": {
+              "hydrogen": 0.00003433140595378674,
+              "methane": 0.004797597939544336,
+              "benzene": 0.9662027956846294,
+              "toluene": 0.028965274969872463
+            },
+            "y": {
+              "hydrogen": 0.03969281212729369,
+              "methane": 0.8776638634144034,
+              "benzene": 0.08182589140934077,
+              "toluene": 0.0008174330489620056
+            }
+          },
+          {
+            "stage": 2,
+            "name": "stage",
+            "T_K": 367.2614520499442,
+            "P_kPa": 280,
+            "L_kmol_h": 0.7969135093041787,
+            "V_kmol_h": 1.3032131820648278,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 0.000024349578855398104,
+              "methane": 0.0023271756039929853,
+              "benzene": 0.9358552863273276,
+              "toluene": 0.06179318848982406
+            },
+            "y": {
+              "hydrogen": 0.019863571766624996,
+              "methane": 0.4412307306770017,
+              "benzene": 0.5240143435469564,
+              "toluene": 0.014891354009416798
+            }
+          },
+          {
+            "stage": 3,
+            "name": "stage",
+            "T_K": 371.75368315931325,
+            "P_kPa": 280,
+            "L_kmol_h": 0.7975770671544166,
+            "V_kmol_h": 1.4485201003365893,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 0.000022681537571559433,
+              "methane": 0.0021099527794386534,
+              "benzene": 0.8728897215713968,
+              "toluene": 0.12497764411159303
+            },
+            "y": {
+              "hydrogen": 0.017868928778467612,
+              "methane": 0.3960912352240461,
+              "benzene": 0.5516761627275161,
+              "toluene": 0.034363673269970224
+            }
+          },
+          {
+            "stage": 4,
+            "name": "feed",
+            "T_K": 374.389091083557,
+            "P_kPa": 280,
+            "L_kmol_h": 156.35882603084204,
+            "V_kmol_h": 1.4491836581868272,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 0.00002315489377436209,
+              "methane": 0.00213151422747352,
+              "benzene": 0.7631163520715253,
+              "toluene": 0.23472897880722665
+            },
+            "y": {
+              "hydrogen": 0.0178598400049276,
+              "methane": 0.3957913855992077,
+              "benzene": 0.5171981549787195,
+              "toluene": 0.06915061941714516
+            }
+          },
+          {
+            "stage": 5,
+            "name": "stage",
+            "T_K": 394.85545844201215,
+            "P_kPa": 280,
+            "L_kmol_h": 173.6087166851315,
+            "V_kmol_h": 15.285194988344987,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 3.6335260252333734e-7,
+              "methane": 0.0001221259136870417,
+              "benzene": 0.7764103102441045,
+              "toluene": 0.2234672004896059
+            },
+            "y": {
+              "hydrogen": 0.00023686135572277174,
+              "methane": 0.021804174703481206,
+              "benzene": 0.8614321048561795,
+              "toluene": 0.11652685908461657
+            }
+          },
+          {
+            "stage": 6,
+            "name": "stage",
+            "T_K": 395.7995792668061,
+            "P_kPa": 280,
+            "L_kmol_h": 174.5155210733437,
+            "V_kmol_h": 32.5350856426344,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 2.9997257235347234e-9,
+              "methane": 0.000003659968169182802,
+              "benzene": 0.7770525604451546,
+              "toluene": 0.2229437765869505
+            },
+            "y": {
+              "hydrogen": 0.000001938866235649852,
+              "methane": 0.0006516694933261697,
+              "benzene": 0.8802429062046119,
+              "toluene": 0.11910348543582641
+            }
+          },
+          {
+            "stage": 7,
+            "name": "stage",
+            "T_K": 395.82835355143095,
+            "P_kPa": 280,
+            "L_kmol_h": 174.54139717119614,
+            "V_kmol_h": 33.44189003084664,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 2.4225416853236786e-11,
+              "methane": 1.0727714991085636e-7,
+              "benzene": 0.777035232766029,
+              "toluene": 0.22296465993259554
+            },
+            "y": {
+              "hydrogen": 1.5653980544691716e-8,
+              "methane": 0.00001909942525438276,
+              "benzene": 0.880778963670943,
+              "toluene": 0.11920192124982194
+            }
+          },
+          {
+            "stage": 8,
+            "name": "stage",
+            "T_K": 395.8373096306075,
+            "P_kPa": 280,
+            "L_kmol_h": 174.53366377730026,
+            "V_kmol_h": 33.46776612869904,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 1.9553326075347066e-13,
+              "methane": 3.142477872540702e-9,
+              "benzene": 0.776727764556633,
+              "toluene": 0.22327223230069376
+            },
+            "y": {
+              "hydrogen": 1.2634055972473705e-10,
+              "methane": 5.594616148158076e-7,
+              "benzene": 0.8806083986005976,
+              "toluene": 0.11939104181144716
+            }
+          },
+          {
+            "stage": 9,
+            "name": "stage",
+            "T_K": 395.90613367641305,
+            "P_kPa": 280,
+            "L_kmol_h": 174.4621136539803,
+            "V_kmol_h": 33.46003273480322,
+            "duty_kW": 0,
+            "x": {
+              "hydrogen": 1.5793066001229182e-15,
+              "methane": 9.203420702430983e-11,
+              "benzene": 0.7741277076985361,
+              "toluene": 0.22587229220942814
+            },
+            "y": {
+              "hydrogen": 1.0198835571362876e-12,
+              "methane": 1.6380588549710262e-8,
+              "benzene": 0.8790285262373067,
+              "toluene": 0.12097145738108503
+            }
+          },
+          {
+            "stage": 10,
+            "name": "reboiler",
+            "T_K": 396.48397262242236,
+            "P_kPa": 280,
+            "L_kmol_h": 141.07363104249706,
+            "V_kmol_h": 33.38848261148324,
+            "duty_kW": 274.9044830914243,
+            "x": {
+              "hydrogen": 1.27534970804048e-17,
+              "methane": 2.6450538078524713e-12,
+              "benzene": 0.7524639329012365,
+              "toluene": 0.2475360670961184
+            },
+            "y": {
+              "hydrogen": 8.198335594008659e-15,
+              "methane": 4.697229018595358e-10,
+              "benzene": 0.8656618875624295,
+              "toluene": 0.13433811196783949
+            }
+          }
+        ],
+        "warnings": [
+          {
+            "code": "DRY_STAGE",
+            "message": "Stages 2, 3, 4 carry little vapour: 3.894 % of the column's largest vapour flow, below 1/5, the turndown of bubble-cap trays (sieve trays 1/2, valve trays 1/4; Fermeglia 2021, slide 54). With one diameter for the whole column, these trays would weep. The usual cause: too low a boil-up, or a cold feed.",
+            "stage": 2,
+            "remedy": "Raise the boil-up (the reboiler duty), preheat the feed, or give this section a smaller diameter; the column's sizing option checks every tray against flooding and weeping."
+          }
+        ]
+      },
+      "BOT": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "GAS": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "FEED",
+      "STAB",
+      "BOT",
+      "GAS"
+    ],
+    "loops": [],
+    "balance": {
+      "material_kmol_h": {
+        "hydrogen": -3.469446951953614e-18,
+        "methane": 3.3306690738754696e-16,
+        "benzene": -2.842170943040401e-14,
+        "toluene": 0
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 0.014172523763352951,
+      "energy_kW": 5.684341886080801e-13
+    }
+  },
+  "checks": {
+    "material_kmol_h": 2.842170943040401e-14,
+    "energy_kW": 5.684341886080801e-13,
+    "blocks": {
+      "FEED": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "STAB": {
+        "material": 2.0054091921084895e-16,
+        "energy_kW": 5.684341886080801e-13
+      },
+      "BOT": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "GAS": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.014172523763352951,
+    "loops": [],
+    "columns": {
+      "STAB": {
+        "residuals": {
+          "material": 1.509903313490213e-14,
+          "equilibrium": 4.030109579389318e-14,
+          "summation": 2.220446049250313e-16,
+          "energy": 2.2118911147117615e-9,
+          "specifications": 6.839150005809888e-14,
+          "design_specifications": 9.094947017729282e-13
+        },
+        "tolerances": {
+          "material": 3.93681215648693e-9,
+          "energy": 0.0000393681215648693,
+          "equilibrium": 1e-10,
+          "summation": 1e-10,
+          "specifications": 1e-10,
+          "units": {
+            "material": "mol/s",
+            "energy": "W",
+            "equilibrium": "mole fraction",
+            "summation": "mole fraction",
+            "specifications": "relative",
+            "design_specifications": "scaled (logit of a fraction, logarithm of a flow, K / 10)"
+          },
+          "design_specifications": 0.000001
+        },
+        "iterations": 1,
+        "converged": true,
+        "specifications": [
+          {
+            "kind": "stage_temperature",
+            "stage": 1,
+            "key": "condenser_T_K",
+            "asked": 311.15,
+            "achieved": 311.1499999999909,
+            "error": -9.094947017729282e-12,
+            "unit": "K",
+            "scaled_residual": -9.094947017729282e-13,
+            "met": true,
+            "label": "the temperature of stage 1"
+          }
+        ],
+        "adjusted": {
+          "distillate_kmol_h": 0.6516065910324151
+        }
+      }
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Benzene"
+        ],
+        "set": "fitted-connolly1962-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Benzene"
+        ],
+        "set": "fitted-lin1979",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Benzene",
+          "Toluene"
+        ],
+        "set": "fitted-li2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "STAB",
+        "note": "Rigorous column: 10 stages (1 the partial condenser, 10 the reboiler), feed on stage 4, at 280 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "STAB",
+        "note": "Design specifications: the temperature of stage 1: asked 311.15, reached 311.15 K. Found for them: distillate_kmol_h 0.651607, by an outer loop around the stage solver (12 columns solved); each specification is met within a scaled tolerance of 0.000001 (state.design_specifications)."
+      },
+      {
+        "block": "STAB",
+        "note": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; the stages' 311.15-396.48 K are outside that range."
+      },
+      {
+        "block": "STAB",
+        "note": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; the stages' 311.15-396.48 K are outside that range."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "STAB",
+        "code": "DRY_STAGE",
+        "message": "Stages 2, 3, 4 carry little vapour: 3.894 % of the column's largest vapour flow, below 1/5, the turndown of bubble-cap trays (sieve trays 1/2, valve trays 1/4; Fermeglia 2021, slide 54). With one diameter for the whole column, these trays would weep. The usual cause: too low a boil-up, or a cold feed.",
+        "stage": 2,
+        "remedy": "Raise the boil-up (the reboiler duty), preheat the feed, or give this section a smaller diameter; the column's sizing option checks every tray against flooding and weeping."
+      }
+    ]
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "686cc0122c62bc74",
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Benzene"
+        ],
+        "set": "fitted-connolly1962-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Benzene"
+        ],
+        "set": "fitted-lin1979",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Benzene",
+          "Toluene"
+        ],
+        "set": "fitted-li2014",
+        "tier": "fitted"
+      }
+    ],
+    "databank_hash": "d326f5a9be8a1567",
+    "user_data_hash": null,
+    "engine_commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+    "engine_local_changes": false
+  },
+  "run": {
+    "id": "run-mxz3xur5-1",
+    "input_hash": "686cc0122c62bc74",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "done",
+    "elapsed_ms": 2544.759065,
+    "timing": {
+      "total_s": 2.494,
+      "blocks": {
+        "FEED": {
+          "calls": 1,
+          "s": 0.032
+        },
+        "STAB": {
+          "calls": 1,
+          "s": 2.448
+        },
+        "BOT": {
+          "calls": 1,
+          "s": 0
+        },
+        "GAS": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [],
+      "columnRestart": "previous"
+    },
+    "column_starts": {
+      "STAB": {
+        "stages": [
+          {
+            "l": [
+              0.0000062140473330268855,
+              0.0008683740107029451,
+              0.17488447498390172,
+              0.0052427678003986134
+            ],
+            "v": [
+              0.007184471666321539,
+              0.15885876614217606,
+              0.014810636155397891,
+              0.00014795687845316628
+            ],
+            "T_K": 311.1499999999909,
+            "L_mol_s": 0.18100183084233631
+          },
+          {
+            "l": [
+              0.0000053901412043705916,
+              0.0005151549103736449,
+              0.20716547789666045,
+              0.013678840747366744
+            ],
+            "v": [
+              0.007190685713654566,
+              0.159727140152879,
+              0.18969511113928916,
+              0.0053907246788516385
+            ],
+            "T_K": 367.2614520499442,
+            "L_mol_s": 0.2213648636956052
+          },
+          {
+            "l": [
+              0.000005025076170799189,
+              0.0004674583193497197,
+              0.19338800668893052,
+              0.027688695236220223
+            ],
+            "v": [
+              0.0071898618075259095,
+              0.1593739210525497,
+              0.22197611405204618,
+              0.013826797625819733
+            ],
+            "T_K": 371.75368315931325,
+            "L_mol_s": 0.22154918532067128
+          },
+          {
+            "l": [
+              0.0010056866687300303,
+              0.092578072854388,
+              33.14443803745623,
+              10.1949854338101
+            ],
+            "v": [
+              0.0071894967424923385,
+              0.1593262244615258,
+              0.2081986428443162,
+              0.027836652114673188
+            ],
+            "T_K": 374.389091083557,
+            "L_mol_s": 43.43300723078946
+          },
+          {
+            "l": [
+              0.000017522549730077576,
+              0.005889478652557346,
+              37.44211043960661,
+              10.776626082838742
+            ],
+            "v": [
+              0.0010056866687295305,
+              0.09257807275073597,
+              3.6575438033186525,
+              0.49475993402437884
+            ],
+            "T_K": 394.85545844201215,
+            "L_mol_s": 48.22464352364764
+          },
+          {
+            "l": [
+              1.454163049221598e-7,
+              0.00017742257004355237,
+              37.668814579850576,
+              10.807541483647443
+            ],
+            "v": [
+              0.000017522549729577807,
+              0.005889478548905306,
+              7.955216205469013,
+              1.0764005830530199
+            ],
+            "T_K": 395.7995792668061,
+            "L_mol_s": 48.476533631484365
+          },
+          {
+            "l": [
+              1.174538362394053e-9,
+              0.000005201195452773536,
+              37.67355977173009,
+              10.81015646234329
+            ],
+            "v": [
+              1.4541630442238698e-7,
+              0.00017742246639151208,
+              8.181920345712985,
+              1.1073159838617186
+            ],
+            "T_K": 395.82835355143095,
+            "L_mol_s": 48.483721436443375
+          },
+          {
+            "l": [
+              9.479760108229287e-12,
+              1.5235227123156244e-7,
+              37.656984029339284,
+              10.824589089771269
+            ],
+            "v": [
+              1.1745378626212313e-9,
+              0.0000052010918007332645,
+              8.186665537592495,
+              1.1099309625575673
+            ],
+            "T_K": 395.8373096306075,
+            "L_mol_s": 48.4815732714723
+          },
+          {
+            "l": [
+              7.653587987920161e-14,
+              4.460133968313637e-9,
+              37.51554336755479,
+              10.94615486520175
+            ],
+            "v": [
+              9.479260335407706e-12,
+              1.522486191912912e-7,
+              8.170089795201699,
+              1.124363589985544
+            ],
+            "T_K": 395.90613367641305,
+            "L_mol_s": 48.46169823721675
+          },
+          {
+            "l": [
+              4.997728171173862e-16,
+              1.0365204027125875e-10,
+              29.486894234137587,
+              9.700225499785724
+            ],
+            "v": [
+              7.603610706212841e-14,
+              4.356481928042379e-9,
+              8.028649133417206,
+              1.2459293654160273
+            ],
+            "T_K": 396.48397262242236,
+            "L_mol_s": 39.187119734026965
+          }
+        ],
+        "adjusted": [
+          {
+            "variable": "distillate_rate",
+            "value": 0.18100183084233754,
+            "unit": "mol/s"
+          }
+        ]
+      }
+    }
+  }
+}

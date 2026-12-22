@@ -1,0 +1,205 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "d30eb8b33c33672b",
+    "databank_hash": "d326f5a9be8a1567",
+    "user_data_hash": null,
+    "method": {
+      "model": "SRK",
+      "vapour": null
+    },
+    "components": [
+      "hydrogen",
+      "methane",
+      "benzene",
+      "toluene"
+    ],
+    "run_id": "run-mxz3yewv-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-73ed65a/results/a05-column-R0.5-D0.6516.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-73ed65a/results/a05-column-R0.5-D0.6516.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 895.723819,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.872,
+    "blocks_calculated": 4,
+    "block_calls": 4,
+    "slowest_blocks": [
+      {
+        "block": "STAB",
+        "s": 0.849,
+        "calls": 1
+      },
+      {
+        "block": "FEED",
+        "s": 0.015,
+        "calls": 1
+      },
+      {
+        "block": "BOT",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 6.419043074856745e-11,
+    "energy_kW": -4.46789272245951e-11,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.014172523763352951,
+    "warnings": null
+  },
+  "columns": {
+    "STAB": {
+      "converged": true,
+      "iterations": 13
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Hydrogen",
+          "Methane"
+        ],
+        "set": "fitted-hu2014",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Benzene"
+        ],
+        "set": "fitted-connolly1962-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Hydrogen",
+          "Toluene"
+        ],
+        "set": "fitted-simnick1978-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Benzene"
+        ],
+        "set": "fitted-lin1979",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Methane",
+          "Toluene"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      },
+      {
+        "pair": [
+          "Benzene",
+          "Toluene"
+        ],
+        "set": "fitted-li2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "STAB",
+        "note": "Rigorous column: 10 stages (1 the partial condenser, 10 the reboiler), feed on stage 4, at 280 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the bubble-point method (Wang-Henke) for non-condensable gases, from the bubble point of the feed without Hydrogen, Methane, 396.5 K, in 13 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "STAB",
+        "note": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; the stages' 311.18-396.48 K are outside that range."
+      },
+      {
+        "block": "STAB",
+        "note": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; the stages' 311.18-396.48 K are outside that range."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "STAB",
+        "code": "DRY_STAGE",
+        "message": "Stages 2, 3, 4, 5 carry little vapour: 2.96 % of the column's largest vapour flow, below 1/5, the turndown of bubble-cap trays (sieve trays 1/2, valve trays 1/4; Fermeglia 2021, slide 54). With one diameter for the whole column, these trays would weep. The usual cause: too low a boil-up, or a cold feed.",
+        "stage": 2,
+        "remedy": "Raise the boil-up (the reboiler duty), preheat the feed, or give this section a smaller diameter; the column's sizing option checks every tray against flooding and weeping."
+      }
+    ]
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Hydrogen + Methane: SRK k_ij set at 396.48 K is 275.98 K above its range (100.1-120.5 K): the set's temperature dependence is used as it is (fitted to data at 100.1-120.5 K). This is an extrapolation, not data. Where: FEED, STAB.",
+      "Benzene + Toluene: SRK k_ij set at 311.18 K is 42.98 K below its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: FEED, STAB.",
+      "Benzene + Toluene: SRK k_ij set at 396.48 K is 17.34 K above its range (354.16-379.14 K): the set's temperature dependence is used as it is (fitted to data at 354.16-379.14 K). This is an extrapolation, not data. Where: STAB."
+    ],
+    "streams": {
+      "count": 5,
+      "distinct": 5,
+      "messages": [
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 396.48 K is outside that range.",
+          "streams": [
+            "10"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 396.48 K is outside that range.",
+          "streams": [
+            "10"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 353.15 K is outside that range.",
+          "streams": [
+            "18h"
+          ]
+        },
+        {
+          "warning": "k_ij of Hydrogen + Methane (-0.0346) comes from data at 100.1-120.5 K; 311.18 K is outside that range.",
+          "streams": [
+            "stv"
+          ]
+        },
+        {
+          "warning": "k_ij of Benzene + Toluene (0.003) comes from data at 354.16-379.14 K; 311.18 K is outside that range.",
+          "streams": [
+            "stv"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "3 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "3 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "4 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "4 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "6 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
