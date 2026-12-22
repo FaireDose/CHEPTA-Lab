@@ -6,13 +6,14 @@
 |---|---|
 | Source | Almutaz, M.I.; Al-Rabiah, A.A. "Improving Hydrogen Recovery in the Toluene Hydrodealkylation Process for Benzene Production through Membrane Technology", *Processes* 14(23) 3786, doi:10.3390/pr14233786, CC BY 4.0; Supplementary File S1 (Tables S1-S5). Copies in `source/` (see `source/SOURCE.md`) |
 | What the paper simulated | CHEMCAD 8.2, SRK: conventional HDA plant (Fig. 1) and the retrofit with a Copolymer IV hollow-fibre membrane on the high-pressure flash vapour (Fig. 5); permeate at 3-15 bar; a two-stage cascade |
-| Simulated here | conventional plant and the 5-bar membrane plant, each as one closed CHEPTA flowsheet (feeds, pump, heater, furnace, adiabatic conversion reactor, cooler, two flashes, stabiliser, compressor(s), shortcut column, membrane, fuel-gas header); 10 bar as a secondary |
+| Simulated here | conventional plant and the 5-bar membrane plant, each as one closed CHEPTA flowsheet (feeds, pump, heater, furnace, adiabatic conversion reactor, cooler, two flashes, the heated drum after them (called "stabiliser" in Lab's files), compressor(s), shortcut column, membrane, fuel-gas header); 10 bar as a secondary |
 | Engine | CHEPTA main `939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0` built from source (`local_changes: false`; the library reports 0.6.4). Method SRK with CHEPTA's own k_ij |
 | Specification | `predeclared/PREDECLARED.md` amended by `predeclared/PREDECLARED_T5_ADDENDUM.md`, fixed before any run; fingerprints checked (`sha256sum -c predeclared/SHA256SUMS`: both OK) |
-| Verdict | **PARTIAL** for both cases ([COMPARISON.md](COMPARISON.md)). Both plants close (criterion 1); misses come from the predeclared stabiliser flash and fresh-gas rule. Post-hoc readings (separator stabiliser, fresh CH4 15.0) bring every quantity within tolerance except the small H2 residual in the 5-bar fuel gas |
+| Verdict | **PARTIAL** for both cases ([COMPARISON.md](COMPARISON.md)). Both plants close (criterion 1); misses come from two choices of Lab's: the strict methane target set for the drum after the second flash (0.01 kmol/h; the paper prints no setting) and the fresh-gas rule. Post-hoc readings (ideal separator in place of the drum, fresh CH4 15.0) bring every quantity within tolerance except the small H2 residual in the 5-bar fuel gas |
 | Engine findings | CR-1: CHEPTA's shortcut column refuses a partial condenser when the distillate holds dissolved H2/CH4 (case-free request kept). T3-1 now solves on `939ec66` (bubble T 283.83 K, inside the k_ij join) |
 | Maintainer's decisions (2026-12-22, PR #53) | (1) the stabiliser is modelled as industry does it: a stabiliser column; (2) fresh methane is held at 15.0 kmol/h in the membrane cases (a feed specification from the paper's mass balance; no thermodynamic parameter involved); (3) CR-1 goes to CHEPTA (sent 2026-12-12). Written into `predeclared/PREDECLARED_T7_ADDENDUM.md` before any run |
 | Correction (2026-12-22) | Fig. 1 shows a heated, unnamed drum here, not a column; "stabiliser" is Lab's word. The stabiliser column of Turn 7 is therefore **Lab's addition**, and the paper-reproduction verdict stays partial whatever it gives (the maintainer: "Run labelled column"). `predeclared/PREDECLARED_T7_AMENDMENT.md` |
+| Drum map (2026-12-22, from the saved Turn 5 runs) | drum at 90, 110, 115 °C: benzene product −0.07, −0.95, −2.00 % but purity −0.38, −0.19, −0.13 points (limit ±0.10). A milder drum keeps the benzene and leaves methane in the product; no drum temperature run met both limits ([COMPARISON.md](COMPARISON.md#drum-map-what-the-drum-does-at-other-temperatures)) |
 | Reviewed? | **no**: built by an AI session (Lab Turn 5, 2026-12-12); no AI review session and no person's spot check yet. Tasks draft |
 
 ## Files
@@ -27,6 +28,7 @@
 | `chepta-939ec66/run.py` | the runner: `chepta request --summary --out X.output.json X.request.json > X.summary.json`, every run kept |
 | `chepta-939ec66/steps_*.py` | the runs: `steps_c` conventional, `steps_m` membrane, `steps_d` diagnostic, `steps_e` engine checks |
 | `chepta-939ec66/compare.py`, `summarize.py`, `show.py` | the comparison against PREDECLARED's tables and tolerances; `results/comparison.json` |
+| `chepta-939ec66/drum_map.py` | prints the drum map from the saved outputs |
 | `chepta-939ec66/results/` | 37 runs: request, output, summary (and stderr where any); `runs.json` with outcome, code, engine commit, hashes, time |
 | [COMPARISON.md](COMPARISON.md) | verdict, tables, explanations, Turn 3 comparison, adjustment table, range notes, engine findings |
 
@@ -40,7 +42,7 @@ rest purged to the fuel gas (16). Membrane case: all of 8 goes through the pretr
 to the column, 28), the membrane (4000 m², 700/5.38 GPU, counter-current, 50 cells, permeate 5 or 10 bar), the added
 compressor to 23.9 bar and the existing one to 25.5 bar; the retentate (29) goes to the fuel gas; the fresh gas is set
 by a design specification on the reactor-inlet H2/toluene ratio. The flash liquid is let down to 2.8 bar and flashed
-(17 to the fuel gas); the liquid (18) is heated and stabilised (vapour to the fuel gas) and fed (10) to the shortcut
+(17 to the fuel gas); the liquid (18) is heated and flashed in the drum (vapour to the fuel gas) and fed (10) to the shortcut
 column (2.5 bar top, 0.3 bar drop, benzene 0.99, toluene 0.011428 to the distillate, R/Rmin 1.3); the distillate is
 cooled to 38 °C at 2.3 bar (15, benzene product).
 
@@ -50,7 +52,8 @@ quantities of PREDECLARED's tables (COMPARISON.md).
 
 ## Process-design note
 
-The case shows a choice a designer must make explicitly: methane dissolved in the low-pressure flash liquid has to be
-removed before a total-condenser benzene column, and a single heated flash does that only by losing a quarter of the
-benzene to the fuel gas. A stabiliser column (or a partial condenser with a vent) does the split the paper's numbers
-imply. Not yet added to `data/ISSUES_AND_ROUTES.md` or to `dataset/records/` in this turn.
+The case shows a choice a designer must make explicitly: methane dissolved in the low-pressure flash liquid either
+leaves before a total-condenser benzene column or ends in the benzene. A single heated drum trades one for the other:
+at 90 °C it loses 0.1 % of the benzene made and leaves 0.40 kmol/h methane in the product; to leave only 0.01 kmol/h it
+loses 25 %. A stabiliser column, or a partial condenser with a vent, should do better; neither has been run in a closed
+plant here yet (the column is specified for Turn 7). Not yet added to `data/ISSUES_AND_ROUTES.md` or to `dataset/records/` in this turn.

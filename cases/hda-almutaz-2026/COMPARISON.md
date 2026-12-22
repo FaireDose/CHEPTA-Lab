@@ -4,6 +4,11 @@ Almutaz & Al-Rabiah, *Processes* 14(23) 3786, doi:10.3390/pr14233786 (CC BY 4.0)
 Lab Turn 5 worker (an AI session) on 2026-12-12. **Nothing here has been reviewed by a person; no AI review session
 has checked it yet.** Tasks stay draft.
 
+**Wording corrected 2026-12-22 (no number of Turn 5 changed).** "Stabiliser" is Lab's word. After the second flash the
+paper draws a heater and an unnamed drum (Fig. 1) and prints no setting for them; the main text and S1 do not mention
+the vessel. The large benzene loss below follows from **Lab's own target** for that drum (0.01 kmol/h methane in the
+column feed), not from the paper's drum. See the [drum map](#drum-map-what-the-drum-does-at-other-temperatures).
+
 ## Verdict: **PARTIAL** (both cases)
 
 Read against `predeclared/PREDECLARED.md` as amended by `predeclared/PREDECLARED_T5_ADDENDUM.md` (the addendum wins).
@@ -13,7 +18,7 @@ The fingerprints in `predeclared/SHA256SUMS` were checked before the first run a
 | | Conventional (run `c04-conv-A-90-125`) | Membrane 5 bar (run `m01-mem5-A`) |
 |---|---|---|
 | Criterion 1 (closed) | **holds**: `ok`/`done`, no BALANCE warning, one loop (tears 12, 11) last change 5.7e-9 ≤ 1e-8, design spec STAB met, shortcut column solved | **holds**: `ok`/`done`, no BALANCE warning, loop last change ≤ 1e-8, STAB and H2RATIO met |
-| Stand-in for a paper unit | none (the stabiliser is a flash, as predeclared) | none (the pretreatment separator is the paper's own ideal component separator) |
+| Stand-in for a paper unit | none (the drum after the second flash is a flash, as predeclared; its methane target is Lab's) | none (the pretreatment separator is the paper's own ideal component separator) |
 | Compared quantities | **4 of 16 miss**: benzene product −28.8 %, fuel gas +10.0 %, stream 11 −18.0 %, reboiler −33.1 % | **5 of 15 miss** (1 reported only): fuel gas +6.7 %, H2 in fuel gas −17.3 %, membrane feed x_H2 +1.79 points, retentate −9.9 %, reboiler −24.8 % |
 | Verdict | **partial** | **partial** |
 
@@ -22,8 +27,8 @@ summary reports `which.engine.commit` = that commit and `local_changes: false` (
 The library reports "0.6.4", which is not the pin. Databank hash `f18e65d2d8fda412`. Method SRK with CHEPTA's own
 k_ij, not tuned.
 
-**Why partial, in one sentence:** the predeclared stabiliser (a single flash drum held by a design specification to
-0.01 kmol/h methane in the column feed) can only strip the dissolved methane by boiling off a quarter of the benzene,
+**Why partial, in one sentence:** Lab's predeclared target for the drum after the second flash (a design specification of
+0.01 kmol/h methane in the column feed; the paper gives no setting) can only be met by boiling off a quarter of the benzene,
 and the predeclared fresh-gas rule (286:15) gives the membrane loop a third of the paper's fresh methane; the two
 post-hoc readings that remove those two choices bring every compared quantity but one small residual within tolerance
 (below), so the misses come from the two predeclared modelling choices, not from CHEPTA's units or thermodynamics.
@@ -60,16 +65,17 @@ methane 0.53, hydrogen 0.026), against the paper's 0.8 kmol/h derived by differe
 
 ### The misses, explained from the process (decision 1; no tolerance loosened)
 
-1. **Benzene product −28.8 %, fuel gas +10.0 %, stream 11 −18 %, reboiler −33 % have one cause: the stabiliser
-   flash.** Stream 18 carries about 0.57 kmol/h of methane dissolved in 135 kmol/h of aromatics. To leave only
+1. **Benzene product −28.8 %, fuel gas +10.0 %, stream 11 −18 %, reboiler −33 % have one cause: Lab's
+   0.01 kmol/h methane target for the drum.** Stream 18 carries about 0.57 kmol/h of methane dissolved in 135 kmol/h of aromatics. To leave only
    0.01 kmol/h methane in the column feed (predeclared A), one equilibrium stage at 280 kPa has to be heated to its
    near-bubble region: the map runs `c11`-`c23` (vessel fixed at 90, 110, 115, 118, 120, 122, 124, 126 °C) give
    methane in the column feed 0.395, 0.196, 0.128, 0.084, 0.054, 0.025, 0.0056, 0.0011 kmol/h while the vapour's
    benzene rises 0.13, 0.93, 1.9, 3.3, 5.6, 12.5, 37.2, 65.9 kmol/h. At 0.01 kmol/h (123.3 °C) 25 % of the benzene goes
-   overhead to the fuel gas. The column then gets less benzene and toluene (stream 11 down, reboiler down). The paper's
-   own balance puts only 0.8 kmol/h in its stabiliser vapour, with almost no aromatics. A single flash cannot do that
-   split with any equilibrium model where methane is soluble in benzene; the paper's vessel behaves as a component
-   split (the post-hoc `p01` gives every quantity within tolerance). Product purity is within tolerance, but by
+   overhead to the fuel gas. The column then gets less benzene and toluene (stream 11 down, reboiler down). A milder drum keeps the benzene but
+   leaves methane in the product (drum map below). The paper's own balance puts only 0.8 kmol/h in the drum's vapour (derived
+   by difference), and its Table S2 shows 0.0 methane in the benzene product. No drum run here gives both; an ideal
+   component separator does (post-hoc `p01`, every quantity within tolerance). That the authors used one is Lab's
+   inference: the paper does not say. Product purity is within tolerance, but by
    decision 4 a purer product counts only if its flow is within tolerance: it is not.
 2. **The fallbacks that would avoid the flash fail.** B (no vessel, total condenser): refused, the gases reach the
    total condenser and the distillate (x_CH4 0.0054, x_H2 0.00025) has no bubble temperature at 250 kPa (`c06-conv-B`,
@@ -80,6 +86,35 @@ methane 0.53, hydrogen 0.026), against the paper's 0.8 kmol/h derived by differe
 3. **Diagnostic (labelled, not a verdict):** `d01-conv-A-databank-kij` reruns A with every SRK pair on the databank tier
    (`thermo.prefer: ["databank"]`): benzene product −29.9 %, fuel gas +10.3 %. The new fitted k_ij of `939ec66` are not
    the cause.
+
+### Drum map: what the drum does at other temperatures
+
+Added 2026-12-22 from the saved Turn 5 outputs; no new run. The drum (280 kPa) is held at a fixed temperature, with no
+methane target; `c04` is the verdict run with the target. Deviations are from the paper; tolerances are PREDECLARED's.
+Reproduce with `python3 -B chepta-939ec66/drum_map.py`. These runs explain; they are not verdicts.
+
+| Run | Drum, °C | Methane left in the column feed, kmol/h | Benzene in the drum vapour, kmol/h | … as a share of the benzene made | Benzene product | within ±2 % | Purity | within ±0.10 points |
+|---|---|---|---|---|---|---|---|---|
+| `c10` | 60 | no plant: `not_converged` | | | | | | |
+| `c11` | 90.0 | 0.3951 | 0.13 | 0.12 % | −0.07 % | yes | −0.379 points | **no** |
+| `c12` | 110.0 | 0.1955 | 0.93 | 0.86 % | −0.95 % | yes | −0.189 points | **no** |
+| `c13` | 115.0 | 0.1282 | 1.88 | 1.75 % | −2.00 % | yes | −0.127 points | **no** |
+| `c14` | 118.0 | 0.0843 | 3.33 | 3.10 % | −3.58 % | **no** | −0.088 points | yes |
+| `c20` | 120.0 | 0.0540 | 5.63 | 5.25 % | −6.12 % | **no** | −0.064 points | yes |
+| `c21` | 122.0 | 0.0245 | 12.46 | 11.75 % | −13.71 % | **no** | −0.051 points | yes |
+| `c04` | 123.3 | 0.0100 | 25.83 | 24.98 % | −28.84 % | **no** | −0.071 points | yes |
+| `c22` | 124.0 | 0.0056 | 37.16 | 36.83 % | −42.02 % | **no** | −0.103 points | **no** |
+| `c23` | 126.0 | 0.0011 | 65.94 | 72.21 % | −78.49 % | **no** | −0.249 points | **no** |
+
+- **The 25 % benzene loss follows from Lab's 0.01 kmol/h target.** At 90 to 115 °C the drum loses 0.1 to 1.8 % of the
+  benzene made, and the product flow is within ±2 % (at 115 °C only just).
+- **What a milder drum costs is purity.** The column has a total condenser and no vent, so all the methane left in the
+  column feed ends in the benzene product (0.395, 0.196 and 0.128 kmol/h at 90, 110 and 115 °C).
+- **No drum temperature run met both limits.** The flow is within tolerance up to 115 °C and the purity only from
+  118 °C. Nothing was run between 115 and 118 °C; both trends are smooth there, and the flow is already at its limit
+  at 115 °C while the purity is not yet within its own, so a drum that meets both is not expected.
+- Above about 122 °C the purity falls again: so much benzene has left that the toluene in the distillate weighs more.
+- At 60 °C (`c10`) the column refused its distillate: too much dissolved gas for a total condenser at 250 kPa.
 
 ## Membrane case, 5 bar, 4000 m² (selected single stage)
 
@@ -113,7 +148,7 @@ added compressor's outlet is 232 °C; the paper draws no aftercooler (Fig. 5) an
 
 ### The misses, explained
 
-1. **Reboiler −24.8 %**: the stabiliser flash, as in the conventional case (column feed 111.8 against 141 kmol/h).
+1. **Reboiler −24.8 %**: Lab's methane target for the drum, as in the conventional case (column feed 111.8 against 141 kmol/h).
 2. **Membrane feed x_H2 +1.79 points, retentate −9.9 %, fuel gas +6.7 %**: two predeclared choices act together.
    (a) PREDECLARED item 8 keeps the fresh gas at 286:15, so with 106.6 kmol/h H2 it brings 5.6 kmol/h methane. The
    paper's own Table S3 implies about 15: its retentate carries 122.39 × (1 − 0.00795) = 121.4 kmol/h methane, which
@@ -177,7 +212,7 @@ Every setting that is not the paper's printed value. Runs are in `chepta-939ec66
 | Unit | Setting | Paper | Ours | Change | Why | Runs |
 |---|---|---|---|---|---|---|
 | Compressors K1, K2 | efficiency | polytropic 0.90 (Table S1) | isentropic 0.8991 (K1, r 1.067); 0.8762 (K2, 5 bar, r 4.78); 0.8871 (K2, 10 bar, r 2.39) | conversion | PREDECLARED item 2, ideal-gas relation; k = 1.40 because CHEPTA's stream result reports no cp/cv | all |
-| Stabiliser vessel | temperature, pressure | not reported (Fig. 1 only) | 18-heater to T, adiabatic flash at 280 kPa; T by design spec STAB (CH4 in 10 = 0.01 kmol/h): 123.3 °C | Lab assumption | PREDECLARED item 5, addendum 4A; 280 kPa = stream 18's pressure (no pressure change given) | c04, m01, m03 |
+| Drum after the second flash (Lab's "stabiliser") | temperature, pressure | not reported (Fig. 1 only: a heater and an unnamed drum) | 18-heater to T, adiabatic flash at 280 kPa; T by design spec STAB (CH4 in 10 = 0.01 kmol/h): 123.3 °C | Lab assumption | PREDECLARED item 5, addendum 4A; 280 kPa = stream 18's pressure (no pressure change given). The target is what costs 25 % of the benzene; fixed temperatures are in the drum map | c04, m01, m03; map c10-c14, c20-c23 |
 | Design spec STAB | bounds | — | 38-125 °C, start 110 (c04) or 118 | solver | 38-200 and 38-130: the vessel boils dry, "the feed has no flow" (c01-r2, c02); 38-120: target unreachable, column refused at 38 °C (c03) | c01-c05 |
 | Stabiliser B, B2, SEP | 18-heater outlet | not reported | 80 °C, 280 kPa | Lab choice | B and B2 fail at the condenser whatever this T; SEP is post-hoc | c06, c07, p01, p1x, p2x |
 | Recycle | tear streams | — | 12 (compressor outlet) and 11, started from Table S2 | solver | a tear on 8 from Table S2 is 0.013 % liquid in SRK and the compressor refuses it (c01) | all |
