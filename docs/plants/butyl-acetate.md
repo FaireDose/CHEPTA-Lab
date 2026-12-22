@@ -1,4 +1,4 @@
-# n-Butyl acetate (Al-Rabiah 2022, conventional route): whole plant closes without the T-101 stand-in on CHEPTA 939ec66; partial on the compared quantities
+# n-Butyl acetate (Al-Rabiah 2022, conventional route): released by the maintainer (2026-12-22); whole plant closes without the T-101 stand-in on CHEPTA 939ec66
 
 **Recommended disposition (Turn 1, 2026-12-08): close at the unit level.** The reactor is imposed; T-102 and T-103 run
 with documented adjustments; the solvent loop is closed (c01d); one whole-plant run with a labelled Table 7 stand-in for
@@ -7,6 +7,11 @@ region; independent mixture data could revise its interpretation". This is not a
 [#45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) is merged (2026-12-08). The case
 record owns the result: [cases/butyl-acetate-al-rabiah-2022/](../../cases/butyl-acetate-al-rabiah-2022/README.md)
 (runs on chepta 0.6.4).
+
+**Decision (the maintainer, 2026-12-22, on PR #51): released.**
+- T-101 at 80 stages with reflux 13.78 is accepted, and so is T-102's water-recovery specification.
+- The steam figure counts and is reported: CHEPTA's four reboilers need 35.5 MW against 27.3 MW derived from Table 10.
+- The case counts as complete by this release decision. The misses below stay reported.
 
 **Draft disposition (Lab Turn 5, 2026-12-12; a worker session, not reviewed by a person; for the maintainer to
 decide): partial, now on criterion 2, no longer on criterion 1. The T-101 stand-in is no longer needed.** On CHEPTA
