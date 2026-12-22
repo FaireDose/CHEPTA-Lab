@@ -1,0 +1,411 @@
+{
+ "source_id": "almutaz-2026",
+ "source_doi": "10.3390/pr14233786",
+ "license": "CC BY 4.0 (MDPI, open access)",
+ "classification": "source_reported_simulation (CHEMCAD 8.2, SRK; Table S1); values as printed",
+ "original_units": {
+  "T": "°C",
+  "P": "bar (converted to kPa by x100)",
+  "flow": "kmol/h",
+  "vapour fraction": "vapour mole fraction"
+ },
+ "transcription": "Tables S2 and S3 from source/supplementary-S1.pdf by pdftotext -layout; main-text values from source/main-text.txt. Transcribed 2026-12-12 by the Lab Turn 5 worker (an AI session); not checked by a person.",
+ "audit_notes": [
+  "Stream 4 = 2 + 3 + 5: total 144.3 + 301.0 + 758.9 = 1204.2 (closes); stream 6 = 4 (heater/furnace).",
+  "Stream 8 split: 5 + 7 = 801.5; purge = 1101.0 - 801.5 = 299.5 kmol/h (not printed; derived). 7/(5+7) = 42.6/801.5.",
+  "Fuel gas 16 = purge 299.5 + 17 (3.9) + stabiliser vapour; the stabiliser vapour is not printed: 304.2 - 303.4 = 0.8 kmol/h by difference (derived). Methane: 438.1 x 299.5/1101.0 = 119.2, + 3.0 = 122.2; 123.0 - 122.2 = 0.8 kmol/h methane in the stabiliser vapour (derived), against 0.9 kmol/h methane in stream 18.",
+  "Reaction balance (main-text.txt, Section 3.1, paragraph 'The purge-gas flow reported in Table 2 ...'): methane formed 123.0 - 15.0 = 108.0, benzene out 105.1 + 2.9 = 108.0, toluene consumed 108.7 - 0.7 = 108.0 (the paper's own audit). Lab: toluene out of the plant 0.4 (15) + 0.3 (16) = 0.7, consistent.",
+  "Reactor-inlet H2/toluene from S2 streams 6 + 7: (735.4 + 25.3)/143.9 = 5.286 (derived); main text 'close to 5.2:1', Table S1 'Approximately 5.2:1'.",
+  "Membrane 5 bar, CH4 balance (derived from Table S3 only): retentate CH4 = 122.3922 x (1 - 0.00795292) = 121.42 kmol/h; with ~108 kmol/h formed, the fresh gas must carry about 15 kmol/h CH4 (S1 'Fresh hydrogen and methane in the conventional feed 286.0 and 15.0'), not 110.7 x 15/286 = 5.8. Used as a post-hoc explanation only (COMPARISON.md)."
+ ],
+ "streams_conventional": [
+  {
+   "stream": "1",
+   "name": "fresh toluene",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 1'",
+   "T_C": 25.0,
+   "P_bar": 1.9,
+   "P_kPa": 190.0,
+   "vapour_fraction": 0.0,
+   "total_kmol_h": 108.7,
+   "flow_kmol_h": {
+    "hydrogen": 0.0,
+    "methane": 0.0,
+    "benzene": 0.0,
+    "toluene": 108.7
+   },
+   "audit_sum_of_components_kmol_h": 108.7,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "2",
+   "name": "pump outlet (toluene + recycle 11)",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 2'",
+   "T_C": 60.0,
+   "P_bar": 25.8,
+   "P_kPa": 2580.0,
+   "vapour_fraction": 0.0,
+   "total_kmol_h": 144.3,
+   "flow_kmol_h": {
+    "hydrogen": 0.0,
+    "methane": 0.0,
+    "benzene": 1.1,
+    "toluene": 143.2
+   },
+   "audit_sum_of_components_kmol_h": 144.3,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "3",
+   "name": "fresh hydrogen gas",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 3'",
+   "T_C": 25.0,
+   "P_bar": 25.5,
+   "P_kPa": 2550.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 301.0,
+   "flow_kmol_h": {
+    "hydrogen": 286.0,
+    "methane": 15.0,
+    "benzene": 0.0,
+    "toluene": 0.0
+   },
+   "audit_sum_of_components_kmol_h": 301.0,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "4",
+   "name": "feed-heater outlet",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 4'",
+   "T_C": 225.0,
+   "P_bar": 25.2,
+   "P_kPa": 2520.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 1204.2,
+   "flow_kmol_h": {
+    "hydrogen": 735.4,
+    "methane": 317.0,
+    "benzene": 7.8,
+    "toluene": 143.9
+   },
+   "audit_sum_of_components_kmol_h": 1204.1,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "5",
+   "name": "compressed recycle gas to the hydrogen mixer",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 5'",
+   "T_C": 43.9,
+   "P_bar": 25.5,
+   "P_kPa": 2550.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 758.9,
+   "flow_kmol_h": {
+    "hydrogen": 449.4,
+    "methane": 302.0,
+    "benzene": 6.7,
+    "toluene": 0.7
+   },
+   "audit_sum_of_components_kmol_h": 758.8,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "6",
+   "name": "furnace outlet (main reactor feed)",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 6'",
+   "T_C": 600.0,
+   "P_bar": 25.0,
+   "P_kPa": 2500.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 1204.2,
+   "flow_kmol_h": {
+    "hydrogen": 735.4,
+    "methane": 317.0,
+    "benzene": 7.8,
+    "toluene": 143.9
+   },
+   "audit_sum_of_components_kmol_h": 1204.1,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "7",
+   "name": "compressed recycle gas fed directly to the reactor",
+   "locator": "supplementary-S1.pdf, Table S2 (a) Streams 1-7, column 'Stream number 7'",
+   "T_C": 43.9,
+   "P_bar": 25.5,
+   "P_kPa": 2550.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 42.6,
+   "flow_kmol_h": {
+    "hydrogen": 25.3,
+    "methane": 17.0,
+    "benzene": 0.4,
+    "toluene": 0.0
+   },
+   "audit_sum_of_components_kmol_h": 42.7,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "8",
+   "name": "high-pressure flash vapour",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 8'",
+   "T_C": 38.0,
+   "P_bar": 23.9,
+   "P_kPa": 2390.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 1101.0,
+   "flow_kmol_h": {
+    "hydrogen": 652.1,
+    "methane": 438.1,
+    "benzene": 9.8,
+    "toluene": 1.1
+   },
+   "audit_sum_of_components_kmol_h": 1101.1,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "9",
+   "name": "reactor outlet",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 9'",
+   "T_C": 653.7,
+   "P_bar": 24.0,
+   "P_kPa": 2400.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 1246.8,
+   "flow_kmol_h": {
+    "hydrogen": 652.7,
+    "methane": 441.9,
+    "benzene": 116.2,
+    "toluene": 36.0
+   },
+   "audit_sum_of_components_kmol_h": 1246.8,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "11",
+   "name": "column bottoms (toluene recycle)",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 11'",
+   "T_C": 149.3,
+   "P_bar": 2.8,
+   "P_kPa": 280.0,
+   "vapour_fraction": 0.0,
+   "total_kmol_h": 35.6,
+   "flow_kmol_h": {
+    "hydrogen": 0.0,
+    "methane": 0.0,
+    "benzene": 1.1,
+    "toluene": 34.5
+   },
+   "audit_sum_of_components_kmol_h": 35.6,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "15",
+   "name": "benzene product",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 15'",
+   "T_C": 38.0,
+   "P_bar": 2.3,
+   "P_kPa": 230.0,
+   "vapour_fraction": 0.0,
+   "total_kmol_h": 105.5,
+   "flow_kmol_h": {
+    "hydrogen": 0.0,
+    "methane": 0.0,
+    "benzene": 105.1,
+    "toluene": 0.4
+   },
+   "audit_sum_of_components_kmol_h": 105.5,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "16",
+   "name": "fuel gas",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 16'",
+   "T_C": 35.6,
+   "P_bar": 2.5,
+   "P_kPa": 250.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 304.2,
+   "flow_kmol_h": {
+    "hydrogen": 178.0,
+    "methane": 123.0,
+    "benzene": 2.9,
+    "toluene": 0.3
+   },
+   "audit_sum_of_components_kmol_h": 304.2,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "17",
+   "name": "low-pressure flash vapour",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 17'",
+   "T_C": 38.3,
+   "P_bar": 2.8,
+   "P_kPa": 280.0,
+   "vapour_fraction": 1.0,
+   "total_kmol_h": 3.9,
+   "flow_kmol_h": {
+    "hydrogen": 0.6,
+    "methane": 3.0,
+    "benzene": 0.2,
+    "toluene": 0.0
+   },
+   "audit_sum_of_components_kmol_h": 3.8,
+   "audit_closes_within_rounding": true
+  },
+  {
+   "stream": "18",
+   "name": "low-pressure flash liquid (to the 18-heater and stabiliser)",
+   "locator": "supplementary-S1.pdf, Table S2 (b) Streams 8, 9, 11 and 15-18, column 'Stream number 18'",
+   "T_C": 38.3,
+   "P_bar": 2.8,
+   "P_kPa": 280.0,
+   "vapour_fraction": 0.0,
+   "total_kmol_h": 142.0,
+   "flow_kmol_h": {
+    "hydrogen": 0.0,
+    "methane": 0.9,
+    "benzene": 106.1,
+    "toluene": 34.9
+   },
+   "audit_sum_of_components_kmol_h": 141.9,
+   "audit_closes_within_rounding": true
+  }
+ ],
+ "membrane_cases": [
+  {
+   "case": "single stage 5 bar",
+   "locator": "supplementary-S1.pdf, Table S3, column 'single stage 5 bar'",
+   "first_stage": "Copolymer IV, 4000 m2",
+   "first_stage_permeate_P_bar": 5,
+   "membrane_feed_kmol_h": 817.143,
+   "membrane_feed_x_H2": 0.798,
+   "combined_permeate_kmol_h": 694.7504,
+   "permeate_x_H2": 0.9372605,
+   "final_retentate_kmol_h": 122.3922,
+   "final_retentate_x_H2": 0.00795292,
+   "membrane_H2_recovery_percent": 99.85,
+   "fresh_H2_requirement_kmol_h": 110.7,
+   "H2_in_final_fuel_gas_kmol_h": 1.815,
+   "final_fuel_gas_kmol_h": 125.244,
+   "benzene_mole_fraction": 0.9962
+  },
+  {
+   "case": "single stage 10 bar",
+   "locator": "supplementary-S1.pdf, Table S3, column 'single stage 10 bar'",
+   "first_stage": "Copolymer IV, 4000 m2",
+   "first_stage_permeate_P_bar": 10,
+   "membrane_feed_kmol_h": 804.64,
+   "membrane_feed_x_H2": 0.8104952,
+   "combined_permeate_kmol_h": 659.5333,
+   "permeate_x_H2": 0.9530762,
+   "final_retentate_kmol_h": 145.1064,
+   "final_retentate_x_H2": 0.1624403,
+   "membrane_H2_recovery_percent": 96.38,
+   "fresh_H2_requirement_kmol_h": 133.3,
+   "H2_in_final_fuel_gas_kmol_h": 24.421,
+   "final_fuel_gas_kmol_h": 147.851,
+   "benzene_mole_fraction": 0.9962
+  },
+  {
+   "case": "selected cascade",
+   "locator": "supplementary-S1.pdf, Table S3, column 'selected cascade'",
+   "first_stage": "Copolymer IV, 4000 m2",
+   "first_stage_permeate_P_bar": 5,
+   "membrane_feed_kmol_h": 818.9542,
+   "membrane_feed_x_H2": 0.7978312,
+   "combined_permeate_kmol_h": 696.5569,
+   "permeate_x_H2": 0.9366201,
+   "final_retentate_kmol_h": 122.3972,
+   "final_retentate_x_H2": 0.007989633,
+   "membrane_H2_recovery_percent": 99.85,
+   "fresh_H2_requirement_kmol_h": 110.707,
+   "H2_in_final_fuel_gas_kmol_h": 1.818,
+   "final_fuel_gas_kmol_h": 125.25,
+   "benzene_mole_fraction": 0.9962
+  }
+ ],
+ "main_text_values": [
+  {
+   "quantity": "benzene product (benzene in stream 15)",
+   "value": 105.079,
+   "unit": "kmol/h",
+   "locator": "main-text.txt Section 3.1 and Table 2 row 'Benzene product flow rate'"
+  },
+  {
+   "quantity": "benzene mole fraction in the product",
+   "value": 0.9962,
+   "unit": "-",
+   "locator": "Table 2 row 'Benzene mole fraction'; Table S3 last row"
+  },
+  {
+   "quantity": "purge/fuel-gas flow (16)",
+   "value": 304.219,
+   "unit": "kmol/h",
+   "locator": "Table 2; Table 3 row 'Purge/fuel-gas flow'"
+  },
+  {
+   "quantity": "hydrogen in purge gas",
+   "value": 178.01,
+   "unit": "kmol/h",
+   "locator": "Table 2; Table 3 row 'H2 lost to purge/fuel gas'"
+  },
+  {
+   "quantity": "fresh H2, conventional",
+   "value": 286.0,
+   "unit": "kmol/h",
+   "locator": "Table 2; Table 3"
+  },
+  {
+   "quantity": "total compressor power, conventional / membrane 5 bar",
+   "value": [
+    41.91,
+    1192.6
+   ],
+   "unit": "kW",
+   "locator": "Table 2; Table 3; Table S4"
+  },
+  {
+   "quantity": "reactor outlet T, conventional / selected membrane case",
+   "value": [
+    653.7,
+    679.5
+   ],
+   "unit": "°C",
+   "locator": "main-text.txt Section 2.2 'The reactor was represented ...'; Table S1; Table S2 stream 9"
+  },
+  {
+   "quantity": "benzene product in both membrane cases",
+   "value": 108.132,
+   "unit": "kmol/h",
+   "locator": "main-text.txt Section 3.4, last paragraph ('increased from 105.079 to 108.132 kmol/h')"
+  },
+  {
+   "quantity": "Table 4 fresh H2 / H2 in purge / compressor power at Pp 3, 5, 10, 15 bar",
+   "value": {
+    "3": [
+     109.75,
+     0.845,
+     1724.6
+    ],
+    "5": [
+     110.7,
+     1.815,
+     1192.6
+    ],
+    "10": [
+     133.3,
+     24.421,
+     579.1
+    ],
+    "15": [
+     226.5,
+     117.704,
+     259.0
+    ]
+   },
+   "unit": "kmol/h, kmol/h, kW",
+   "locator": "main-text.txt Table 4"
+  }
+ ]
+}
