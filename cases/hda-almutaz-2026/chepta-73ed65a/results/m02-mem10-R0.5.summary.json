@@ -1,0 +1,84 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "e4ddc7466de103f4",
+    "databank_hash": null,
+    "user_data_hash": null,
+    "method": null,
+    "components": null,
+    "run_id": "run-mxz3zlrf-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-73ed65a/results/m02-mem10-R0.5.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/hda-almutaz-2026/chepta-73ed65a/results/m02-mem10-R0.5.output.json"
+  },
+  "outcome": "not_converged",
+  "status": "failed",
+  "elapsed_ms": 4472.173483,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": null,
+  "error": {
+    "code": "NO_CONVERGENCE",
+    "message": "H2RATIO, TCOND: the flowsheet could not be solved at the flow of Hydrogen in F3 = 110 kmol/h, the distillate flow of STAB = 0.66 kmol/h (solve 1, the start values): The loop through SP2, MIX1, MIXH, PUMP, MIX2, HTR, FURN, MIXR, REAC, COOL, V1, PRET, VL1, MEM, V2, K2, HTR18, K1, STAB, MIXC, COL did not converge: at iteration 4, Column STAB: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 54 ms: the residual fell only from 0.112 to 0.02244 in 4 iterations); the bubble-point start failed: SRK bubble temperature at P = 280 kPa: this liquid has no bubble temperature at 280 kPa: it releases vapour at every temperature between 41.6 and 346.5 K, and its SRK bubble pressure has a minimum of 531.04 kPa near 105.56 K, above 280 kPa. The dissolved light component Hydrogen (x = 0.0000840, Tc = 33.1443 K) keeps it there: as the temperature falls its K-value rises, as it rises the solvent's do. At this pressure the liquid cannot be saturated (vapour fraction 0). To make it boil, specify its temperature and VF = 0 instead of the pressure (T_K and VF, without P_kPa): that gives its bubble pressure at that temperature, 531.04 kPa at 105.56 K and more at any other (VF = 1 gives the dew pressure). Or give a pressure above 531.04 kPa, or less of the dissolved gas, or T and P for a flash (part vapour). The result depends on SRK and its k_ij (the system's pairs). Methane (Tc = 190.564 K) is a gas at ambient conditions: for a gas dissolved in a liquid use a small mole fraction, or Henry's law (CHEPTA.gasSolubility) for gases in water. (15 ms); Newton from the bubble-point start for non-condensable gases, from the bubble point of the feed without Hydrogen, Methane, 396.6 K (12 iterations, 431 ms: the residual fell only from 0.005458 to 0.00345 in 12 iterations); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 78 ms); Newton resumed from where the bubble-point start for non-condensable gases, from the bubble point of the feed without Hydrogen, Methane, 396.6 K stopped, without the early stop (100 iterations in all, 985 ms: 88 iterations were not enough); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 0 % of the way, after 1 steps, 86 ms). Last residuals: material 0.06656 mol/s, equilibrium 0.0033, energy 530.9 W, specifications 0.08474. The feed carries 0.7571 kmol/h of non-condensable gases (Hydrogen, Methane: above their critical temperatures where the rest of the feed boils, 396.6 K), more than the vapour distillate asked for, 0.66 kmol/h: the rest of the gases would have to stay dissolved in the liquid products. Take a vapour distillate above 0.7571 kmol/h, or give the condenser's temperature (condenser_T_K) in place of the flow, and the flow follows. On the last iterate the liquid of stages 1, 2, 3, 4 would split into two liquids: the column may hold two liquids there, which phases \"VL\" (one liquid) does not represent; turn on \"look for two liquids on the stages\" (phases \"VLL\", activity models). This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage. (on an accelerated guess, broyden, 90 % of the tear flows beyond the last pass's result; the last pass changed the tears by 3.84e-2. Check the specifications and the start values of the loop first; direct substitution, which never extrapolates, shows whether the guess was the cause). What usually helps: a purge or a smaller recycle fraction (a recycle with no way out keeps growing), a guess for the tear streams (12, 11) close to the answer, another tear stream, another convergence method, or more iterations.",
+    "where": [],
+    "details": {
+      "loop": [
+        "STAB",
+        "HTR18",
+        "V2",
+        "VL1",
+        "COL",
+        "MIXC",
+        "MIXH",
+        "SP2",
+        "K1",
+        "K2",
+        "MEM",
+        "PRET",
+        "V1",
+        "COOL",
+        "REAC",
+        "MIXR",
+        "FURN",
+        "HTR",
+        "MIX2",
+        "PUMP",
+        "MIX1"
+      ],
+      "tears": [
+        "12",
+        "11"
+      ],
+      "at": {
+        "H2RATIO": 110,
+        "TCOND": 0.66
+      },
+      "solves": 1,
+      "cause": "Column STAB: the rigorous column did not converge. Tried: Newton from the previous solution (4 iterations, 54 ms: the residual fell only from 0.112 to 0.02244 in 4 iterations); the bubble-point start failed: SRK bubble temperature at P = 280 kPa: this liquid has no bubble temperature at 280 kPa: it releases vapour at every temperature between 41.6 and 346.5 K, and its SRK bubble pressure has a minimum of 531.04 kPa near 105.56 K, above 280 kPa. The dissolved light component Hydrogen (x = 0.0000840, Tc = 33.1443 K) keeps it there: as the temperature falls its K-value rises, as it rises the solvent's do. At this pressure the liquid cannot be saturated (vapour fraction 0). To make it boil, specify its temperature and VF = 0 instead of the pressure (T_K and VF, without P_kPa): that gives its bubble pressure at that temperature, 531.04 kPa at 105.56 K and more at any other (VF = 1 gives the dew pressure). Or give a pressure above 531.04 kPa, or less of the dissolved gas, or T and P for a flash (part vapour). The result depends on SRK and its k_ij (the system's pairs). Methane (Tc = 190.564 K) is a gas at ambient conditions: for a gas dissolved in a liquid use a small mole fraction, or Henry's law (CHEPTA.gasSolubility) for gases in water. (15 ms); Newton from the bubble-point start for non-condensable gases, from the bubble point of the feed without Hydrogen, Methane, 396.6 K (12 iterations, 431 ms: the residual fell only from 0.005458 to 0.00345 in 12 iterations); continuation in the relative volatilities (stopped at 0 % of the way, after 1 steps, 78 ms); Newton resumed from where the bubble-point start for non-condensable gases, from the bubble point of the feed without Hydrogen, Methane, 396.6 K stopped, without the early stop (100 iterations in all, 985 ms: 88 iterations were not enough); continuation in the relative volatilities, the mean weighted by the liquid (stopped at 0 % of the way, after 1 steps, 86 ms). Last residuals: material 0.06656 mol/s, equilibrium 0.0033, energy 530.9 W, specifications 0.08474. The feed carries 0.7571 kmol/h of non-condensable gases (Hydrogen, Methane: above their critical temperatures where the rest of the feed boils, 396.6 K), more than the vapour distillate asked for, 0.66 kmol/h: the rest of the gases would have to stay dissolved in the liquid products. Take a vapour distillate above 0.7571 kmol/h, or give the condenser's temperature (condenser_T_K) in place of the flow, and the flow follows. On the last iterate the liquid of stages 1, 2, 3, 4 would split into two liquids: the column may hold two liquids there, which phases \"VL\" (one liquid) does not represent; turn on \"look for two liquids on the stages\" (phases \"VLL\", activity models). This does not show that the column has no solution: try other specifications (a larger reflux, another product flow), more stages, or another feed stage.",
+      "netChange_kmol_h": {
+        "hydrogen": -22.587423158438583,
+        "methane": 0.17360048084630364,
+        "benzene": -0.006934527042932848,
+        "toluene": -0.2509483137493973
+      },
+      "last_residual": 0.03838140559270376,
+      "iterations": 3,
+      "solves_finished": 0,
+      "safeguards": 1
+    },
+    "left_out": [
+      "$.error.details.history",
+      "$.error.details.safeguards",
+      "$.error.details.designSpecs",
+      "$.error.details.trail"
+    ]
+  },
+  "left_out": {}
+}
