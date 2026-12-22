@@ -106,6 +106,8 @@ without a ruling on the three duties above**: HE1 and HE2 can be put in the foll
 reboiler cannot until its +21 % is explained. The "complete" draft verdict therefore rests on that, and it is the same
 on 0.6.4 and on 939ec66: Turn 4 did not change it.
 
+**Follow-up (2026-12-12):** the three duties outside ±10 % are traced in [DUTIES.md](DUTIES.md) (diagnostic runs d01-d17 in this folder; the compared run is unchanged).
+
 ## Files
 
 [run-manifest.json](run-manifest.json) (command, engine, source request sha256, exit code, timing),

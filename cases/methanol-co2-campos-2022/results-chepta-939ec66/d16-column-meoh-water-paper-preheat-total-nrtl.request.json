@@ -1,0 +1,82 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "methanol",
+    "water"
+   ],
+   "thermo": {
+    "model": "PR"
+   },
+   "blocks": [
+    {
+     "id": "F29",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "methanol": 4709.85892,
+       "water": 4580.91452
+      },
+      "T_K": 303.15,
+      "P_kPa": 100
+     }
+    },
+    {
+     "id": "COLUMN",
+     "type": "column",
+     "spec": {
+      "mode": "rigorous",
+      "stages": 30,
+      "feed_stage": 24,
+      "P_kPa": 100,
+      "condenser": "total",
+      "reflux_ratio": 2,
+      "bottoms_kmol_h": 4581.0,
+      "method": {
+       "model": "NRTL"
+      }
+     }
+    },
+    {
+     "id": "P30",
+     "type": "product"
+    },
+    {
+     "id": "P31",
+     "type": "product"
+    },
+    {
+     "id": "HE5",
+     "type": "heater",
+     "spec": {
+      "duty_kW": 101992.046,
+      "P_kPa": 100
+     }
+    }
+   ],
+   "streams": [
+    {
+     "id": "30-WATER",
+     "from": "COLUMN.bottoms",
+     "to": "P30.in"
+    },
+    {
+     "id": "31-MEOH",
+     "from": "COLUMN.distillate",
+     "to": "P31.in"
+    },
+    {
+     "id": "28",
+     "from": "F29.out",
+     "to": "HE5.in"
+    },
+    {
+     "id": "29",
+     "from": "HE5.out",
+     "to": "COLUMN.in"
+    }
+   ]
+  }
+ }
+}
