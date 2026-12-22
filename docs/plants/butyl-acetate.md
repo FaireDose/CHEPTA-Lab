@@ -1,4 +1,4 @@
-# n-Butyl acetate (Al-Rabiah 2022, conventional route): reactor, units and solvent loop documented; whole plant open
+# n-Butyl acetate (Al-Rabiah 2022, conventional route): whole plant closes without the T-101 stand-in on CHEPTA 939ec66; partial on the compared quantities
 
 **Recommended disposition (Turn 1, 2026-12-08): close at the unit level.** The reactor is imposed; T-102 and T-103 run
 with documented adjustments; the solvent loop is closed (c01d); one whole-plant run with a labelled Table 7 stand-in for
@@ -7,6 +7,26 @@ region; independent mixture data could revise its interpretation". This is not a
 [#45](https://github.com/FaireDose/CHEPTA-Lab/pull/45) is merged (2026-12-08). The case
 record owns the result: [cases/butyl-acetate-al-rabiah-2022/](../../cases/butyl-acetate-al-rabiah-2022/README.md)
 (runs on chepta 0.6.4).
+
+**Draft disposition (Lab Turn 5, 2026-12-12; a worker session, not reviewed by a person; for the maintainer to
+decide): partial, now on criterion 2, no longer on criterion 1. The T-101 stand-in is no longer needed.** On CHEPTA
+939ec66 (acetic acid + 1-butanol fitted to Grob 2004, `fitted-grob2004`), T-101 alone reaches the paper's split with
+80 stages and reflux 13.78. The paper prints neither, and at least 60 stages are needed. The whole plant closes with
+the rigorous T-101 (run h03, 40 passes, 809 s: `ok`, `done`, no `BALANCE` warning, every column converged). The
+product matches the paper: 100.07 against 101.0 kmol/h (−0.92 %) and 98.89 against 98.91 mol % ester. Three compared
+quantities miss: the wastewater water fraction (0.981 against 0.995, CHEPTA's T-102 as on 0.6.4), recycle 12 (80.4
+against 85.7 kmol/h, −6.2 %, set by T-101's acid split and the imposed reactor) and T-103's net duty (823 against
+1245 kW, as on 0.6.4). Two specification changes made it close: T-101 by reflux and boil-up ratio, and T-102 by water
+recovery 0.999 in place of the fixed bottoms (h01, with the bottoms fixed, drifted). Results:
+[COMPARISON.md, section 8](../../cases/butyl-acetate-al-rabiah-2022/COMPARISON.md) and
+[results-chepta-939ec66/](../../cases/butyl-acetate-al-rabiah-2022/results-chepta-939ec66/README.md).
+
+**For the maintainer:** (1) accept the two specification changes and the 80-stage T-101, or ask for the smallest
+working column (60 stages, reflux 31.7); (2) whether the derived steam figure counts. CHEPTA's T-101 reboiler alone
+needs 27.7 MW, and all four reboilers 35.5 MW, against 27.3 MW of steam derived from Table 10. That is not on the
+approved list; (3) whether the case stays partial or gets a release decision.
+
+The text below is the 0.6.4 history (Turn 1, 2026-12-08), kept as it was.
 
 ## The plant in ordinary words
 

@@ -6,12 +6,12 @@
 |---|---|
 | Source | Al-Rabiah, Alqahtani, Al Darwish & Bin Naqyah 2022, *Processes* 10, 1801, doi 10.3390/pr10091801 (CC BY 4.0, p.1) |
 | Process | n-butanol + acetic acid to n-butyl acetate over Amberlyst-15 in a fixed bed; ester column; extractive distillation with 1,4-butanediol; solvent recovery; 92,500 t/yr (p.11); Aspen Plus, NRTL |
-| Stage | **plant runs on chepta 0.6.4 (branch-pinned; 2026-12-04, completed 2026-12-08)**: unit by unit, solvent loop closed (c01d); T-101 not reproducible in CHEPTA (a simulated pinch); the whole plant closed once (c03a, 191 passes, 699 s) **only with a labelled Table 7 stand-in for T-101**, which proves only the chosen balance (product 78.49 against 99.9 kmol/h ester; acid in the recycle 72.28 against 41.8). Results and every adjustment: [COMPARISON.md](COMPARISON.md); runs in [results-chepta-0.6.4/](results-chepta-0.6.4/); capability requests: [CAPABILITY_REQUESTS.md](CAPABILITY_REQUESTS.md) |
+| Stage | **CHEPTA 939ec66 (2026-12-12, Lab Turn 5; acid + butanol fitted to Grob 2004): the whole plant closes without the T-101 stand-in** (h03, 40 passes, 809 s). T-101 alone reaches the paper's split (80 stages, reflux 13.78; the paper prints neither), and the product matches (flow −0.92 %, purity −0.02 points). The plant is still **partial** on the approved criteria: wastewater water fraction (0.981 against 0.995), recycle 12 (−6.2 %) and T-103's net duty (−34 %) miss; see [COMPARISON.md, section 8](COMPARISON.md) and [results-chepta-939ec66/](results-chepta-939ec66/README.md). Earlier, on chepta 0.6.4 (2026-12-04 to 12-08): T-101 not reproducible (a simulated pinch); the plant closed only with a labelled Table 7 stand-in for T-101 (c03a); runs in [results-chepta-0.6.4/](results-chepta-0.6.4/); capability requests: [CAPABILITY_REQUESTS.md](CAPABILITY_REQUESTS.md) |
 | Material balances | **close within rounding** at every block and over the plant (13,510 kg/h in and out) |
 | Energy balances | **do not close**: the fresh-feed rows 1 and 2 carry about -9,340 kW too much together (stream 3 itself is consistent); stream 9 carries the uncooled solvent's enthalpy |
 | Rule A | all 5 components in chepta 0.6.3 and 0.6.4; 3 of 10 pairs estimated (allowed); the plant can start |
 | Rule D | the paper's product: 99.42 wt % ester, **0.52 wt % acetic acid** (derived) against 99.50 % min and 0.0100 % max in a supplier's sales specification |
-| Reviewed? | no; written by AI sessions on 2026-11-27 (dataset table), 2026-12-04 and 2026-12-08 (runs); the runs await the separate AI review |
+| Reviewed? | no; written by AI sessions on 2026-11-27 (dataset table), 2026-12-04, 2026-12-08 and 2026-12-12 (runs); the runs await the separate AI review |
 
 For the maintainer: [DATASET_TABLE.md](DATASET_TABLE.md) (one page; its questions a-e were decided by the maintainer on 2026-12-01, docs/HANDOVER.md).
 
@@ -200,6 +200,7 @@ outlet temperature; rows 1 and 2 are not compared. T-102's net duty is compared 
 | steps_e_bounded.py, q1_outcome.json | the bounded whole-plant attempt (Q1) and its knowledge-base summary |
 | CAPABILITY_REQUESTS.md | BA-CR1, BA-CR2 and BA-CR3 (added 2026-12-08), the reduced requests (not sent by Lab; the maintainer forwards) |
 | T101_DIAGNOSIS.md, results-chepta-0.6.4/t101-diagnosis/ | the plain-language T-101 diagnosis (azeotropes, pressure, splits, a second column) and its runs, 2026-12-08 |
+| results-chepta-939ec66/, run_chepta_939ec66.py, steps_g_t101_grob.py, steps_h2_t102.py, steps_h_plant_grob.py, compare_939ec66.py | Lab Turn 5 on CHEPTA 939ec66: screen, T-101 alone, T-102 alone, the plant without the stand-in, the H^E check, 2026-12-12 |
 | HANDOFF-HOLD.md | the handoff at the 2026-12-08 hold (superseded by COMPARISON.md section 4) |
 
 The PDF (sha256 9e9ccb94...) and the supplier specification are in the ignored `raw_papers/` folder, not committed.
