@@ -127,12 +127,12 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 
 | Item | Criterion |
 |---|---|
-| Engine | chepta 0.6.4 (npm), run `new-plant-dsinit-dist260` |
+| Engine | chepta 0.6.4 (npm), run `new-plant-dsinit-dist260`; replayed unchanged on CHEPTA main `939ec66` with the same result (largest difference 2.4e-7; PR #55), so the verdict does not depend on the pin |
 | Method | UNIQUAC, all six pairs fitted sets |
 | Compared | product 16 flow (±2 %) and purity (±0.10 points, mass %); plant streams (±5 %); column and reactor duties (±10 %) |
-| Imposed, not compared | reactor conversion; splitter flows 26 and 23; column 11 reflux 3 and distillate 260 kmol/h; column 15 bottoms purity; feeds at 15 C; ethanol feed |
+| Imposed, not compared | reactor conversion; splitter flows 26 and 23; column 11 reflux 3 and distillate 260 kmol/h; column 15 bottoms purity; feeds at 15 C; ethanol feed. Following from the imposed distillate, so excused (the maintainer, 2026-12-22, PR #55): streams S14 and S15 (+12.2 %) and column 11's condenser (+12.2 %) and reboiler (−13.5 %), reported in every comparison |
 | Not physical | none proposed. Column 11 alone, on the paper's inlet, gives 99.897 %, so the paper's 99.90 % is consistent at the unit level |
-| Draft verdict on saved results | **partial**: purity 99.5607 against 99.90 mass % (−0.34 points) on 0.6.4; the gap is located upstream, in the extraction and ethanol balance. **To do before approval:** take the plant-wide stream and duty comparison from the 0.6.4 compared run (one pin). The figures in the plant brief (−1.2 to +6.5 %) come from the settled 0.6.2 plant. It can count as complete only by the maintainer's release decision |
+| Draft verdict on saved results | **partial** (one pin, PR #55; the row's update accepted by the maintainer on 2026-12-22): criterion 1 holds; product flow +0.41 % (within), purity 99.5607 against 99.90 mass % (−0.34 points, outside). No product is lost (decision 4): the ester in the product is +0.06 %, and the excess is water and ethanol. Outside and counted: S12 and S13 +6.83 %, S21 +5.06 %, reactor +12.3 % (unexplained), column 15 condenser +14.4 %. Common cause: more ethanol circulates (S8 +35 %) with fresh ethanol equal. That cause is not isolated; the unchecked candidate is the extraction equilibrium. Tables: cases/ethyl-acetate-piotrowski-2021/results-chepta-939ec66/README.md. It can count as complete only by the maintainer's release decision |
 
 ### n-Butyl acetate (Al-Rabiah 2022)
 

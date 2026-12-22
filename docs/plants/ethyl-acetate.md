@@ -26,9 +26,16 @@ branch-pinned). Product purity basis: mass %.
 The best settled variant (extraction at 20 C, fresh ethanol 6,506 kg/h) ran on chepta 0.6.2 and main 415da41 and was
 **not rerun on 0.6.4**.
 
-Plant-wide (settled 0.6.2 plant, 99.109 %): every stream within −1.2 to +6.5 % of the paper's flow; product
-12,542 against 12,434 kg/h (+0.9 %); reactor duty +12.9 % (conversion imposed); column 11 condenser +3.6 %, reboiler
-−21 %; column 15 condenser +16 %, reboiler +7.1 %.
+Plant-wide, compared run (`new-plant-dsinit-dist260`, the same on 0.6.4 and CHEPTA main `939ec66`; PR #55,
+corrected 2026-12-22 as the maintainer accepted):
+- streams: 22 of 28 within ±5 %; S12 and S13 +6.8 %, S21 +5.1 %; S14 and S15 +12.2 % follow the imposed distillate
+  (excused);
+- product 12,485 against 12,434 kg/h (+0.41 %) at 99.5607 mass %;
+- reactor +12.3 % (conversion imposed; unexplained);
+- column 11 condenser +12.2 % and reboiler −13.5 % (follow the imposed distillate, excused);
+- column 15 condenser +14.4 %, reboiler +5.7 %.
+
+The earlier figures (−1.2 to +6.5 %, product +0.9 %) came from the settled 0.6.2 plant at 99.109 % and are history.
 
 **Imposed:** the reactor conversion (from the paper); splitter flows 26 and 23; column 11's reflux ratio 3 and
 distillate 260 kmol/h; column 15 on its bottoms purity; feeds at 15 C; the ethanol feed (trimmed by hand or a design

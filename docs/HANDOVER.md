@@ -361,13 +361,13 @@ refuses a partial condenser when dissolved gases are present. Lab then told CHEP
   - Written before any run in `cases/hda-almutaz-2026/predeclared/PREDECLARED_T7_ADDENDUM.md`.
 - **Methanol (#54):** HE1 and HE2 are tagged as explained ("i am ok that the HEs are tagged as solved"). The
   reboiler, explained but outside ±10 %, meets the criteria ("ok, meets").
-- **Ethyl acetate (#55):** the decisions are still open:
-  - updating the pass-criteria row;
-  - correcting the brief's −1.2 to +6.5 % range;
-  - whether column 11's duties are excused.
+- **Ethyl acetate (#55):** the worker's three recommendations are accepted ("Accept EA advice"):
+  - the pass-criteria row is updated from the one-pin comparison; the verdict stays partial;
+  - the brief's −1.2 to +6.5 % range (from the 0.6.2 plant) is corrected;
+  - column 11's duties are excused, since they follow the imposed distillate.
 
 **Next Lab turn (after CHEPTA's coordinator says its turn has ended):** the HDA run under the T7 addendum, by one worker
-that opens one PR; then the ethyl acetate decisions once the maintainer gives them.
+that opens one PR; nothing else is queued.
 
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 
