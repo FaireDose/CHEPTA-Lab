@@ -1,0 +1,70 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "hydrogen",
+    "methane",
+    "benzene",
+    "toluene"
+   ],
+   "thermo": {
+    "model": "SRK"
+   },
+   "blocks": [
+    {
+     "id": "F",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "benzene": 106.0,
+       "toluene": 35.0
+      },
+      "T_K": 353.15,
+      "P_kPa": 280
+     }
+    },
+    {
+     "id": "C",
+     "type": "column",
+     "spec": {
+      "mode": "shortcut",
+      "light_key": "benzene",
+      "heavy_key": "toluene",
+      "recovery_light_key_in_distillate": 0.99,
+      "recovery_heavy_key_in_bottoms": 0.988572,
+      "reflux_over_minimum": 1.3,
+      "condenser": "partial",
+      "P_kPa": 250,
+      "dP_kPa": 30
+     }
+    },
+    {
+     "id": "D",
+     "type": "product"
+    },
+    {
+     "id": "B",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "f",
+     "from": "F.out",
+     "to": "C.in"
+    },
+    {
+     "id": "d",
+     "from": "C.distillate",
+     "to": "D.in"
+    },
+    {
+     "id": "b",
+     "from": "C.bottoms",
+     "to": "B.in"
+    }
+   ]
+  }
+ }
+}
