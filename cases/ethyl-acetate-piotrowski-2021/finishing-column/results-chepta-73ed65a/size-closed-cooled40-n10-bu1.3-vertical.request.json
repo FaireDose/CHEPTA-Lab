@@ -1,0 +1,84 @@
+{
+  "capability": "size_drum",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "ethanol",
+        "water",
+        "ethyl acetate",
+        "acetic acid"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal",
+        "sets": {
+          "water+ethyl-acetate": "fitted-lle-roque2018",
+          "water+acetic-acid": "fitted-lle-roque2018",
+          "ethyl-acetate+acetic-acid": "fitted-lle-roque2018"
+        }
+      },
+      "blocks": [
+        {
+          "id": "F",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "ethanol": 1.1980473334533874,
+              "water": 32.05229874724523,
+              "ethyl-acetate": 117.87214929277484,
+              "acetic-acid": 6.407451657757153e-07
+            },
+            "P_kPa": 100.0,
+            "T_K": 313.15
+          }
+        },
+        {
+          "id": "DEC",
+          "type": "flash",
+          "spec": {
+            "T_K": 313.15,
+            "P_kPa": 100.0
+          }
+        },
+        {
+          "id": "PV",
+          "type": "product"
+        },
+        {
+          "id": "PL",
+          "type": "product"
+        },
+        {
+          "id": "PH",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "SC",
+          "from": "F.out",
+          "to": "DEC.in"
+        },
+        {
+          "id": "SV",
+          "from": "DEC.vapour",
+          "to": "PV.in"
+        },
+        {
+          "id": "SL",
+          "from": "DEC.liquid",
+          "to": "PL.in"
+        },
+        {
+          "id": "SH",
+          "from": "DEC.liquid2",
+          "to": "PH.in"
+        }
+      ]
+    },
+    "block": "DEC",
+    "decanter": {
+      "orientation": "vertical"
+    }
+  }
+}

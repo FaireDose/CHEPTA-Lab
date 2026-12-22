@@ -1,6 +1,10 @@
 # Ethyl acetate plant (Piotrowski & Kubica 2021): classic design S2 on chepta 0.6.1 and 0.6.2
 
-> **Disposition (2026-12-08): closed; the paper's target is missed under the tested plant conditions.** Plain-language
+> **Released by the maintainer (2026-12-22)**, with Lab's finishing column as a labelled addition: 99.941 mass % ester,
+> 0.019 % water, 12,437 kg/h, on CHEPTA `73ed65a` (PR #59). The paper's own flowsheet still gives 99.561 %. Decision and
+> its condition: [docs/plants/ethyl-acetate.md](../../docs/plants/ethyl-acetate.md).
+>
+> **Earlier disposition (2026-12-08): closed; the paper's target is missed under the tested plant conditions.** Plain-language
 > brief: [docs/plants/ethyl-acetate.md](../../docs/plants/ethyl-acetate.md). Reproduction verdict: column 11 reproduces
 > the paper on the paper's own feed (stream 13 with 0.01 % acid, product 140.5 kmol/h: 99.897 mass % ester and 0.066 %
 > water against 99.90 and 0.07 %). The closed plant reaches 99.5607 % on chepta 0.6.4 (dist260, replay PR #43,
@@ -17,6 +21,11 @@
 > (plant62-settled-extr20C-ethanol6506, on 0.6.2 and 415da41; dataset/reviews/backfill-plants-review.md and
 > backfill-corrections-review.md). 99.561 % is the dist260 plant, the current plant on 0.6.4 (99.5607 %). The sentence
 > is kept as written.
+>
+> **Lab's finishing column (2026-12-22, CHEPTA 73ed65a; not in the paper, draft):** a 10-stage column on stream 16 with a
+> separate decanter at 40 C, its water layer returned to column 15, brings the closed plant's product to 99.941 % ester and
+> 0.019 % water at 12,437 kg/h, for 1.66 MW of reboiler heat. The paper comparison and the verdict above are unchanged:
+> [finishing-column/README.md](finishing-column/README.md).
 
 | In one look | |
 |---|---|

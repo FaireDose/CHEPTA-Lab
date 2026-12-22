@@ -37,6 +37,12 @@ labelled variants with their own record. For heat, pair each source with its sin
 utility before calling a duty difference a failure. Worked examples: [PROCESS_DESIGN, "Lessons from the plants"](../../../docs/PROCESS_DESIGN.md#lessons-from-the-plants-turn-1-2026-12-08);
 plant decisions: [docs/plants/](../../../docs/plants/); everything else: [docs/README.md](../../../docs/README.md).
 
+**Before adding a finishing column, ask whether the column before it can do the job** (the maintainer, 2026-12-22: it "is
+not always desired because it is more capex"). In order: the existing column's settings; a drier or cleaner feed to it; a
+decanter on its top stream; only then a new column or a dryer. Report the capital and steam each one adds. When a column
+with a decanter is right, boil-up matters more than a cold decanter, and the circulating product sets the decanter's size.
+Worked example, ethyl acetate 99.56 to 99.94 %: [PROCESS_DESIGN, "Lessons from the plants"](../../../docs/PROCESS_DESIGN.md#lessons-from-the-plants-turn-1-2026-12-08).
+
 **Objectives change the answer.** The same mixture with a different purity, scale, energy price or constraint can need
 a different separation. Design questions test exactly that.
 

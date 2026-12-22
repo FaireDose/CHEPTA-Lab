@@ -1,0 +1,151 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "ethanol",
+        "water",
+        "ethyl acetate",
+        "acetic acid"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal"
+      },
+      "blocks": [
+        {
+          "id": "F16",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "ethanol": 0.10858951407240115,
+              "water": 2.7664884841548645,
+              "ethyl-acetate": 141.07778487571355,
+              "acetic-acid": 1.731905478735566e-05
+            },
+            "P_kPa": 100.0,
+            "VF": 0
+          }
+        },
+        {
+          "id": "PROD",
+          "type": "product"
+        },
+        {
+          "id": "WLAYER",
+          "type": "product"
+        },
+        {
+          "id": "FIN",
+          "type": "column",
+          "spec": {
+            "mode": "rigorous",
+            "configuration": "stripper",
+            "reboiler": "partial",
+            "stages": 10,
+            "feed_stage": [
+              1,
+              1
+            ],
+            "P_kPa": 100.0,
+            "phases": "VLL",
+            "boilup_ratio": 0.5
+          }
+        },
+        {
+          "id": "COND",
+          "type": "heater",
+          "spec": {
+            "VF": 0,
+            "P_kPa": 100.0
+          }
+        },
+        {
+          "id": "COOL",
+          "type": "heater",
+          "spec": {
+            "T_K": 313.15,
+            "P_kPa": 100.0
+          }
+        },
+        {
+          "id": "HALF",
+          "type": "splitter",
+          "spec": {
+            "fractions": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "DEC",
+          "type": "extraction",
+          "spec": {
+            "stages": 1,
+            "T_K": 313.15,
+            "P_kPa": 100.0
+          }
+        }
+      ],
+      "streams": [
+        {
+          "id": "S16",
+          "from": "F16.out",
+          "to": "FIN.in"
+        },
+        {
+          "id": "SV",
+          "from": "FIN.distillate",
+          "to": "COND.in"
+        },
+        {
+          "id": "SC",
+          "from": "COND.out",
+          "to": "COOL.in"
+        },
+        {
+          "id": "SCC",
+          "from": "COOL.out",
+          "to": "HALF.in"
+        },
+        {
+          "id": "SH1",
+          "from": "HALF.out",
+          "to": "DEC.feed"
+        },
+        {
+          "id": "SH2",
+          "from": "HALF.out",
+          "to": "DEC.solvent"
+        },
+        {
+          "id": "SEL",
+          "from": "DEC.raffinate",
+          "to": "FIN.in",
+          "tear": true,
+          "guess": {
+            "flow_kmol_h": {
+              "ethanol": 0.2118,
+              "water": 13.414,
+              "ethyl-acetate": 56.974199999999996,
+              "acetic-acid": 0
+            },
+            "T_K": 313.15,
+            "P_kPa": 100
+          }
+        },
+        {
+          "id": "SWL",
+          "from": "DEC.extract",
+          "to": "WLAYER.in"
+        },
+        {
+          "id": "SPROD",
+          "from": "FIN.bottoms",
+          "to": "PROD.in"
+        }
+      ]
+    }
+  }
+}

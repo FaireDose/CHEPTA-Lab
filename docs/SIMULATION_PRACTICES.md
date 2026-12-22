@@ -180,6 +180,21 @@ Result, limit, runs) lives once, in the knowledge base; follow the links. All ar
 7. **Before claiming a speed-up, rerun the same input on the same machine; converged is not accepted.** Rule:
    `methanol-co2-campos-2022.lesson-fair-speed-comparison` (PR #43 replay).
 
+9. **A drying column with a decanter** (ethyl acetate, 2026-12-22, CHEPTA `73ed65a`;
+   [runs](../cases/ethyl-acetate-piotrowski-2021/finishing-column/README.md)).
+   - `condenser: "decanter"` separates at the boiling point only. For a cooled decanter use a `"stripper"` with
+     `reboiler: "partial"`, a heater to `VF: 0`, a cooler, and a decanter whose ester layer returns to stage 1.
+   - The flash drum takes no property sets of its own. If the decanter needs the liquid-liquid sets, use a one-stage
+     extraction block, with the condensate split into two halves as feed and solvent.
+   - `NO_CONVERGENCE` with "its condensate holds one liquid" in every start usually means too little boil-up. Check it
+     with a total condenser and almost no distillate: read whether that condensate would split.
+   - Start the loop with a reflux guess on the wet side. A dry guess is refused as `BAD_INPUT`, although the input is valid.
+   - Solve the new column alone on the plant's saved stream, choose the setting there, then close the plant from its
+     converged streams.
+10. **Before calling a closed plant good, check it from its streams, not only from the status:** every unit and every
+   component balance, feeds against products, each column's convergence and specifications, and a restart from the
+   answer at a ten times tighter tolerance that does not move it.
+
 When the same failure recurs or another adjustment is unlikely to teach anything, use CHEPTA's shared skill
 [developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md)
 (linked in Turn 3; see [HANDOVER.md](HANDOVER.md#when-tuning-stops-teaching)).

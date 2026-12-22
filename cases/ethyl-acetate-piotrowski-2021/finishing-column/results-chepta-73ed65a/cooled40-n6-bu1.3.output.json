@@ -1,0 +1,2312 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "ok",
+  "value": {
+    "components": [
+      "ethanol",
+      "water",
+      "ethyl-acetate",
+      "acetic-acid"
+    ],
+    "rangeMode": "lenient",
+    "extrapolations": [
+      {
+        "component": "Water + Ethyl acetate",
+        "property": "UNIQUAC set",
+        "kind": "pairSet",
+        "range": [
+          273.35,
+          343.55
+        ],
+        "at": 349.3835646892811,
+        "side": "above",
+        "distance": 5.833564689281104,
+        "how": "the set's temperature dependence is used as it is (fitted to data at 273.35-343.55 K)",
+        "message": "Water + Ethyl acetate: UNIQUAC set at 349.38 K is 5.83 K above its range (273.35-343.55 K): the set's temperature dependence is used as it is (fitted to data at 273.35-343.55 K). This is an extrapolation, not data. Where: F16, FIN.",
+        "where": [
+          "F16",
+          "FIN"
+        ],
+        "short": "Water + Ethyl acetate: UNIQUAC set extrapolated 5.83 K above its range"
+      }
+    ],
+    "streams": {
+      "S16": {
+        "id": "S16",
+        "name": null,
+        "spec": "PVF",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.10858951407240115,
+          "water": 2.7664884841548645,
+          "ethyl-acetate": 141.07778487571355,
+          "acetic-acid": 0.00001731905478735566
+        },
+        "flows": [
+          0.10858951407240115,
+          2.7664884841548645,
+          141.07778487571355,
+          0.00001731905478735566
+        ],
+        "F_kmol_h": 143.9528801929956,
+        "mass_kg_h": 12484.517820024612,
+        "z": [
+          0.0007543406837488539,
+          0.019218014119938915,
+          0.9800275248857303,
+          1.2031058193581295e-7
+        ],
+        "T_K": 348.61496504609994,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.0007543406837488539,
+              0.019218014119938915,
+              0.9800275248857303,
+              1.2031058193581295e-7
+            ],
+            "h_J_mol": -26809.02936893686,
+            "F_kmol_h": 143.9528801929956,
+            "flow_kmol_h": {
+              "ethanol": 0.10858951407240114,
+              "water": 2.7664884841548645,
+              "ethyl-acetate": 141.07778487571355,
+              "acetic-acid": 0.00001731905478735566
+            }
+          }
+        ],
+        "h_J_mol": -26809.02936893686,
+        "H_kW": -1072.0102757880745,
+        "MW": 86.72641911219002,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SV": {
+        "id": "SV",
+        "name": null,
+        "spec": "PH",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.6501314350596029,
+          "water": 31.428937554660436,
+          "ethyl-acetate": 121.21776103074312,
+          "acetic-acid": 6.191903446826728e-7
+        },
+        "flows": [
+          0.6501314350596029,
+          31.428937554660436,
+          121.21776103074312,
+          6.191903446826728e-7
+        ],
+        "F_kmol_h": 153.2968306396535,
+        "mass_kg_h": 11276.057070086421,
+        "z": [
+          0.004240997236190952,
+          0.20502013918695244,
+          0.7907388595376972,
+          4.039159466630916e-9
+        ],
+        "T_K": 345.4973957278598,
+        "P_kPa": 100,
+        "VF": 1,
+        "phases": [
+          {
+            "type": "vapour",
+            "name": "vapour",
+            "fraction": 1,
+            "composition": [
+              0.004240997236190952,
+              0.20502013918695244,
+              0.7907388595376972,
+              4.039159466630916e-9
+            ],
+            "h_J_mol": 4770.210578712678,
+            "F_kmol_h": 153.2968306396535,
+            "flow_kmol_h": {
+              "ethanol": 0.650131435059603,
+              "water": 31.42893755466044,
+              "ethyl-acetate": 121.21776103074313,
+              "acetic-acid": 6.191903446826728e-7
+            }
+          }
+        ],
+        "h_J_mol": 4770.210578712678,
+        "H_kW": 203.12726755566695,
+        "MW": 73.55701369059894,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SC": {
+        "id": "SC",
+        "name": null,
+        "spec": "PVF",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.6501314350596029,
+          "water": 31.428937554660436,
+          "ethyl-acetate": 121.21776103074312,
+          "acetic-acid": 6.191903446826728e-7
+        },
+        "flows": [
+          0.6501314350596029,
+          31.428937554660436,
+          121.21776103074312,
+          6.191903446826728e-7
+        ],
+        "F_kmol_h": 153.2968306396535,
+        "mass_kg_h": 11276.057070086421,
+        "z": [
+          0.004240997236190952,
+          0.20502013918695244,
+          0.7907388595376972,
+          4.039159466630916e-9
+        ],
+        "T_K": 343.5110463633238,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid 1",
+            "label": "Ethyl acetate-rich",
+            "fraction": 0.988800175280503,
+            "composition": [
+              0.00427337165769811,
+              0.19615807562894164,
+              0.7995685486483592,
+              4.0650010407584055e-9
+            ],
+            "h_J_mol": -29642.004700388374,
+            "F_kmol_h": 151.57993300643497,
+            "flow_kmol_h": {
+              "ethanol": 0.6477573895854775,
+              "water": 29.733627962506176,
+              "ethyl-acetate": 121.19854703817073,
+              "acetic-acid": 6.161725854292475e-7
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid 2",
+            "label": "Water-rich",
+            "fraction": 0.011199824719496992,
+            "composition": [
+              0.001382753070533986,
+              0.9874261338319825,
+              0.01119111133980194,
+              1.7576815268642864e-9
+            ],
+            "h_J_mol": -40480.31703848882,
+            "F_kmol_h": 1.7168976332185353,
+            "flow_kmol_h": {
+              "ethanol": 0.002374045474125463,
+              "water": 1.6953095921542594,
+              "ethyl-acetate": 0.01921399257239106,
+              "acetic-acid": 3.0177592534252345e-9
+            }
+          }
+        ],
+        "h_J_mol": -29763.39189883026,
+        "H_kW": -1267.3982353268382,
+        "MW": 73.55701369059894,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SCC": {
+        "id": "SCC",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.6501314350596029,
+          "water": 31.428937554660436,
+          "ethyl-acetate": 121.21776103074312,
+          "acetic-acid": 6.191903446826728e-7
+        },
+        "flows": [
+          0.6501314350596029,
+          31.428937554660436,
+          121.21776103074312,
+          6.191903446826728e-7
+        ],
+        "F_kmol_h": 153.2968306396535,
+        "mass_kg_h": 11276.057070086421,
+        "z": [
+          0.004240997236190952,
+          0.20502013918695244,
+          0.7907388595376972,
+          4.039159466630916e-9
+        ],
+        "T_K": 313.15,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid 1",
+            "label": "Ethyl acetate-rich",
+            "fraction": 0.969706350480227,
+            "composition": [
+              0.004329317725393671,
+              0.1806968007645892,
+              0.8149738774050539,
+              4.1049633004776224e-9
+            ],
+            "h_J_mol": -34474.20178824249,
+            "F_kmol_h": 148.65291017976384,
+            "flow_kmol_h": {
+              "ethanol": 0.6435656789726049,
+              "water": 26.86110529382916,
+              "ethyl-acetate": 121.14823859674733,
+              "acetic-acid": 6.102147407971269e-7
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid 2",
+            "label": "Water-rich",
+            "fraction": 0.03029364951977298,
+            "composition": [
+              0.0014138390490766586,
+              0.9836155249178855,
+              0.014970634100273536,
+              1.932764344925733e-9
+            ],
+            "h_J_mol": -42804.59868311193,
+            "F_kmol_h": 4.643920459889659,
+            "flow_kmol_h": {
+              "ethanol": 0.006565756086998035,
+              "water": 4.567832260831276,
+              "ethyl-acetate": 0.06952243399578209,
+              "acetic-acid": 8.975603885545846e-9
+            }
+          }
+        ],
+        "h_J_mol": -34726.55991213627,
+        "H_kW": -1478.7421037634817,
+        "MW": 73.55701369059894,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SH1": {
+        "id": "SH1",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.32506571752980146,
+          "water": 15.714468777330218,
+          "ethyl-acetate": 60.60888051537156,
+          "acetic-acid": 3.095951723413364e-7
+        },
+        "flows": [
+          0.32506571752980146,
+          15.714468777330218,
+          60.60888051537156,
+          3.095951723413364e-7
+        ],
+        "F_kmol_h": 76.64841531982675,
+        "mass_kg_h": 5638.0285350432105,
+        "T_K": 313.15,
+        "P_kPa": 100,
+        "z": [
+          0.004240997236190952,
+          0.20502013918695244,
+          0.7907388595376972,
+          4.039159466630916e-9
+        ],
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid 1",
+            "label": "Ethyl acetate-rich",
+            "fraction": 0.969706350480227,
+            "composition": [
+              0.004329317725393671,
+              0.1806968007645892,
+              0.8149738774050539,
+              4.1049633004776224e-9
+            ],
+            "h_J_mol": -34474.20178824249,
+            "F_kmol_h": 74.32645508988192,
+            "flow_kmol_h": {
+              "ethanol": 0.32178283948630243,
+              "water": 13.43055264691458,
+              "ethyl-acetate": 60.57411929837367,
+              "acetic-acid": 3.0510737039856346e-7
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid 2",
+            "label": "Water-rich",
+            "fraction": 0.03029364951977298,
+            "composition": [
+              0.0014138390490766586,
+              0.9836155249178855,
+              0.014970634100273536,
+              1.932764344925733e-9
+            ],
+            "h_J_mol": -42804.59868311193,
+            "F_kmol_h": 2.3219602299448296,
+            "flow_kmol_h": {
+              "ethanol": 0.0032828780434990177,
+              "water": 2.283916130415638,
+              "ethyl-acetate": 0.034761216997891045,
+              "acetic-acid": 4.487801942772923e-9
+            }
+          }
+        ],
+        "h_J_mol": -34726.55991213627,
+        "H_kW": -739.3710518817409,
+        "MW": 73.55701369059894,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SH2": {
+        "id": "SH2",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.32506571752980146,
+          "water": 15.714468777330218,
+          "ethyl-acetate": 60.60888051537156,
+          "acetic-acid": 3.095951723413364e-7
+        },
+        "flows": [
+          0.32506571752980146,
+          15.714468777330218,
+          60.60888051537156,
+          3.095951723413364e-7
+        ],
+        "F_kmol_h": 76.64841531982675,
+        "mass_kg_h": 5638.0285350432105,
+        "T_K": 313.15,
+        "P_kPa": 100,
+        "z": [
+          0.004240997236190952,
+          0.20502013918695244,
+          0.7907388595376972,
+          4.039159466630916e-9
+        ],
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid 1",
+            "label": "Ethyl acetate-rich",
+            "fraction": 0.969706350480227,
+            "composition": [
+              0.004329317725393671,
+              0.1806968007645892,
+              0.8149738774050539,
+              4.1049633004776224e-9
+            ],
+            "h_J_mol": -34474.20178824249,
+            "F_kmol_h": 74.32645508988192,
+            "flow_kmol_h": {
+              "ethanol": 0.32178283948630243,
+              "water": 13.43055264691458,
+              "ethyl-acetate": 60.57411929837367,
+              "acetic-acid": 3.0510737039856346e-7
+            }
+          },
+          {
+            "type": "liquid",
+            "name": "liquid 2",
+            "label": "Water-rich",
+            "fraction": 0.03029364951977298,
+            "composition": [
+              0.0014138390490766586,
+              0.9836155249178855,
+              0.014970634100273536,
+              1.932764344925733e-9
+            ],
+            "h_J_mol": -42804.59868311193,
+            "F_kmol_h": 2.3219602299448296,
+            "flow_kmol_h": {
+              "ethanol": 0.0032828780434990177,
+              "water": 2.283916130415638,
+              "ethyl-acetate": 0.034761216997891045,
+              "acetic-acid": 4.487801942772923e-9
+            }
+          }
+        ],
+        "h_J_mol": -34726.55991213627,
+        "H_kW": -739.3710518817409,
+        "MW": 73.55701369059894,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SEL": {
+        "id": "SEL",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.6474792434144945,
+          "water": 29.565341277964986,
+          "ethyl-acetate": 121.18965580824576,
+          "acetic-acid": 6.143693652484156e-7
+        },
+        "flows": [
+          0.6474792434144945,
+          29.565341277964986,
+          121.18965580824576,
+          6.143693652484156e-7
+        ],
+        "F_kmol_h": 151.4024769439946,
+        "mass_kg_h": 11239.885464732855,
+        "z": [
+          0.004276543267214869,
+          0.19527647020531588,
+          0.8004469824696139,
+          4.057855443644277e-9
+        ],
+        "T_K": 313.15,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.004276543267214869,
+              0.19527647020531588,
+              0.8004469824696139,
+              4.057855443644277e-9
+            ],
+            "h_J_mol": -34339.413412176924,
+            "F_kmol_h": 151.4024769439946,
+            "flow_kmol_h": {
+              "ethanol": 0.6474792434144946,
+              "water": 29.565341277964986,
+              "ethyl-acetate": 121.18965580824576,
+              "acetic-acid": 6.143693652484156e-7
+            }
+          }
+        ],
+        "h_J_mol": -34339.413412176924,
+        "H_kW": -1444.1867353909488,
+        "MW": 74.23845165287891,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/water_ethyl-acetate_lle_grande2005.json, validation/data/water_ethyl-acetate_lle_cehreli2006.json, validation/data/water_ethyl-acetate_gamma_inf_fenclova2014.json, validation/data/water_ethyl-acetate_gamma_inf_atik2004.json, validation/data/water_ethyl-acetate_azeotrope_101kPa.json): liquid-liquid: AAD 0.0005 in x of water in the water-rich liquid, 0.0205 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 5.2 % (max 18.5 %); heterogeneous azeotrope at 101.325 kPa: 71.29 degC, vapour x of water 0.322, liquids 0.989 / 0.225 (target 70.40 degC, 0.301). Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/water_acetic-acid_101kPa_chang2005.json): AAD 0.19 K in T, 0.0073 in y (max 0.50 K, 0.0195). Temperature range of the data: 293.2-388.49 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json): P-x at 323.15 K (with the measured pure-component pressures): AAD 0.32 % (max 0.78 %). Temperature range of the data: 293.2-323.15 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SWL": {
+        "id": "SWL",
+        "name": null,
+        "spec": "TP",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.0026521916451084987,
+          "water": 1.8635962766954455,
+          "ethyl-acetate": 0.028105222497352454,
+          "acetic-acid": 4.8209794342573036e-9
+        },
+        "flows": [
+          0.0026521916451084987,
+          1.8635962766954455,
+          0.028105222497352454,
+          4.8209794342573036e-9
+        ],
+        "F_kmol_h": 1.8943536956588858,
+        "mass_kg_h": 36.17160535356231,
+        "z": [
+          0.0014000509256461872,
+          0.9837636345134891,
+          0.014836312015944318,
+          2.5449204366138665e-9
+        ],
+        "T_K": 313.15,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.0014000509256461872,
+              0.9837636345134891,
+              0.014836312015944318,
+              2.5449204366138665e-9
+            ],
+            "h_J_mol": -42786.21009490319,
+            "F_kmol_h": 1.8943536956588858,
+            "flow_kmol_h": {
+              "ethanol": 0.0026521916451084987,
+              "water": 1.8635962766954455,
+              "ethyl-acetate": 0.028105222497352454,
+              "acetic-acid": 4.8209794342573036e-9
+            }
+          }
+        ],
+        "h_J_mol": -42786.21009490319,
+        "H_kW": -22.51450422681038,
+        "MW": 19.094430694992923,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/water_ethyl-acetate_lle_grande2005.json, validation/data/water_ethyl-acetate_lle_cehreli2006.json, validation/data/water_ethyl-acetate_gamma_inf_fenclova2014.json, validation/data/water_ethyl-acetate_gamma_inf_atik2004.json, validation/data/water_ethyl-acetate_azeotrope_101kPa.json): liquid-liquid: AAD 0.0005 in x of water in the water-rich liquid, 0.0205 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 5.2 % (max 18.5 %); heterogeneous azeotrope at 101.325 kPa: 71.29 degC, vapour x of water 0.322, liquids 0.989 / 0.225 (target 70.40 degC, 0.301). Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/water_acetic-acid_101kPa_chang2005.json): AAD 0.19 K in T, 0.0073 in y (max 0.50 K, 0.0195). Temperature range of the data: 293.2-388.49 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-lle-roque2018",
+            "tier": "fitted",
+            "source": "Fitted jointly, with the other two pairs of water + acetic acid + ethyl acetate, to the 12 liquid-liquid tie lines at 293.2 and 313.2 K of Roque, Pinto, de Oliveira, Rabelo, Fluid Phase Equilib. 463 (2018) 34 (data public in the NIST TRC ThermoML Archive; validation/data/lle/water_acetic-acid_ethyl-acetate_lle_roque2018.json), each liquid's mole fractions weighted by their stated uncertainty, and to this pair's binary data of its default fit (the same files and weights). Choose the three pairs' sets together (set name fitted-lle-roque2018) for liquid-liquid extraction with this ternary; the default sets follow the binary data alone and miss the ternary tie lines by up to 0.16 in mole fraction (NRTL). Ternary tie lines: water_acetic-acid_ethyl-acetate_lle_roque2018.json: AAD in the water-rich liquid water 0.0144 (max 0.0214), acetic-acid 0.0102 (max 0.0154), ethyl-acetate 0.0060 (max 0.0098); in the other liquid water 0.0393 (max 0.1058), acetic-acid 0.0080 (max 0.0138), ethyl-acetate 0.0380 (max 0.1017). Check against water_acetic-acid_ethyl-acetate_lle_toikka2014.json: AAD in the water-rich liquid water 0.0161 (max 0.0401), acetic-acid 0.0079 (max 0.0164), ethyl-acetate 0.0082 (max 0.0381); in the other liquid water 0.0766 (max 0.2467), acetic-acid 0.0057 (max 0.0317), ethyl-acetate 0.0770 (max 0.2150). This pair's binary data (validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json): P-x at 323.15 K (with the measured pure-component pressures): AAD 0.32 % (max 0.78 %). Temperature range of the data: 293.2-323.15 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "roque2018-water-acetic-acid-ethyl-acetate",
+              "nist-thermoml-archive",
+              "toikka2014-water-acetic-acid-ethyl-acetate",
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      },
+      "SPROD": {
+        "id": "SPROD",
+        "name": null,
+        "spec": "PH",
+        "components": [
+          "ethanol",
+          "water",
+          "ethyl-acetate",
+          "acetic-acid"
+        ],
+        "flow_kmol_h": {
+          "ethanol": 0.10593759267277982,
+          "water": 0.9028923797387829,
+          "ethyl-acetate": 141.0496794917457,
+          "acetic-acid": 0.000017314233800646385
+        },
+        "flows": [
+          0.10593759267277982,
+          0.9028923797387829,
+          141.0496794917457,
+          0.000017314233800646385
+        ],
+        "F_kmol_h": 142.05852677839107,
+        "mass_kg_h": 12448.34621599812,
+        "z": [
+          0.0007457320238019974,
+          0.006355777440570533,
+          0.9928983686546381,
+          1.2188098942949268e-7
+        ],
+        "T_K": 349.38197600110965,
+        "P_kPa": 100,
+        "VF": 0,
+        "phases": [
+          {
+            "type": "liquid",
+            "name": "liquid",
+            "fraction": 1,
+            "composition": [
+              0.0007457320238019974,
+              0.006355777440570533,
+              0.9928983686546381,
+              1.2188098942949268e-7
+            ],
+            "h_J_mol": -26542.210215316416,
+            "F_kmol_h": 142.05852677839107,
+            "flow_kmol_h": {
+              "ethanol": 0.10593759267277982,
+              "water": 0.9028923797387829,
+              "ethyl-acetate": 141.0496794917457,
+              "acetic-acid": 0.000017314233800646385
+            }
+          }
+        ],
+        "h_J_mol": -26542.210215316416,
+        "H_kW": -1047.3742446195033,
+        "MW": 87.6282930585176,
+        "warnings": [],
+        "sources": [
+          {
+            "pair": [
+              "Ethanol",
+              "Water"
+            ],
+            "set": "fitted-kamihama2012",
+            "tier": "fitted",
+            "source": "Fitted to 21 T-x-y points at 101.3 kPa from Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339 (data public in the NIST TRC ThermoML Archive; validation/data/ethanol_water_101kPa.json). AAD 0.09 K in T, 0.0033 in y (max 0.26 K, 0.0084). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.003 (passes, < 0.01).",
+            "source_ids": [
+              "kamihama2012-ethanol-water"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-calvar2005",
+            "tier": "fitted",
+            "source": "Fitted to 24 T-x-y points at 101.3 kPa from Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_ethanol_101kPa.json); checked against Zhang et al., Fluid Phase Equilib. 454 (2017) 91. AAD 0.08 K in T, 0.0031 in y (max 0.30 K, 0.0084). Check against ethyl-acetate_ethanol_101kPa_zhang2017.json: AAD 0.12 K in T, 0.0014 in y (max 0.26 K, 0.0031). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.005 (passes, < 0.01).",
+            "source_ids": [
+              "calvar2005-ethyl-acetate-ethanol",
+              "zhang2017-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethanol",
+              "Acetic acid"
+            ],
+            "set": "fitted-zhu2013",
+            "tier": "fitted",
+            "source": "Fitted to 22 T-x-y points at 101.325 kPa (Zhu et al., J. Chem. Eng. Data 58 (2013) 7) and 37 total pressures at 298.15 and 323.15 K, static method, with the measured pure-component pressures (Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48), both data public in the NIST TRC ThermoML Archive (validation/data/ethanol_acetic-acid_101kPa.json, ethanol_acetic-acid_px_brandt2014.json); a fit to either set alone misses the other by about 3 K or 9 %. Checked against the excess enthalpy at 323.15 K of Brandt et al. (validation/data/acetic-acid_ethanol_HE_brandt2014.json). Vapour: chemical theory for the acetic acid dimer. AAD 1.44 K in T, 0.0269 in y (max 2.26 K, 0.0649); P-x at 298.15, 323.15 K (with the measured pure-component pressures): AAD 0.62 % (max 1.80 %). Check against acetic-acid_ethanol_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 107 J/mol (max 275 J/mol; data 12 to 215 J/mol). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.028 (fails, >= 0.01). Temperature range of the data: 298.15-389.53 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "zhu2013-ethanol-acetic-acid",
+              "brandt2014-acetic-acid-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Ethyl acetate"
+            ],
+            "set": "fitted-grande2005-etal",
+            "tier": "fitted",
+            "source": "Fitted to mutual solubilities at 298-333 K (Grande, Marschoff, J. Chem. Eng. Data 50 (2005) 1324; Cehreli, Ozmen, Dramur, Fluid Phase Equilib. 239 (2006) 156), activity coefficients of ethyl acetate at infinite dilution in water at 273-343 K (Fenclova et al., Fluid Phase Equilib. 375 (2014) 347; Atik et al., J. Chem. Eng. Data 49 (2004) 1429), both data public in the NIST TRC ThermoML Archive, and the heterogeneous azeotrope at 101.325 kPa, 70.4 degC and 91.9 wt % ethyl acetate (handbook value, Wikipedia 'Azeotrope tables', from Lange's 10th ed. and CRC 44th ed.); files validation/data/water_ethyl-acetate_*.json. No open finite-concentration VLE data was found for this pair. liquid-liquid: AAD 0.0007 in x of water in the water-rich liquid, 0.0321 in the ethyl-acetate-rich liquid; gamma at infinite dilution: AARD 4.3 % (max 13.5 %); heterogeneous azeotrope at 101.325 kPa: 70.76 degC, vapour x of water 0.315, liquids 0.989 / 0.195 (target 70.40 degC, 0.301). Check against water_ethyl-acetate_lle_xu2017.json: liquid-liquid: AAD 0.0031 in x of water in the water-rich liquid. Temperature range of the data: 273.35-343.55 K; outside it the parameters are extrapolated.",
+            "source_ids": [
+              "grande2005-water-ethyl-acetate",
+              "cehreli2006-water-ethyl-acetate",
+              "fenclova2014-water-ethyl-acetate",
+              "atik2004-water-ethyl-acetate",
+              "wikipedia-azeotrope-tables",
+              "xu2017-water-ethyl-acetate"
+            ]
+          },
+          {
+            "pair": [
+              "Water",
+              "Acetic acid"
+            ],
+            "set": "fitted-chang2005",
+            "tier": "fitted",
+            "source": "Fitted to 18 T-x-y points at 101.33 kPa from Chang, Guan, Li, Yao, J. Chem. Eng. Data 50 (2005) 1129 (data public in the NIST TRC ThermoML Archive; validation/data/water_acetic-acid_101kPa_chang2005.json); checked against the 24 points at 101.325 kPa of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/water_acetic-acid_101kPa_calvar2005.json), which scatter more (point test mean |dy| 0.038). Vapour: chemical theory for the acetic acid dimer. AAD 0.26 K in T, 0.0080 in y (max 0.65 K, 0.0227). Check against water_acetic-acid_101kPa_calvar2005.json: AAD 0.41 K in T, 0.0316 in y (max 1.32 K, 0.0876). Data consistency point test (Redlich-Kister fit to T-x): mean |dy| 0.015 (fails, >= 0.01).",
+            "source_ids": [
+              "chang2005-water-acetic-acid",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          },
+          {
+            "pair": [
+              "Ethyl acetate",
+              "Acetic acid"
+            ],
+            "set": "fitted-brandt2014",
+            "tier": "fitted",
+            "source": "Fitted to 42 total pressures at 323.15 K, static method, with the measured pure-component pressures, from Brandt, Horstmann, Steinigeweg, Gmehling, Fluid Phase Equilib. 376 (2014) 48 (data public in the NIST TRC ThermoML Archive; validation/data/ethyl-acetate_acetic-acid_px_brandt2014.json); checked against the 1-atm T-x-y data of Calvar, Dominguez, Tojo, Fluid Phase Equilib. 235 (2005) 215 (validation/data/ethyl-acetate_acetic-acid_101kPa.json) and the excess enthalpy at 323.15 K of Brandt et al. Vapour: chemical theory for the acetic acid dimer. P-x at 323.15 K (with the measured pure-component pressures): AAD 0.19 % (max 0.63 %). Check against ethyl-acetate_acetic-acid_101kPa.json: AAD 0.25 K in T, 0.0379 in y (max 0.82 K, 0.0706). Check against ethyl-acetate_acetic-acid_HE_brandt2014.json: excess enthalpy at 323.15 K: AAD 108 J/mol (max 208 J/mol; data -44 to 79 J/mol).",
+            "source_ids": [
+              "brandt2014-acetic-acid-ethanol",
+              "calvar2005-ethyl-acetate-ethanol"
+            ]
+          }
+        ]
+      }
+    },
+    "energy": {
+      "Q-FIN": {
+        "id": "Q-FIN",
+        "block": "FIN",
+        "kind": "heat",
+        "duty_kW": 1683.9804599961149
+      },
+      "Q-COND": {
+        "id": "Q-COND",
+        "block": "COND",
+        "kind": "heat",
+        "duty_kW": -1470.5255028825052
+      },
+      "Q-COOL": {
+        "id": "Q-COOL",
+        "block": "COOL",
+        "kind": "heat",
+        "duty_kW": -211.34386843664356
+      },
+      "Q-DEC": {
+        "id": "Q-DEC",
+        "block": "DEC",
+        "kind": "heat",
+        "duty_kW": 12.04086414572248
+      }
+    },
+    "blocks": {
+      "F16": {
+        "type": "feed",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "FIN": {
+        "type": "column",
+        "duty_kW": 1683.9804599961149,
+        "balance": {
+          "material": 3.856814755894843e-12,
+          "energy_kW": 1.7985257727559656e-9
+        },
+        "notes": [
+          "Rigorous stripper: 6 equilibrium stages numbered from the top, 6 the reboiler, no condenser; feeds on stages 1, 1, at 100 kPa without pressure drop; the stages above the reboiler adiabatic. The gas leaving the top leaves by the outlet \"gas out\" (port id \"distillate\"), the liquid leaving the bottom by \"liquid out\" (port id \"bottoms\"). The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters.",
+          "Two liquids were looked for on every stage (phases VLL); every stage holds one liquid.",
+          "Vapour by the chemical theory for Acetic acid: monomers and dimers in equilibrium on every stage (the stage's apparent mole fractions count a dimer as two molecules); the vapour's enthalpy holds the enthalpy of dimerization. Cross-dimers between two acids are not modelled."
+        ],
+        "state": {
+          "mode": "rigorous",
+          "configuration": "stripper",
+          "P_kPa": 100,
+          "condenser": "none",
+          "reboiler": "partial",
+          "phases": "VLL",
+          "stages": 6,
+          "feed_stages": [
+            1,
+            1
+          ],
+          "specifications": {
+            "boilup_ratio": 1.3
+          },
+          "stage_duties_kW": [],
+          "top_gas_kmol_h": 153.2968306396535,
+          "bottom_liquid_kmol_h": 142.0585267783911,
+          "boilup_ratio": 1.3000000000017744,
+          "reboiler_kW": 1683.9804599961149,
+          "T_top_K": 345.4973957278598,
+          "T_bottom_K": 349.3819760013262,
+          "feed_second_liquid": {
+            "mode": "stages",
+            "limit_mol_share": 0.01,
+            "feeds": [
+              {
+                "feed": 2,
+                "stage": 1,
+                "rich_in": "Water",
+                "F_kmol_h": 2.7492039119703793,
+                "mol_share": 0.009308122717035894,
+                "mass_share": 0.0022138148084466774
+              }
+            ]
+          },
+          "converged": true,
+          "iterations": 1,
+          "residuals": {
+            "material": 3.1637406583406857e-10,
+            "equilibrium": 2.6647573037053007e-12,
+            "summation": 2.220446049250313e-16,
+            "energy": 0.000019848812371492386,
+            "specifications": 1.3648804202839987e-12
+          },
+          "tolerances": {
+            "material": 8.204315483802409e-9,
+            "energy": 0.00008204315483802409,
+            "equilibrium": 1e-10,
+            "summation": 1e-10,
+            "specifications": 1e-10,
+            "units": {
+              "material": "mol/s",
+              "energy": "W",
+              "equilibrium": "mole fraction",
+              "summation": "mole fraction",
+              "specifications": "relative"
+            }
+          },
+          "solver": {
+            "method": "Naphtali-Sandholm (Newton on all MESH equations)",
+            "start": "previous solution",
+            "tried": [
+              "Newton from the previous solution (1 iterations, 34 ms)"
+            ]
+          }
+        },
+        "profile": [
+          {
+            "stage": 1,
+            "name": "top",
+            "T_K": 345.4973957278598,
+            "P_kPa": 100,
+            "L_kmol_h": 317.9967361181754,
+            "V_kmol_h": 153.2968306396535,
+            "duty_kW": 0,
+            "x": {
+              "ethanol": 0.0026832106745614463,
+              "water": 0.09343700708981191,
+              "ethyl-acetate": 0.9038797252638414,
+              "acetic-acid": 5.6971785209432744e-8
+            },
+            "y": {
+              "ethanol": 0.004240997236190952,
+              "water": 0.20502013918695242,
+              "ethyl-acetate": 0.7907388595376971,
+              "acetic-acid": 4.039159466630916e-9
+            },
+            "liquids": null
+          },
+          {
+            "stage": 2,
+            "name": "stage",
+            "T_K": 346.33327626195546,
+            "P_kPa": 100,
+            "L_kmol_h": 320.3801237382428,
+            "V_kmol_h": 175.93820933979512,
+            "duty_kW": 0,
+            "x": {
+              "ethanol": 0.0025114413555907887,
+              "water": 0.0681755461447996,
+              "ethyl-acetate": 0.9293129555798169,
+              "acetic-acid": 5.691979261540243e-8
+            },
+            "y": {
+              "ethanol": 0.004247597193126362,
+              "water": 0.1637493698246855,
+              "ethyl-acetate": 0.8320030284203142,
+              "acetic-acid": 4.5618740226558724e-9
+            },
+            "liquids": null
+          },
+          {
+            "stage": 3,
+            "name": "stage",
+            "T_K": 347.2980777423635,
+            "P_kPa": 100,
+            "L_kmol_h": 322.8771995163196,
+            "V_kmol_h": 178.32159695986164,
+            "duty_kW": 0,
+            "x": {
+              "ethanol": 0.0021579459339176074,
+              "water": 0.04463314288225913,
+              "ethyl-acetate": 0.9532088543266168,
+              "acetic-acid": 5.6857206476910814e-8
+            },
+            "y": {
+              "ethanol": 0.003918080095200742,
+              "water": 0.11742378874483195,
+              "ethyl-acetate": 0.8786581259910118,
+              "acetic-acid": 5.168955507053455e-9
+            },
+            "liquids": null
+          },
+          {
+            "stage": 4,
+            "name": "stage",
+            "T_K": 348.20250166033793,
+            "P_kPa": 100,
+            "L_kmol_h": 325.07790764637866,
+            "V_kmol_h": 180.8186727379348,
+            "duty_kW": 0,
+            "x": {
+              "ethanol": 0.0016922853213271998,
+              "water": 0.026306918127953396,
+              "ethyl-acetate": 0.9720007395332139,
+              "acetic-acid": 5.7017505637786665e-8
+            },
+            "y": {
+              "ethanol": 0.003267438800607129,
+              "water": 0.07470540290534616,
+              "ethyl-acetate": 0.9220271525221772,
+              "acetic-acid": 5.771869592544794e-9
+            },
+            "liquids": null
+          },
+          {
+            "stage": 5,
+            "name": "stage",
+            "T_K": 348.90627445433876,
+            "P_kPa": 100,
+            "L_kmol_h": 326.7346115905512,
+            "V_kmol_h": 183.01938086799,
+            "duty_kW": 0,
+            "x": {
+              "ethanol": 0.0012013453235217443,
+              "water": 0.013929669813226967,
+              "ethyl-acetate": 0.9848689239339617,
+              "acetic-acid": 6.092928955141619e-8
+            },
+            "y": {
+              "ethanol": 0.002426994215685527,
+              "water": 0.041792871802129594,
+              "ethyl-acetate": 0.9557801273113196,
+              "acetic-acid": 6.670865268536303e-9
+            },
+            "liquids": null
+          },
+          {
+            "stage": 6,
+            "name": "reboiler",
+            "T_K": 349.3819760013262,
+            "P_kPa": 100,
+            "L_kmol_h": 142.0585267783911,
+            "V_kmol_h": 184.6760848121605,
+            "duty_kW": 1683.9804599961149,
+            "x": {
+              "ethanol": 0.0007457320238019973,
+              "water": 0.006355777440570531,
+              "ethyl-acetate": 0.9928983686546379,
+              "acetic-acid": 1.2188098942949265e-7
+            },
+            "y": {
+              "ethanol": 0.0015518170925364618,
+              "water": 0.01975574086910865,
+              "ethyl-acetate": 0.9786924279949883,
+              "acetic-acid": 1.4043366568345409e-8
+            },
+            "liquids": null
+          }
+        ]
+      },
+      "COND": {
+        "type": "heater",
+        "duty_kW": -1470.5255028825052,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "COOL": {
+        "type": "heater",
+        "duty_kW": -211.34386843664356,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "HALF": {
+        "type": "splitter",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "DEC": {
+        "type": "extraction",
+        "duty_kW": 12.04086414572248,
+        "balance": {
+          "material": 2.317538897559905e-17,
+          "energy_kW": 0
+        },
+        "notes": [
+          "Countercurrent liquid-liquid extraction: 1 equilibrium stage at 313.1 K; the feed enters stage 1 and the solvent stage 1; the raffinate leaves stage 1 and the extract stage 1. MESH without a vapour (equal activities in the two liquids on every stage), solved by Newton's method from a sum-rates start.",
+          "Liquid method: UNIQUAC with the sets fitted-lle-roque2018 (fitted jointly to this ternary's liquid-liquid tie lines: the block's default for it). The vapour model does not enter.",
+          "Isothermal: every stage and both outlets at the block's temperature; the duty is the heat that keeps them there."
+        ],
+        "state": {
+          "stages": 1,
+          "T_K": 313.15,
+          "adiabatic": false,
+          "P_kPa": 100,
+          "solvent_to_feed": 1,
+          "solvent_to_feed_mass": 1,
+          "recoveries": {
+            "ethanol": 0.004079469938052373,
+            "water": 0.059295554406009574,
+            "ethyl-acetate": 0.00023185729763004314,
+            "acetic-acid": 0.007785940907602483
+          },
+          "model": "UNIQUAC",
+          "sets": {
+            "water+ethyl-acetate": "fitted-lle-roque2018",
+            "water+acetic-acid": "fitted-lle-roque2018",
+            "ethyl-acetate+acetic-acid": "fitted-lle-roque2018"
+          },
+          "iterations": 0,
+          "residuals": {
+            "material": 4.1715700156078294e-17,
+            "equilibrium": 8.526512829121202e-14
+          }
+        },
+        "profile": [
+          {
+            "stage": 1,
+            "T_K": 313.15,
+            "raffinate_kmol_h": [
+              0.6474792434144945,
+              29.565341277964986,
+              121.18965580824576,
+              6.143693652484156e-7
+            ],
+            "extract_kmol_h": [
+              0.0026521916451084987,
+              1.8635962766954455,
+              0.028105222497352454,
+              4.8209794342573036e-9
+            ],
+            "x_raffinate": [
+              0.004276543267214869,
+              0.19527647020531588,
+              0.8004469824696139,
+              4.057855443644277e-9
+            ],
+            "x_extract": [
+              0.0014000509256461872,
+              0.983763634513489,
+              0.014836312015944318,
+              2.5449204366138665e-9
+            ],
+            "K": [
+              0.3273791092865479,
+              5.0377991443574786,
+              0.01853503397585427,
+              0.6271589690559124
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "code": "METHOD_SPLIT",
+            "message": "With the flowsheet's own parameter sets the raffinate would split into two liquids at 313.1 K; the block's liquid method (the sets fitted-lle-roque2018) keeps it one liquid. A block after it that uses the flowsheet's method may refuse it.",
+            "remedy": "Choose the same sets in the flowsheet's thermo (sets: {\"water+ethyl-acetate\":\"fitted-lle-roque2018\",\"water+acetic-acid\":\"fitted-lle-roque2018\",\"ethyl-acetate+acetic-acid\":\"fitted-lle-roque2018\"}), or give this block the flowsheet's sets as its method."
+          }
+        ]
+      },
+      "PROD": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      },
+      "WLAYER": {
+        "type": "product",
+        "duty_kW": 0,
+        "balance": {
+          "material": 0,
+          "energy_kW": 0
+        },
+        "notes": []
+      }
+    },
+    "order": [
+      "F16",
+      [
+        "DEC",
+        "HALF",
+        "COOL",
+        "COND",
+        "FIN"
+      ],
+      "PROD",
+      "WLAYER"
+    ],
+    "loops": [
+      {
+        "blocks": [
+          "FIN",
+          "COND",
+          "COOL",
+          "HALF",
+          "DEC"
+        ],
+        "tears": [
+          "SEL"
+        ],
+        "iterations": 10,
+        "residual": 1.7774237326438346e-9,
+        "tolerance": 1e-8
+      }
+    ],
+    "balance": {
+      "material_kmol_h": {
+        "ethanol": -2.702454871550408e-7,
+        "water": -1.722793641079079e-7,
+        "ethyl-acetate": 1.614704956409696e-7,
+        "acetic-acid": 7.275016906168469e-15
+      },
+      "balanceTolerance": 0.0001,
+      "limit_kmol_h": 0.01439528801929956,
+      "energy_kW": 12.03042588092785
+    }
+  },
+  "checks": {
+    "material_kmol_h": 2.702454871550408e-7,
+    "energy_kW": 12.03042588092785,
+    "blocks": {
+      "F16": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "FIN": {
+        "material": 3.856814755894843e-12,
+        "energy_kW": 1.7985257727559656e-9
+      },
+      "COND": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "COOL": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "HALF": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "DEC": {
+        "material": 2.317538897559905e-17,
+        "energy_kW": 0
+      },
+      "PROD": {
+        "material": 0,
+        "energy_kW": 0
+      },
+      "WLAYER": {
+        "material": 0,
+        "energy_kW": 0
+      }
+    },
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01439528801929956,
+    "loops": [
+      {
+        "tears": [
+          "SEL"
+        ],
+        "iterations": 10,
+        "residual": 1.7774237326438346e-9,
+        "tolerance": 1e-8
+      }
+    ],
+    "columns": {
+      "FIN": {
+        "residuals": {
+          "material": 3.1637406583406857e-10,
+          "equilibrium": 2.6647573037053007e-12,
+          "summation": 2.220446049250313e-16,
+          "energy": 0.000019848812371492386,
+          "specifications": 1.3648804202839987e-12
+        },
+        "tolerances": {
+          "material": 8.204315483802409e-9,
+          "energy": 0.00008204315483802409,
+          "equilibrium": 1e-10,
+          "summation": 1e-10,
+          "specifications": 1e-10,
+          "units": {
+            "material": "mol/s",
+            "energy": "W",
+            "equilibrium": "mole fraction",
+            "summation": "mole fraction",
+            "specifications": "relative"
+          }
+        },
+        "iterations": 1,
+        "converged": true
+      },
+      "DEC": {
+        "residuals": {
+          "material": 4.1715700156078294e-17,
+          "equilibrium": 8.526512829121202e-14
+        },
+        "iterations": 0
+      }
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Ethanol",
+          "Water"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-calvar2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Acetic acid"
+        ],
+        "set": "fitted-zhu2013",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-grande2005-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Acetic acid"
+        ],
+        "set": "fitted-chang2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethyl acetate",
+          "Acetic acid"
+        ],
+        "set": "fitted-brandt2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "FIN",
+        "note": "Rigorous stripper: 6 equilibrium stages numbered from the top, 6 the reboiler, no condenser; feeds on stages 1, 1, at 100 kPa without pressure drop; the stages above the reboiler adiabatic. The gas leaving the top leaves by the outlet \"gas out\" (port id \"distillate\"), the liquid leaving the bottom by \"liquid out\" (port id \"bottoms\"). The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "FIN",
+        "note": "Two liquids were looked for on every stage (phases VLL); every stage holds one liquid."
+      },
+      {
+        "block": "FIN",
+        "note": "Vapour by the chemical theory for Acetic acid: monomers and dimers in equilibrium on every stage (the stage's apparent mole fractions count a dimer as two molecules); the vapour's enthalpy holds the enthalpy of dimerization. Cross-dimers between two acids are not modelled."
+      },
+      {
+        "block": "DEC",
+        "note": "Countercurrent liquid-liquid extraction: 1 equilibrium stage at 313.1 K; the feed enters stage 1 and the solvent stage 1; the raffinate leaves stage 1 and the extract stage 1. MESH without a vapour (equal activities in the two liquids on every stage), solved by Newton's method from a sum-rates start."
+      },
+      {
+        "block": "DEC",
+        "note": "Liquid method: UNIQUAC with the sets fitted-lle-roque2018 (fitted jointly to this ternary's liquid-liquid tie lines: the block's default for it). The vapour model does not enter."
+      },
+      {
+        "block": "DEC",
+        "note": "Isothermal: every stage and both outlets at the block's temperature; the duty is the heat that keeps them there."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "DEC",
+        "code": "METHOD_SPLIT",
+        "message": "With the flowsheet's own parameter sets the raffinate would split into two liquids at 313.1 K; the block's liquid method (the sets fitted-lle-roque2018) keeps it one liquid. A block after it that uses the flowsheet's method may refuse it.",
+        "remedy": "Choose the same sets in the flowsheet's thermo (sets: {\"water+ethyl-acetate\":\"fitted-lle-roque2018\",\"water+acetic-acid\":\"fitted-lle-roque2018\",\"ethyl-acetate+acetic-acid\":\"fitted-lle-roque2018\"}), or give this block the flowsheet's sets as its method."
+      }
+    ]
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "7f5cd8c9b1d106dc",
+    "method": {
+      "model": "UNIQUAC",
+      "vapour": "ideal"
+    },
+    "parameter_sets": [
+      {
+        "pair": [
+          "Ethanol",
+          "Water"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-calvar2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Acetic acid"
+        ],
+        "set": "fitted-zhu2013",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-grande2005-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Acetic acid"
+        ],
+        "set": "fitted-chang2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethyl acetate",
+          "Acetic acid"
+        ],
+        "set": "fitted-brandt2014",
+        "tier": "fitted"
+      }
+    ],
+    "databank_hash": "2fb376c4b7fc1501",
+    "user_data_hash": null,
+    "engine_commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+    "engine_local_changes": false
+  },
+  "run": {
+    "id": "run-mxz4kdej-1",
+    "input_hash": "7f5cd8c9b1d106dc",
+    "limits": {
+      "time_ms": 3600000
+    },
+    "status": "done",
+    "elapsed_ms": 1468.226075,
+    "timing": {
+      "total_s": 1.452,
+      "blocks": {
+        "F16": {
+          "calls": 1,
+          "s": 0.05
+        },
+        "FIN": {
+          "calls": 10,
+          "s": 1.109
+        },
+        "COND": {
+          "calls": 10,
+          "s": 0.104
+        },
+        "COOL": {
+          "calls": 10,
+          "s": 0.013
+        },
+        "HALF": {
+          "calls": 10,
+          "s": 0.011
+        },
+        "DEC": {
+          "calls": 10,
+          "s": 0.127
+        },
+        "PROD": {
+          "calls": 1,
+          "s": 0
+        },
+        "WLAYER": {
+          "calls": 1,
+          "s": 0
+        }
+      },
+      "loops": [
+        {
+          "blocks": [
+            "FIN",
+            "COND",
+            "COOL",
+            "HALF",
+            "DEC"
+          ],
+          "tears": [
+            "SEL"
+          ],
+          "passes": [
+            {
+              "iteration": 1,
+              "s": 0.553,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.489
+              }
+            },
+            {
+              "iteration": 2,
+              "s": 0.126,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.108
+              }
+            },
+            {
+              "iteration": 3,
+              "s": 0.122,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.092
+              }
+            },
+            {
+              "iteration": 4,
+              "s": 0.112,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.089
+              }
+            },
+            {
+              "iteration": 5,
+              "s": 0.09,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.072
+              }
+            },
+            {
+              "iteration": 6,
+              "s": 0.079,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.058
+              }
+            },
+            {
+              "iteration": 7,
+              "s": 0.066,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.049
+              }
+            },
+            {
+              "iteration": 8,
+              "s": 0.092,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.065
+              }
+            },
+            {
+              "iteration": 9,
+              "s": 0.058,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.032
+              }
+            },
+            {
+              "iteration": 10,
+              "s": 0.078,
+              "slowest": {
+                "block": "FIN",
+                "s": 0.055
+              }
+            }
+          ]
+        }
+      ],
+      "columnRestart": "previous"
+    },
+    "column_starts": {
+      "FIN": {
+        "stages": [
+          {
+            "l": [
+              0.23701451022999656,
+              8.253517579780834,
+              79.8418895770263,
+              0.000005032456040951487
+            ],
+            "v": [
+              0.18059206529433416,
+              8.730260431850121,
+              33.671600286317535,
+              1.7199731796740913e-7
+            ],
+            "T_K": 345.4973957278598,
+            "L_mol_s": 88.33242669949317
+          },
+          {
+            "l": [
+              0.2235044145181992,
+              6.067247197164772,
+              82.7037221389483,
+              0.000005065547278132708
+            ],
+            "v": [
+              0.20758740115427557,
+              8.00271414096529,
+              40.66142305154354,
+              2.2294665188327838e-7
+            ],
+            "T_K": 346.33327626195546,
+            "L_mol_s": 88.99447881617856
+          },
+          {
+            "l": [
+              0.19354209440304057,
+              4.003062272065439,
+              85.49150151087153,
+              0.000005099415444329476
+            ],
+            "v": [
+              0.1940773054424564,
+              5.81644375834885,
+              43.52325561346571,
+              2.5603788906451207e-7
+            ],
+            "T_K": 347.2980777423635,
+            "L_mol_s": 89.68811097675545
+          },
+          {
+            "l": [
+              0.1528123809438127,
+              2.3754994171276884,
+              87.77110184394162,
+              0.000005148647619985358
+            ],
+            "v": [
+              0.16411498532728075,
+              3.7522588332492646,
+              46.31103498538818,
+              2.8990605526122064e-7
+            ],
+            "T_K": 348.20250166033793,
+            "L_mol_s": 90.29941879066074
+          },
+          {
+            "l": [
+              0.10903363824083394,
+              1.2642514600025943,
+              89.38632370254642,
+              0.0000055299188211306105
+            ],
+            "v": [
+              0.12338527186804393,
+              2.124695978311399,
+              48.59063531845732,
+              3.3913823091702555e-7
+            ],
+            "T_K": 348.90627445433876,
+            "L_mol_s": 90.75961433070867
+          },
+          {
+            "l": [
+              0.029427109075772173,
+              0.2508034388163286,
+              39.180466525484924,
+              0.000004809509389068441
+            ],
+            "v": [
+              0.07960652916506221,
+              1.0134480211862706,
+              50.205857177061596,
+              7.204094320622267e-7
+            ],
+            "T_K": 349.3819760013262,
+            "L_mol_s": 39.46070188288642
+          }
+        ]
+      }
+    }
+  }
+}

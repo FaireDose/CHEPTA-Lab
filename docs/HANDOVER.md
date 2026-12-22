@@ -76,7 +76,8 @@ queue only; change it only when a decision changes them (rule 5).
   CHEPTA's coordinator. Where they are kept is an open decision (D3 in WHERE_WE_ARE_HEADING.md).
 - **Held-out cases, from 2026-12-12 (the maintainer):** the fifth case (HDA, Almutaz & Al-Rabiah 2026) is no longer
   held out; it is a normal public case under `cases/`. A worker given secrecy-framed private tasks was refused its
-  engine build, so future held-out cases keep rule 7 but are worded plainly ("this is the evaluation hold-out; keep
+  engine build. The wording may not have been the cause: on 2026-12-22 a public task without it was refused too, and the
+  maintainer approved that build in the worker's session. Future held-out cases keep rule 7 and are worded plainly ("this is the evaluation hold-out; keep
   its files out of the repository and out of messages to CHEPTA"), and the maintainer starts or confirms those
   sessions. The coordinator does not start a held-out worker on its own.
 
@@ -374,7 +375,15 @@ that opens one PR; nothing else is queued.
 2. HDA with a stabiliser column. **Correction:** the paper has a heated drum there, so the column is Lab's addition and
    the paper-reproduction verdict stays partial. The maintainer, after this was explained: "Run labelled column".
    Specification: `cases/hda-almutaz-2026/predeclared/PREDECLARED_T7_AMENDMENT.md`, fixed before any run.
-3. Turn end: one engine-safe summary to CHEPTA's coordinator.
+   Done, PR #58: all 16 quantities within tolerance with the column, 0.05 % of the benzene lost at its top.
+3. Ethyl acetate with a finishing column and a decanter (PR #59), Lab's addition. Specification and its amendment, written
+   after the first scan: `cases/ethyl-acetate-piotrowski-2021/finishing-column/`.
+   **Released by the maintainer (2026-12-22):** "check again that the simulation converges with the new addition and recycles work and mass balances closes. if all good than we release it".
+   The condition was checked and holds. The maintainer added that such a column "is not always desired because it is more
+   capex and maybe the column before can handle it"; the lesson is in PROCESS_DESIGN.md and in the skills.
+4. Turn end: one engine-safe summary to CHEPTA's coordinator, with the case-free findings of PRs #58 and #59.
+
+**Turn 7's work ended on 2026-12-22.** Nothing is queued in Lab until the maintainer or CHEPTA's coordinator asks.
 
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 

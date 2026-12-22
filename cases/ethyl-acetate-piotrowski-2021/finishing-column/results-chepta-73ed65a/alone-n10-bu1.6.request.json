@@ -1,0 +1,72 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "ethanol",
+        "water",
+        "ethyl acetate",
+        "acetic acid"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal"
+      },
+      "blocks": [
+        {
+          "id": "F16",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "ethanol": 0.10858951407240115,
+              "water": 2.7664884841548645,
+              "ethyl-acetate": 141.07778487571355,
+              "acetic-acid": 1.731905478735566e-05
+            },
+            "P_kPa": 100.0,
+            "VF": 0
+          }
+        },
+        {
+          "id": "FIN",
+          "type": "column",
+          "spec": {
+            "mode": "rigorous",
+            "stages": 10,
+            "feed_stage": 2,
+            "condenser": "decanter",
+            "reflux_liquid": "light",
+            "P_kPa": 100.0,
+            "phases": "VLL",
+            "boilup_ratio": 1.6
+          }
+        },
+        {
+          "id": "PROD",
+          "type": "product"
+        },
+        {
+          "id": "WLAYER",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "S16",
+          "from": "F16.out",
+          "to": "FIN.in"
+        },
+        {
+          "id": "SPROD",
+          "from": "FIN.bottoms",
+          "to": "PROD.in"
+        },
+        {
+          "id": "SWL",
+          "from": "FIN.distillate",
+          "to": "WLAYER.in"
+        }
+      ]
+    }
+  }
+}

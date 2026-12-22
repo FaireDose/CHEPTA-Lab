@@ -1,0 +1,68 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "water",
+        "ethyl acetate"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal"
+      },
+      "blocks": [
+        {
+          "id": "F16",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "water": 2,
+              "ethyl acetate": 98
+            },
+            "P_kPa": 100.0,
+            "VF": 0
+          }
+        },
+        {
+          "id": "FIN",
+          "type": "column",
+          "spec": {
+            "mode": "rigorous",
+            "stages": 10,
+            "feed_stage": 2,
+            "condenser": "total",
+            "P_kPa": 100.0,
+            "phases": "VLL",
+            "boilup_ratio": 0.5,
+            "distillate_kmol_h": 0.001
+          }
+        },
+        {
+          "id": "PROD",
+          "type": "product"
+        },
+        {
+          "id": "WLAYER",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "S16",
+          "from": "F16.out",
+          "to": "FIN.in"
+        },
+        {
+          "id": "SPROD",
+          "from": "FIN.bottoms",
+          "to": "PROD.in"
+        },
+        {
+          "id": "SWL",
+          "from": "FIN.distillate",
+          "to": "WLAYER.in"
+        }
+      ]
+    }
+  }
+}
