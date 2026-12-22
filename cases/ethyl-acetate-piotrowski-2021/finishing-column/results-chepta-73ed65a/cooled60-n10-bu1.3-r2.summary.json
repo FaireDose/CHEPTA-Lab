@@ -1,0 +1,216 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "1ad27627b4b3ff6f",
+    "databank_hash": "2fb376c4b7fc1501",
+    "user_data_hash": null,
+    "method": {
+      "model": "UNIQUAC",
+      "vapour": "ideal"
+    },
+    "components": [
+      "ethanol",
+      "water",
+      "ethyl-acetate",
+      "acetic-acid"
+    ],
+    "run_id": "run-mxz4knke-1",
+    "input_file": "cooled60-n10-bu1.3-r2.request.json",
+    "full_result_file": "cooled60-n10-bu1.3-r2.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 882.6517759999999,
+  "limits": {
+    "time_ms": 3600000
+  },
+  "timing": {
+    "total_s": 0.87,
+    "blocks_calculated": 8,
+    "block_calls": 53,
+    "slowest_blocks": [
+      {
+        "block": "FIN",
+        "s": 0.64,
+        "calls": 10
+      },
+      {
+        "block": "DEC",
+        "s": 0.088,
+        "calls": 10
+      },
+      {
+        "block": "COND",
+        "s": 0.061,
+        "calls": 10
+      }
+    ],
+    "loops": [
+      {
+        "tears": [
+          "SEL"
+        ],
+        "passes": 10,
+        "s": 0.8140000000000001
+      }
+    ],
+    "columnRestart": "previous"
+  },
+  "loops": [
+    {
+      "tears": [
+        "SEL"
+      ],
+      "iterations": 10,
+      "last_change": 1.131357340037221e-9,
+      "tolerance": 1e-8
+    }
+  ],
+  "balance": {
+    "material_kmol_h": 1.8294722861633694e-7,
+    "energy_kW": 15.687208730310203,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01439528801929956,
+    "warnings": null
+  },
+  "columns": {
+    "FIN": {
+      "converged": true,
+      "iterations": 1
+    },
+    "DEC": {
+      "converged": null,
+      "iterations": 0
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Ethanol",
+          "Water"
+        ],
+        "set": "fitted-kamihama2012",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-calvar2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethanol",
+          "Acetic acid"
+        ],
+        "set": "fitted-zhu2013",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-grande2005-etal",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Water",
+          "Acetic acid"
+        ],
+        "set": "fitted-chang2005",
+        "tier": "fitted"
+      },
+      {
+        "pair": [
+          "Ethyl acetate",
+          "Acetic acid"
+        ],
+        "set": "fitted-brandt2014",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "FIN",
+        "note": "Rigorous stripper: 10 equilibrium stages numbered from the top, 10 the reboiler, no condenser; feeds on stages 1, 1, at 100 kPa without pressure drop; the stages above the reboiler adiabatic. The gas leaving the top leaves by the outlet \"gas out\" (port id \"distillate\"), the liquid leaving the bottom by \"liquid out\" (port id \"bottoms\"). The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the previous solution, in 1 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "FIN",
+        "note": "Two liquids were looked for on every stage (phases VLL); every stage holds one liquid."
+      },
+      {
+        "block": "FIN",
+        "note": "Vapour by the chemical theory for Acetic acid: monomers and dimers in equilibrium on every stage (the stage's apparent mole fractions count a dimer as two molecules); the vapour's enthalpy holds the enthalpy of dimerization. Cross-dimers between two acids are not modelled."
+      },
+      {
+        "block": "DEC",
+        "note": "Countercurrent liquid-liquid extraction: 1 equilibrium stage at 333.1 K; the feed enters stage 1 and the solvent stage 1; the raffinate leaves stage 1 and the extract stage 1. MESH without a vapour (equal activities in the two liquids on every stage), solved by Newton's method from a sum-rates start."
+      },
+      {
+        "block": "DEC",
+        "note": "Liquid method: UNIQUAC with the sets fitted-lle-roque2018 (fitted jointly to this ternary's liquid-liquid tie lines: the block's default for it). The vapour model does not enter."
+      },
+      {
+        "block": "DEC",
+        "note": "Isothermal: every stage and both outlets at the block's temperature; the duty is the heat that keeps them there."
+      }
+    ],
+    "warnings": [
+      {
+        "block": "FIN",
+        "code": "FEED_TWO_LIQUIDS",
+        "message": "feed 2 (stage 1) holds two liquids at its own temperature and pressure (the second, Water-rich, 1.616 % of the column's feed in mol, 0.3858 % by mass). A column is normally fed one liquid: put a decanter before the column.",
+        "remedy": "Separate the two liquids first (a Flash drum as a decanter, or the Decanter), and feed the column the liquid it should distil; or turn on two liquids on the stages (phases \"VLL\")."
+      },
+      {
+        "block": "DEC",
+        "code": "METHOD_SPLIT",
+        "message": "With the flowsheet's own parameter sets the raffinate would split into two liquids at 333.1 K; the block's liquid method (the sets fitted-lle-roque2018) keeps it one liquid. A block after it that uses the flowsheet's method may refuse it.",
+        "remedy": "Choose the same sets in the flowsheet's thermo (sets: {\"water+ethyl-acetate\":\"fitted-lle-roque2018\",\"water+acetic-acid\":\"fitted-lle-roque2018\",\"ethyl-acetate+acetic-acid\":\"fitted-lle-roque2018\"}), or give this block the flowsheet's sets as its method."
+      },
+      {
+        "block": "DEC",
+        "code": "METHOD_SPLIT",
+        "message": "With the flowsheet's own parameter sets the extract would split into two liquids at 333.1 K; the block's liquid method (the sets fitted-lle-roque2018) keeps it one liquid. A block after it that uses the flowsheet's method may refuse it.",
+        "remedy": "Choose the same sets in the flowsheet's thermo (sets: {\"water+ethyl-acetate\":\"fitted-lle-roque2018\",\"water+acetic-acid\":\"fitted-lle-roque2018\",\"ethyl-acetate+acetic-acid\":\"fitted-lle-roque2018\"}), or give this block the flowsheet's sets as its method."
+      }
+    ]
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Water + Ethyl acetate: UNIQUAC set at 349.71 K is 6.16 K above its range (273.35-343.55 K): the set's temperature dependence is used as it is (fitted to data at 273.35-343.55 K). This is an extrapolation, not data. Where: F16, FIN."
+    ],
+    "streams": {
+      "count": 0,
+      "distinct": 0,
+      "messages": []
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "1 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "9 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "4 entries",
+    "$.value.blocks": "8 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "1 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "8 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "2 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "6 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}

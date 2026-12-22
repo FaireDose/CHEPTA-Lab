@@ -31,6 +31,48 @@ def alone(boilup, stages=10):
                       {"id": "SWL", "from": "FIN.distillate", "to": "WLAYER.in"}]}
     return {"capability": "solve_flowsheet", "input": {"flowsheet": fs}}
 
+SCAN2 = [0.5, 0.7, 1.0, 1.3, 1.6]  # AMENDMENT_1.md
+
+
+def cooled(boilup, stages=10, T_dec=313.15, dec_sets=None):
+    """AMENDMENT_1's design as blocks and streams from S16 to the product SPROD and the water layer SWL.
+    FIN: a reboiled stripper; COND: a total condenser (bubble point); COOL: the cooler; HALF + DEC: the decanter. A flash block
+    takes no property sets of its own, so DEC is a ONE-stage extraction block fed with the condensate in two equal halves:
+    one liquid-liquid equilibrium stage at T_dec, which by default uses the extractor's sets (fitted-lle-roque2018).
+    dec_sets gives other sets. The raffinate/extract labels are checked against the density/composition in collect2.py."""
+    dec = {"stages": 1, "T_K": T_dec, "P_kPa": 100.0}
+    if dec_sets:
+        dec["method"] = {"model": "UNIQUAC", "sets": dec_sets}
+    blocks = [{"id": "FIN", "type": "column", "spec": {"mode": "rigorous", "configuration": "stripper", "reboiler": "partial",
+                 "stages": stages, "feed_stage": [1, 1], "P_kPa": 100.0, "phases": "VLL", "boilup_ratio": boilup}},
+              {"id": "COND", "type": "heater", "spec": {"VF": 0, "P_kPa": 100.0}},
+              {"id": "COOL", "type": "heater", "spec": {"T_K": T_dec, "P_kPa": 100.0}},
+              {"id": "HALF", "type": "splitter", "spec": {"fractions": [0.5, 0.5]}},
+              {"id": "DEC", "type": "extraction", "spec": dec}]
+    B = 141.2
+    V = boilup * B
+    guess = {"flow_kmol_h": {"ethanol": 0.003 * V, "water": 0.19 * V, "ethyl-acetate": 0.807 * V, "acetic-acid": 0}, "T_K": T_dec, "P_kPa": 100}
+    streams = [{"id": "SV", "from": "FIN.distillate", "to": "COND.in"}, {"id": "SC", "from": "COND.out", "to": "COOL.in"},
+               {"id": "SCC", "from": "COOL.out", "to": "HALF.in"},
+               {"id": "SH1", "from": "HALF.out", "to": "DEC.feed"}, {"id": "SH2", "from": "HALF.out", "to": "DEC.solvent"},
+               {"id": "SEL", "from": "DEC." + ESTER_PORT, "to": "FIN.in", "tear": True, "guess": guess},
+               {"id": "SWL", "from": "DEC." + WATER_PORT, "to": None}, {"id": "SPROD", "from": "FIN.bottoms", "to": None}]
+    return blocks, streams
+
+
+ESTER_PORT, WATER_PORT = "raffinate", "extract"
+
+
+def cooled_alone(boilup, **kw):
+    r = alone(boilup)
+    fs = r["input"]["flowsheet"]
+    b, s = cooled(boilup, **kw)
+    s[-2]["to"], s[-1]["to"] = "WLAYER.in", "PROD.in"
+    fs["blocks"] = [x for x in fs["blocks"] if x["id"] != "FIN"] + b
+    fs["streams"] = [x for x in fs["streams"] if x["id"] == "S16"] + s
+    return r
+
+
 
 def closed(boilup, integrated=True):
     """The base plant, every setting unchanged, plus FIN on stream 16 (and the mixer MIXWL before HTXR19).
@@ -56,6 +98,44 @@ def closed(boilup, integrated=True):
         fs["streams"].append({"id": "SWL", "from": "FIN.distillate", "to": "WLAYER.in"})
     req["input"]["column_starts"] = out["run"]["column_starts"]
     return req
+
+LLE = {k: "fitted-lle-roque2018" for k in ("water+ethyl-acetate", "water+acetic-acid", "ethyl-acetate+acetic-acid")}
+
+
+def output(name):
+    return json.loads((OUT / f"{name}.output.json").read_text())
+
+
+def cooled_closed(boilup, integrated=True, method=None):
+    """The base plant, every setting unchanged, with AMENDMENT_1's column on stream 16. Starts only: the base run's
+    converged tears and column profiles; the reflux SEL and FIN's profile from the column-alone run."""
+    req = closed(boilup, integrated)
+    fs = req["input"]["flowsheet"]
+    a = output(f"cooled40-n10-bu{boilup}")
+    b, s = cooled(boilup)
+    s[-2]["to"], s[-1]["to"] = ("MIXWL.in" if integrated else "WLAYER.in"), "P16.in"
+    x = a["value"]["streams"]["SEL"]
+    next(k for k in s if k["id"] == "SEL")["guess"] = {"flow_kmol_h": x["flow_kmol_h"], "T_K": x["T_K"], "P_kPa": x["P_kPa"]}
+    fs["blocks"] = [k for k in fs["blocks"] if k["id"] != "FIN"] + b
+    fs["streams"] = [k for k in fs["streams"] if k["id"] not in ("SWL", "SPROD")] + s
+    if method:
+        fs["solver"]["method"] = method
+    req["input"]["column_starts"]["FIN"] = a["run"]["column_starts"]["FIN"]
+    return req
+
+
+def size_cooled(run, T, sets=LLE, orientation="horizontal"):
+    """The cooled decanter of a finished run as a flash block for size_drum, with the decanter's own property sets."""
+    n = output(run)["value"]["streams"]["SCC"]["flow_kmol_h"]
+    th = dict(BASE_REQ["input"]["flowsheet"]["thermo"], sets=sets)
+    fs = {"components": BASE_REQ["input"]["flowsheet"]["components"], "thermo": th,
+          "blocks": [{"id": "F", "type": "feed", "spec": {"flow_kmol_h": n, "P_kPa": 100.0, "T_K": T}},
+                     {"id": "DEC", "type": "flash", "spec": {"T_K": T, "P_kPa": 100.0}},
+                     {"id": "PV", "type": "product"}, {"id": "PL", "type": "product"}, {"id": "PH", "type": "product"}],
+          "streams": [{"id": "SC", "from": "F.out", "to": "DEC.in"}, {"id": "SV", "from": "DEC.vapour", "to": "PV.in"},
+                      {"id": "SL", "from": "DEC.liquid", "to": "PL.in"}, {"id": "SH", "from": "DEC.liquid2", "to": "PH.in"}]}
+    return {"capability": "size_drum", "input": {"flowsheet": fs, "block": "DEC", "decanter": {"orientation": orientation}}}
+
 
 
 def write(name, req):
@@ -129,3 +209,47 @@ if __name__ == "__main__":
             if kind == "total":
                 c = fs["blocks"][1]["spec"]; c.pop("reflux_liquid"); c["condenser"] = "total"; c["distillate_kmol_h"] = 0.001
             write(f"reduced-{kind}-bu0.5", r)
+    elif what == "cooled":
+        for b in SCAN2:
+            write(f"cooled40-n10-bu{b}", cooled_alone(b))
+    elif what == "builtin2":
+        for b in (1.3, 1.6):
+            write(f"alone-n10-bu{b}", alone(b))
+    elif what == "cooled-restart":
+        # 0.5 again, from the converged 0.7 reflux and column profile (a start only)
+        a = output("cooled40-n10-bu0.7"); r = cooled_alone(0.5); x = a["value"]["streams"]["SEL"]
+        next(k for k in r["input"]["flowsheet"]["streams"] if k["id"] == "SEL")["guess"] = {"flow_kmol_h": x["flow_kmol_h"], "T_K": x["T_K"], "P_kPa": x["P_kPa"]}
+        r["input"]["column_starts"] = a["run"]["column_starts"]
+        write("cooled40-n10-bu0.5-r2", r)
+    elif what == "sens":
+        b = 1.3
+        write(f"cooled25-n10-bu{b}", cooled_alone(b, T_dec=298.15))
+        write(f"cooled60-n10-bu{b}", cooled_alone(b, T_dec=333.15))
+        write(f"cooled40-defaultset-n10-bu{b}", cooled_alone(b, dec_sets={"water+ethyl-acetate": "fitted-grande2005-etal"}))
+        for n in (6, 15, 20):
+            write(f"cooled40-n{n}-bu{b}", cooled_alone(b, stages=n))
+    elif what == "cooled-closed":
+        write("closed-cooled40-n10-bu1.3", cooled_closed(1.3))
+    elif what == "size-cooled":
+        for o in ("horizontal", "vertical"):
+            write(f"size-{sys.argv[2]}-{o}", size_cooled(sys.argv[2], 313.15, orientation=o))
+    elif what == "cooled60-restart":
+        # 60 C again: column profile of the 40 C answer and a wetter reflux guess (starts only)
+        a = output("cooled40-n10-bu1.3"); r = cooled_alone(1.3, T_dec=333.15); n = dict(a["value"]["streams"]["SEL"]["flow_kmol_h"])
+        n["water"] *= 1.25
+        next(k for k in r["input"]["flowsheet"]["streams"] if k["id"] == "SEL")["guess"] = {"flow_kmol_h": n, "T_K": 333.15, "P_kPa": 100}
+        r["input"]["column_starts"] = a["run"]["column_starts"]
+        write("cooled60-n10-bu1.3-r2", r)
+    elif what == "settle":
+        # The closed plant again from its own answer, recycle tolerance 1e-6 instead of the base run's 1e-5: has it settled?
+        a = output("closed-cooled40-n10-bu1.3"); r = cooled_closed(1.3); fs = r["input"]["flowsheet"]
+        for k in fs["streams"]:
+            if k.get("tear"):
+                x = a["value"]["streams"][k["id"]]; k["guess"] = {"flow_kmol_h": x["flow_kmol_h"], "T_K": x["T_K"], "P_kPa": x["P_kPa"]}
+        fs["solver"]["tolerance"] = 1e-6
+        r["input"]["column_starts"] = a["run"]["column_starts"]
+        write("closed-cooled40-n10-bu1.3-tol1e-6", r)
+    elif what == "flash-method":
+        r = json.loads((OUT / "solubility-default-313.15K.request.json").read_text())
+        next(b for b in r["input"]["flowsheet"]["blocks"] if b["id"] == "DEC")["spec"]["method"] = {"model": "UNIQUAC", "sets": {"water+ethyl-acetate": "fitted-lle-roque2018"}}
+        write("reduced-flash-own-method", r)

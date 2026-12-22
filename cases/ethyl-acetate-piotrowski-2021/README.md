@@ -18,9 +18,9 @@
 > backfill-corrections-review.md). 99.561 % is the dist260 plant, the current plant on 0.6.4 (99.5607 %). The sentence
 > is kept as written.
 >
-> **Lab's finishing column (2026-12-22, CHEPTA 73ed65a; not in the paper, draft):** a small column with a decanter to dry
-> stream 16 was tried alone. No boil-up of its predeclared scan (0.2 to 1.0) meets 99.90 % ester and 0.03 % water; the best
-> gives 99.863 % and 0.097 %. The closed plant was therefore not run and the verdict above is unchanged:
+> **Lab's finishing column (2026-12-22, CHEPTA 73ed65a; not in the paper, draft):** a 10-stage column on stream 16 with a
+> separate decanter at 40 C, its water layer returned to column 15, brings the closed plant's product to 99.941 % ester and
+> 0.019 % water at 12,437 kg/h, for 1.66 MW of reboiler heat. The paper comparison and the verdict above are unchanged:
 > [finishing-column/README.md](finishing-column/README.md).
 
 | In one look | |
