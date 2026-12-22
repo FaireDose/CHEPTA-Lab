@@ -1,0 +1,52 @@
+{
+  "chepta_result": 1,
+  "capability": "solve_flowsheet",
+  "outcome": "invalid_input",
+  "error": {
+    "code": "OUT_OF_RANGE",
+    "message": "Column STAB: the temperature of stage 1 cannot be 311.15 in this column with reflux_ratio 0.5 given: over the whole range of the distillate flow (0.3937 to 38.97 mol/s, 19 columns solved) it stays between 370.84 (at 0.3937) and 400.621 (at 38.97). With reflux_ratio fixed at 0.5, no distillate flow gives it: the reflux ratio is too low for this specification on 10 stages (below the minimum reflux for it), or the stages are too few. What would make it feasible: a larger reflux_ratio (or leave it free: give the distillate or bottoms flow, or a second design specification, in its place), more stages, or a specification within the range above.",
+    "where": [],
+    "details": {
+      "tried": [
+        "Newton's method on the specifications from the distillate flow 19.68 mol/s (5 iterations: twice in a row the step was cut short by columns that could not be solved (1 on the last step))",
+        "a scan of the distillate flow from 0.3937 to 38.97 (19 columns solved): no value meets the specification"
+      ],
+      "specifications": [
+        {
+          "label": "the temperature of stage 1",
+          "asked": 311.15,
+          "reached": 317.3921854595602
+        }
+      ],
+      "at": {
+        "distillate_rate": 0.18567126812901782
+      },
+      "range": {
+        "variable": "distillate_rate",
+        "lowest": {
+          "value": 370.8396607420683,
+          "at": 0.39368121564869313
+        },
+        "highest": {
+          "value": 400.6213934515348,
+          "at": 38.97444034922062
+        }
+      }
+    }
+  },
+  "reproduction": {
+    "library": "0.6.4",
+    "input_hash": "3c4f33ba75c25526",
+    "engine_commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+    "engine_local_changes": false
+  },
+  "run": {
+    "id": "run-mxz3xv0v-1",
+    "input_hash": "3c4f33ba75c25526",
+    "limits": {
+      "time_ms": 600000
+    },
+    "status": "failed",
+    "elapsed_ms": 7290.245744
+  }
+}
