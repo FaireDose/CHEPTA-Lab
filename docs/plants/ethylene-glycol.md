@@ -1,5 +1,9 @@
 # Ethylene glycol (Shehata et al. 2024, direct hydration): Table 3 baseline; 75 % water removal as a sensitivity
 
+**Lab Turn 5 (2026-12-12):** under the maintainer's decision 4 (a purer product counts as met when its flow is within
+tolerance; MEG flow −0.13 %), the draft verdict reads **complete by the maintainer's rulings** (reports/lab-turn3/PASS_CRITERIA.md;
+for the maintainer to confirm). Replayed unchanged on CHEPTA main `939ec66`: every number identical (PR #52).
+
 **Disposition (Turn 3, 2026-12-09): plant closed on CHEPTA main `abe544f` (built from source, reports 0.6.4); draft
 verdict against the draft pass criteria, after the maintainer's rulings of 2026-12-09: partial (the MEG purity, +0.19 points).** Draft, by an AI worker session; no person has checked it. Turn 1
 (chepta 0.6.4): Table 3 baseline reproduced unit by unit, plant not closed (kept below). The 49 runs made before the
