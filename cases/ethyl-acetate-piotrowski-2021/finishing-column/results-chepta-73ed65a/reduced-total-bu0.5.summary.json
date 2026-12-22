@@ -1,0 +1,118 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "73ed65a2c46416a53b86f3cba59f10456d488d5a",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "c0692106abecc6a2",
+    "databank_hash": "346a8ad430034b55",
+    "user_data_hash": null,
+    "method": {
+      "model": "UNIQUAC",
+      "vapour": "ideal"
+    },
+    "components": [
+      "water",
+      "ethyl-acetate"
+    ],
+    "run_id": "run-mxz4gw05-1",
+    "input_file": "reduced-total-bu0.5.request.json",
+    "full_result_file": "reduced-total-bu0.5.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 336.516738,
+  "limits": {
+    "time_ms": 3600000
+  },
+  "timing": {
+    "total_s": 0.327,
+    "blocks_calculated": 4,
+    "block_calls": 4,
+    "slowest_blocks": [
+      {
+        "block": "FIN",
+        "s": 0.296,
+        "calls": 1
+      },
+      {
+        "block": "F16",
+        "s": 0.026,
+        "calls": 1
+      },
+      {
+        "block": "WLAYER",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 1.4210854715202004e-14,
+    "energy_kW": -2.065735316136852e-8,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01,
+    "warnings": null
+  },
+  "columns": {
+    "FIN": {
+      "converged": true,
+      "iterations": 11
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Water",
+          "Ethyl acetate"
+        ],
+        "set": "fitted-grande2005-etal",
+        "tier": "fitted"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "FIN",
+        "note": "Rigorous column: 10 stages (1 the total condenser, 10 the reboiler), feed on stage 2, at 100 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the bubble-point method (Wang-Henke), in 11 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "FIN",
+        "note": "Two liquids were looked for on every stage (phases VLL); every stage holds one liquid."
+      }
+    ],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Water + Ethyl acetate: UNIQUAC set at 348.59 K is 5.04 K above its range (273.35-343.55 K): the set's temperature dependence is used as it is (fitted to data at 273.35-343.55 K). This is an extrapolation, not data. Where: F16, FIN."
+    ],
+    "streams": {
+      "count": 0,
+      "distinct": 0,
+      "messages": []
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "1 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "3 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "1 entries",
+    "$.value.blocks": "4 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "4 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "4 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "1 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}

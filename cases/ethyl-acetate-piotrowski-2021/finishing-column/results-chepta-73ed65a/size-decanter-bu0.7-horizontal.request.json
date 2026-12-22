@@ -1,0 +1,79 @@
+{
+  "capability": "size_drum",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "ethanol",
+        "water",
+        "ethyl acetate",
+        "acetic acid"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal"
+      },
+      "blocks": [
+        {
+          "id": "COND",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "ethanol": 0.20748349377045275,
+              "water": 19.15537330146401,
+              "ethyl-acetate": 77.5300838392141,
+              "acetic-acid": 5.275588576429441e-07
+            },
+            "P_kPa": 100.0,
+            "T_K": 343.52306119556783
+          }
+        },
+        {
+          "id": "DEC",
+          "type": "flash",
+          "spec": {
+            "T_K": 343.52306119556783,
+            "P_kPa": 100.0
+          }
+        },
+        {
+          "id": "PV",
+          "type": "product"
+        },
+        {
+          "id": "PL",
+          "type": "product"
+        },
+        {
+          "id": "PH",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "SC",
+          "from": "COND.out",
+          "to": "DEC.in"
+        },
+        {
+          "id": "SV",
+          "from": "DEC.vapour",
+          "to": "PV.in"
+        },
+        {
+          "id": "SL",
+          "from": "DEC.liquid",
+          "to": "PL.in"
+        },
+        {
+          "id": "SH",
+          "from": "DEC.liquid2",
+          "to": "PH.in"
+        }
+      ]
+    },
+    "block": "DEC",
+    "decanter": {
+      "orientation": "horizontal"
+    }
+  }
+}

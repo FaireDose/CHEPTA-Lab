@@ -1,0 +1,71 @@
+{
+  "capability": "solve_flowsheet",
+  "input": {
+    "flowsheet": {
+      "components": [
+        "water",
+        "ethyl acetate"
+      ],
+      "thermo": {
+        "model": "UNIQUAC",
+        "vapour": "ideal"
+      },
+      "blocks": [
+        {
+          "id": "MIXED",
+          "type": "feed",
+          "spec": {
+            "flow_kmol_h": {
+              "water": 50,
+              "ethyl acetate": 50
+            },
+            "P_kPa": 101.3,
+            "T_K": 343.0
+          }
+        },
+        {
+          "id": "DEC",
+          "type": "flash",
+          "spec": {
+            "T_K": 343.0,
+            "P_kPa": 101.3
+          }
+        },
+        {
+          "id": "PV",
+          "type": "product"
+        },
+        {
+          "id": "PL",
+          "type": "product"
+        },
+        {
+          "id": "PH",
+          "type": "product"
+        }
+      ],
+      "streams": [
+        {
+          "id": "SC",
+          "from": "MIXED.out",
+          "to": "DEC.in"
+        },
+        {
+          "id": "SV",
+          "from": "DEC.vapour",
+          "to": "PV.in"
+        },
+        {
+          "id": "SL",
+          "from": "DEC.liquid",
+          "to": "PL.in"
+        },
+        {
+          "id": "SH",
+          "from": "DEC.liquid2",
+          "to": "PH.in"
+        }
+      ]
+    }
+  }
+}

@@ -17,6 +17,11 @@
 > (plant62-settled-extr20C-ethanol6506, on 0.6.2 and 415da41; dataset/reviews/backfill-plants-review.md and
 > backfill-corrections-review.md). 99.561 % is the dist260 plant, the current plant on 0.6.4 (99.5607 %). The sentence
 > is kept as written.
+>
+> **Lab's finishing column (2026-12-22, CHEPTA 73ed65a; not in the paper, draft):** a small column with a decanter to dry
+> stream 16 was tried alone. No boil-up of its predeclared scan (0.2 to 1.0) meets 99.90 % ester and 0.03 % water; the best
+> gives 99.863 % and 0.097 %. The closed plant was therefore not run and the verdict above is unchanged:
+> [finishing-column/README.md](finishing-column/README.md).
 
 | In one look | |
 |---|---|
