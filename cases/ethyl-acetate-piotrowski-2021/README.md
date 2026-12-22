@@ -1,6 +1,10 @@
 # Ethyl acetate plant (Piotrowski & Kubica 2021): classic design S2 on chepta 0.6.1 and 0.6.2
 
-> **Disposition (2026-12-08): closed; the paper's target is missed under the tested plant conditions.** Plain-language
+> **Released by the maintainer (2026-12-22)**, with Lab's finishing column as a labelled addition: 99.941 mass % ester,
+> 0.019 % water, 12,437 kg/h, on CHEPTA `73ed65a` (PR #59). The paper's own flowsheet still gives 99.561 %. Decision and
+> its condition: [docs/plants/ethyl-acetate.md](../../docs/plants/ethyl-acetate.md).
+>
+> **Earlier disposition (2026-12-08): closed; the paper's target is missed under the tested plant conditions.** Plain-language
 > brief: [docs/plants/ethyl-acetate.md](../../docs/plants/ethyl-acetate.md). Reproduction verdict: column 11 reproduces
 > the paper on the paper's own feed (stream 13 with 0.01 % acid, product 140.5 kmol/h: 99.897 mass % ester and 0.066 %
 > water against 99.90 and 0.07 %). The closed plant reaches 99.5607 % on chepta 0.6.4 (dist260, replay PR #43,

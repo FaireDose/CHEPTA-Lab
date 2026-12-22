@@ -27,6 +27,11 @@ decision and brief: [docs/plants/](../../../docs/plants/); the current turn, pin
 - Track which splits are imposed and which are calculated, which phase returns as reflux, and the first failing
   calculation. `feed_stage` follows the order of the inlet streams.
 - Check simple alternatives on fixed feeds before reconnecting a recycle.
+- For a column with a cooled decanter, or your own top section, connect a stripper, a condenser, a cooler and a decanter
+  as separate units (how, and its known refusals: SIMULATION_PRACTICES, lesson 9). If no start finds two liquids in the
+  condensate, raise the boil-up before blaming the solver.
+- A closed plant is good only when every unit's and component's balance closes from the saved streams and a restart at a
+  tighter tolerance does not move it (lesson 10).
 - Label the engine: a run on a version not yet pinned on main is "branch-pinned".
 - When the same failure recurs or another adjustment is unlikely to teach anything, stop tuning and follow
   CHEPTA's shared skill [developing-process-options](https://github.com/FaireDose/CHEPTA/blob/abe544f566db0688fee503c587bfe22116044b91/ai/skills/developing-process-options/SKILL.md)

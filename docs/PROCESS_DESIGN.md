@@ -236,6 +236,30 @@ observations or leads until reviewed ([lessons by topic](../dataset/index/lesson
   and total recycle apart. Rule: `ethylene-glycol-shehata-2024.section-vs-total-water` (PR #46;
   [brief](plants/ethylene-glycol.md)). Where dissolved light gas makes an effect vaporise far more than the paper at
   its temperature, set each effect by its vapour flow (`…effects-set-by-vapour-flow`).
+- **A product slightly too wet: ask what the existing column can do before adding a finishing column** (ethyl acetate,
+  2026-12-22). A new column always means more capital cost: shell, reboiler, condenser and often a decanter. The
+  maintainer: it "is not always desired because it is more capex and maybe the column before can handle it". Work in this
+  order, and keep the numbers of each step:
+  1. the existing column: distillate or boil-up, reflux, feed stage, stages;
+  2. a drier feed to it, for example a colder extraction;
+  3. a decanter on its top stream, if the condensate splits, so the water leaves instead of recycling;
+  4. only then a finishing column, or a dryer for the last traces. Compare capital and steam with steps 1 to 3.
+
+  In this case steps 1 and 2 were tried (99.56 and 99.67 % against 99.90 %), step 3 was not, and step 4 worked: 99.94 %, for
+  1.66 MW and no measurable loss of ester ([brief](plants/ethyl-acetate.md),
+  [record](../cases/ethyl-acetate-piotrowski-2021/finishing-column/README.md)).
+- **How a column with a decanter dries a product.** Water leaves only as the water layer, and the ester layer returns
+  saturated with water.
+  - Below a minimum boil-up the condensate is one liquid and no water leaves at all. Here that was between 0.5 and 0.7.
+  - Above it, boil-up does most of the work: product water fell from 0.36 to 0.03 % between boil-up 0.7 and 1.3.
+  - Cooling the decanter from 70 to 40 °C helped only a little (0.030 to 0.018 % water), but it gives the margin.
+  - The decanter is sized by the circulating ester (12.5 m³/h), not by the water (57 L/h): 2 to 3 m³ here.
+  - Send the water layer to a column that already strips water, so its dissolved product is recovered.
+- **A small excess of one reactant sets the whole recycle.** If the other reactant is used up, the excess leaves only
+  with the products, and it builds up until it does. Compare the feeds' molar ratio with the exits before blaming the
+  property method, and check whether the paper's own table closes for that component.
+- **Look for low-grade heat before adding steam.** A lead, not simulated: the ethyl acetate finishing reboiler (77 °C) could
+  take heat from column 15's hot water (99.6 °C), which the model cools with 8.9 MW. Its own condenser (70 to 72 °C) is too cold.
 - **A changed flowsheet is a design variant with its own record, never a fix to the reproduction.** The butyl acetate
   decanter (ester and water overhead) is recorded as a variant; it needs measured liquid–liquid tie lines at the
   decanter temperature ([brief](plants/butyl-acetate.md)).
