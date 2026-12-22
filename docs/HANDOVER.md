@@ -369,6 +369,13 @@ refuses a partial condenser when dissolved gases are present. Lab then told CHEP
 **Next Lab turn (after CHEPTA's coordinator says its turn has ended):** the HDA run under the T7 addendum, by one worker
 that opens one PR; nothing else is queued.
 
+**Lab Turn 7 (started 2026-12-22)**, on CHEPTA main `73ed65a2c46416a53b86f3cba59f10456d488d5a`, the intended 0.7 engine:
+1. Release-candidate replay of the four plants, unchanged (PR #57).
+2. HDA with a stabiliser column. **Correction:** the paper has a heated drum there, so the column is Lab's addition and
+   the paper-reproduction verdict stays partial. The maintainer, after this was explained: "Run labelled column".
+   Specification: `cases/hda-almutaz-2026/predeclared/PREDECLARED_T7_AMENDMENT.md`, fixed before any run.
+3. Turn end: one engine-safe summary to CHEPTA's coordinator.
+
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 
 The maintainer's list "20 advanced process-design studies" (3 December 2026; screened against Lab at 8e5ef70, no
