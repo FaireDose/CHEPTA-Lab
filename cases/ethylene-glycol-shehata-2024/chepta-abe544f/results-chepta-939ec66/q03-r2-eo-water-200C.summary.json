@@ -1,0 +1,123 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "942663344bd27779",
+    "databank_hash": "a76f838b6ac40452",
+    "user_data_hash": null,
+    "method": {
+      "model": "WILSON",
+      "vapour": "ideal"
+    },
+    "components": [
+      "water",
+      "ethylene-oxide"
+    ],
+    "run_id": "run-mxkvmomd-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/ethylene-glycol-shehata-2024/chepta-abe544f/results-chepta-939ec66/q03-r2-eo-water-200C.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/ethylene-glycol-shehata-2024/chepta-abe544f/results-chepta-939ec66/q03-r2-eo-water-200C.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 22.49306200000001,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.015,
+    "blocks_calculated": 2,
+    "block_calls": 2,
+    "slowest_blocks": [
+      {
+        "block": "F",
+        "s": 0.011,
+        "calls": 1
+      },
+      {
+        "block": "P",
+        "s": 0,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 0,
+    "energy_kW": 0,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.01,
+    "warnings": null
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Water",
+          "Ethylene oxide"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [
+      "Ethylene oxide: vapour pressure at 473.15 K is 4.23 K above its range (160.65-468.92 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data. Where: F.",
+      "Ethylene oxide: liquid heat capacity at 473.15 K is 56.17 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data. Where: F."
+    ],
+    "streams": {
+      "count": 4,
+      "distinct": 4,
+      "messages": [
+        {
+          "warning": "Wilson at 3480 kPa: above about 10 bar an activity model is outside its recommended range for polar mixtures; a cubic equation with a gE mixing rule would be the choice (PSRK, Wong-Sandler, MHV2; in CHEPTA \"PR + gE (MHV1)\" and \"SRK + gE (MHV1)\", proposal 0018; docs/METHOD_SELECTION.md).",
+          "streams": [
+            "s"
+          ]
+        },
+        {
+          "warning": "Ethylene oxide: vapour pressure at 473.15 K is 4.23 K above its range (160.65-468.92 K): the record's own equation is evaluated beyond its range (it stays finite and rises with temperature there). This is an extrapolation, not data.",
+          "streams": [
+            "s"
+          ]
+        },
+        {
+          "warning": "Ethylene oxide: liquid heat capacity at 473.15 K is 56.17 K above its range (160.65-416.98 K): the liquid enthalpy follows h_IG + h_R,sat - dHvap above it, joined at the record's end, whose sensible heat is too high for polar liquids (by about 5-30 % between 300 and 400 K). This is an extrapolation, not data.",
+          "streams": [
+            "s"
+          ]
+        },
+        {
+          "warning": "Ethylene oxide (critical temperature 468.92 K) is above its critical temperature at 473.15 K: it is dissolved in the Wilson liquid as a hypothetical liquid (proposal 0033): its vapour-pressure curve continued above the critical temperature, its heat of vaporization 0 there, with its Wilson activity coefficient. This is a convention for a dilute gas (here 0.0452 in mole fraction, the limit 0.05; up to 1.2 T_c), not data: no open measurement checks it. The Henry's law constant it implies, gamma at infinite dilution times the continued vapour pressure: Ethylene oxide about 52.1 MPa.",
+          "streams": [
+            "s"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "2 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "1 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "0 entries",
+    "$.value.blocks": "2 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "2 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "2 blocks (each block's own material and energy balance)",
+    "$.reproduction.parameter_sets": "1 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}

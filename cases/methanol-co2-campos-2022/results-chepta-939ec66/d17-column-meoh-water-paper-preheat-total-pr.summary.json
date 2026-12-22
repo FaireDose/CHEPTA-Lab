@@ -1,0 +1,126 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "d00c414cb7b38466",
+    "databank_hash": "2433b7c34f86c7a8",
+    "user_data_hash": null,
+    "method": {
+      "model": "PR",
+      "vapour": null
+    },
+    "components": [
+      "methanol",
+      "water"
+    ],
+    "run_id": "run-mxkwbewm-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/methanol-co2-campos-2022/results-chepta-939ec66/d17-column-meoh-water-paper-preheat-total-pr.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/methanol-co2-campos-2022/results-chepta-939ec66/d17-column-meoh-water-paper-preheat-total-pr.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 893.366898,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 0.886,
+    "blocks_calculated": 5,
+    "block_calls": 5,
+    "slowest_blocks": [
+      {
+        "block": "COLUMN",
+        "s": 0.857,
+        "calls": 1
+      },
+      {
+        "block": "HE5",
+        "s": 0.016,
+        "calls": 1
+      },
+      {
+        "block": "F29",
+        "s": 0.007,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 3.992681740783155e-10,
+    "energy_kW": -1.132139004766941e-8,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.9290773440000001,
+    "warnings": null
+  },
+  "columns": {
+    "COLUMN": {
+      "converged": true,
+      "iterations": 8
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Methanol",
+          "Water"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "COLUMN",
+        "note": "Rigorous column: 30 stages (1 the total condenser, 30 the reboiler), feed on stage 24, at 100 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the continuation in the relative volatilities (4 steps), in 8 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "COLUMN",
+        "note": "PR for a mixture with polar components (Methanol, Water) is not the recommended method for their liquid: below about 10 bar an activity model (NRTL or UNIQUAC) describes it better; above 10 bar a cubic equation with a gE mixing rule (PSRK, Wong-Sandler, MHV2), in CHEPTA \"PR + gE (MHV1)\" or \"SRK + gE (MHV1)\" (mixing: \"MHV1\"), which takes the pairs' NRTL sets into the equation of state (docs/METHOD_SELECTION.md)."
+      }
+    ],
+    "warnings": []
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [],
+    "streams": {
+      "count": 4,
+      "distinct": 1,
+      "messages": [
+        {
+          "warning": "PR for a mixture with polar components (Methanol, Water) is not the recommended method for their liquid: below about 10 bar an activity model (NRTL or UNIQUAC) describes it better; above 10 bar a cubic equation with a gE mixing rule (PSRK, Wong-Sandler, MHV2), in CHEPTA \"PR + gE (MHV1)\" or \"SRK + gE (MHV1)\" (mixing: \"MHV1\"), which takes the pairs' NRTL sets into the equation of state (docs/METHOD_SELECTION.md).",
+          "streams": [
+            "28",
+            "29",
+            "30-WATER",
+            "31-MEOH"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "0 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "4 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "2 entries",
+    "$.value.blocks": "5 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "5 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "5 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "1 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}

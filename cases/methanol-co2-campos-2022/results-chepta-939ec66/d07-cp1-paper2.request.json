@@ -1,0 +1,59 @@
+{
+ "capability": "solve_flowsheet",
+ "input": {
+  "flowsheet": {
+   "components": [
+    "carbon-dioxide",
+    "hydrogen",
+    "carbon-monoxide",
+    "methanol",
+    "water",
+    "nitrogen"
+   ],
+   "thermo": {
+    "model": "PR"
+   },
+   "blocks": [
+    {
+     "id": "F2",
+     "type": "feed",
+     "spec": {
+      "flow_kmol_h": {
+       "carbon-dioxide": 6924.103841,
+       "hydrogen": 43.149131,
+       "carbon-monoxide": 18.796888,
+       "methanol": 484.153042,
+       "water": 83.710837,
+       "nitrogen": 56.086261
+      },
+      "T_K": 300.95,
+      "P_kPa": 100.0
+     }
+    },
+    {
+     "id": "CP1",
+     "type": "compressor",
+     "spec": {
+      "P_kPa": 412
+     }
+    },
+    {
+     "id": "P3",
+     "type": "product"
+    }
+   ],
+   "streams": [
+    {
+     "id": "2",
+     "from": "F2.out",
+     "to": "CP1.in"
+    },
+    {
+     "id": "3",
+     "from": "CP1.out",
+     "to": "P3.in"
+    }
+   ]
+  }
+ }
+}

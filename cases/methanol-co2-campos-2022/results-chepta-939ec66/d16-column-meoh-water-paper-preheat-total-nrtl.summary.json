@@ -1,0 +1,166 @@
+{
+  "chepta_summary": 1,
+  "note": "A summary of the full result: open the full result file (full_result_file) to accept a result or to diagnose a failure. Every warning and qualification is kept verbatim; left_out lists what is only in the full file.",
+  "which": {
+    "engine": {
+      "library": "0.6.4",
+      "commit": "939ec66ed8aee1511ba4358d4d9aacce5b1e7cd0",
+      "local_changes": false
+    },
+    "capability": "solve_flowsheet",
+    "input_hash": "2155ca5e1bafe580",
+    "databank_hash": "2433b7c34f86c7a8",
+    "user_data_hash": null,
+    "method": {
+      "model": "PR",
+      "vapour": null
+    },
+    "components": [
+      "methanol",
+      "water"
+    ],
+    "run_id": "run-mxkwbewg-1",
+    "input_file": "/home/user/CHEPTA-Lab/cases/methanol-co2-campos-2022/results-chepta-939ec66/d16-column-meoh-water-paper-preheat-total-nrtl.request.json",
+    "full_result_file": "/home/user/CHEPTA-Lab/cases/methanol-co2-campos-2022/results-chepta-939ec66/d16-column-meoh-water-paper-preheat-total-nrtl.output.json"
+  },
+  "outcome": "ok",
+  "status": "done",
+  "elapsed_ms": 2645.850673,
+  "limits": {
+    "time_ms": 600000
+  },
+  "timing": {
+    "total_s": 2.638,
+    "blocks_calculated": 5,
+    "block_calls": 5,
+    "slowest_blocks": [
+      {
+        "block": "COLUMN",
+        "s": 2.605,
+        "calls": 1
+      },
+      {
+        "block": "HE5",
+        "s": 0.024,
+        "calls": 1
+      },
+      {
+        "block": "F29",
+        "s": 0.005,
+        "calls": 1
+      }
+    ],
+    "loops": [],
+    "columnRestart": "previous"
+  },
+  "loops": [],
+  "balance": {
+    "material_kmol_h": 1.8189894035458565e-12,
+    "energy_kW": 0.00030104540928732604,
+    "balance_tolerance": 0.0001,
+    "balance_limit_kmol_h": 0.9290773440000001,
+    "warnings": null
+  },
+  "columns": {
+    "COLUMN": {
+      "converged": true,
+      "iterations": 7
+    }
+  },
+  "qualifications": {
+    "pairs": [
+      {
+        "pair": [
+          "Methanol",
+          "Water"
+        ],
+        "set": "chemsep",
+        "tier": "databank"
+      }
+    ],
+    "missing_pairs": [],
+    "notes": [
+      {
+        "block": "COLUMN",
+        "note": "Rigorous column: 30 stages (1 the total condenser, 30 the reboiler), feed on stage 24, at 100 kPa without pressure drop. The MESH equations of every stage were solved together by Newton's method (Naphtali-Sandholm), started by the continuation in the relative volatilities (4 steps), in 7 iterations; every group of residuals is within its tolerance (state.residuals). Converged is not validated against data: the result is as good as the method and its parameters."
+      },
+      {
+        "block": "COLUMN",
+        "note": "The column uses its own property method, NRTL, while the flowsheet uses PR. At each stream that enters or leaves the column the component flows, the pressure and the enthalpy flow are kept and the temperature is found by a P-H flash in the receiving method (state.boundary): the feed -0.5326 K, the distillate +0.279 K, the bottoms +1.404 K."
+      }
+    ],
+    "warnings": [],
+    "block_methods": {
+      "COLUMN": {
+        "model": "NRTL",
+        "flowsheet_model": "PR",
+        "boundary": "P-H: component flows, pressure and enthalpy flow kept; the temperature found by a P-H flash in the receiving method",
+        "boundary_streams": [
+          {
+            "stream": "the feed",
+            "into": "column",
+            "P_kPa": 100,
+            "H_kW": -7498.809799926058,
+            "T_before_K": 356.66389013483166,
+            "T_after_K": 356.1313317048903,
+            "dT_K": -0.532558429941389,
+            "VF_before": 0.8762667093273248,
+            "VF_after": 0.8700272263679245
+          },
+          {
+            "stream": "the distillate",
+            "into": "flowsheet",
+            "P_kPa": 100,
+            "H_kW": -44865.5137524723,
+            "T_before_K": 337.3077833067859,
+            "T_after_K": 337.58676075851355,
+            "dT_K": 0.27897745172765553,
+            "VF_after": 0.05007736178404611
+          },
+          {
+            "stream": "the bottoms",
+            "into": "flowsheet",
+            "P_kPa": 100,
+            "H_kW": -48810.659509541765,
+            "T_before_K": 372.73152292824426,
+            "T_after_K": 374.13551219485055,
+            "dT_K": 1.4039892666062883,
+            "VF_after": 0.027637511741861374
+          }
+        ]
+      }
+    }
+  },
+  "range_warnings": {
+    "rangeMode": "lenient",
+    "flowsheet": [],
+    "streams": {
+      "count": 4,
+      "distinct": 1,
+      "messages": [
+        {
+          "warning": "PR for a mixture with polar components (Methanol, Water) is not the recommended method for their liquid: below about 10 bar an activity model (NRTL or UNIQUAC) describes it better; above 10 bar a cubic equation with a gE mixing rule (PSRK, Wong-Sandler, MHV2), in CHEPTA \"PR + gE (MHV1)\" or \"SRK + gE (MHV1)\" (mixing: \"MHV1\"), which takes the pairs' NRTL sets into the equation of state (docs/METHOD_SELECTION.md).",
+          "streams": [
+            "28",
+            "29",
+            "30-WATER",
+            "31-MEOH"
+          ]
+        }
+      ]
+    }
+  },
+  "left_out": {
+    "$.value.extrapolations": "0 records used outside their range (their messages are in range_warnings.flowsheet)",
+    "$.value.streams": "4 streams (flows, compositions, states, sources; their warnings are in range_warnings.streams)",
+    "$.value.energy": "2 entries",
+    "$.value.blocks": "5 blocks (duties, states, profiles, specs, notes)",
+    "$.value.order": "5 entries",
+    "$.value.loops": "0 entries",
+    "$.value.balance": "4 entries",
+    "$.checks.blocks": "5 blocks (each block's own material and energy balance)",
+    "$.checks.columns": "1 columns (residuals and tolerances by group; converged and iterations are in columns)",
+    "$.reproduction.parameter_sets": "1 sets (also in qualifications.pairs)",
+    "$.run.timing": "the time per block, recycle pass and design-specification evaluation"
+  }
+}
