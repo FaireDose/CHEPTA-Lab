@@ -8,6 +8,14 @@ change a property on purpose to locate the cause; they are not property claims a
 This page does not change the case's disposition, which is "close at the unit level". It explains the failure and
 shows where a working design could come from.
 
+> **Update, 2026-12-12 (Lab Turn 5, CHEPTA 939ec66; a worker session, not reviewed by a person).** CHEPTA now fits
+> acetic acid + 1-butanol to Grob 2004 (`fitted-grob2004`, BA-CR2). With it the acid + butanol azeotrope boils 3.4 K
+> below the ester at 1 atm and 8.4 K below at 324 kPa. The ternary azeotropes are gone, and the near-pinch at 3 bar
+> loosens from 0.8 % to 8 %. **T-101 now reaches the paper's split** with the dimer on, at 80 stages and reflux 13.8
+> (at least 60 stages are needed). The whole plant closes without the stand-in. This page is kept as it was written
+> for 0.6.4. What changed, and which of its causes remain, is in [COMPARISON.md, section 8](COMPARISON.md) and
+> [results-chepta-939ec66/](results-chepta-939ec66/README.md).
+
 ## 1. What the column should do
 
 The reactor makes a hot liquid with four components. T-101 should send the ester out of its bottom and everything

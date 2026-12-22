@@ -138,12 +138,12 @@ methanol lesson `lesson-dissolved-co2-sets-co2-recycle-c1`). Under this rule:
 
 | Item | Criterion |
 |---|---|
-| Engine | chepta 0.6.4 (npm) |
-| Method | NRTL, with the acetic acid vapour dimer **on** (the flowsheet cannot switch it off, BA-CR3; CHEPTA's acid pairs were fitted with it on). Fitted and databank sets, and three pairs estimated by Modified UNIFAC 2.0, among them acetic acid + n-butanol (BA-CR2, data task in CHEPTA's next turn) |
+| Engine | chepta 0.6.4 (npm); Lab Turn 5 draft verdict on CHEPTA commit 939ec66 (library "0.6.4", `local_changes: false`) |
+| Method | NRTL, with the acetic acid vapour dimer **on** (the flowsheet cannot switch it off, BA-CR3; CHEPTA's acid pairs were fitted with it on). Fitted and databank sets, and three pairs estimated by Modified UNIFAC 2.0, among them acetic acid + n-butanol (BA-CR2, data task in CHEPTA's next turn). On 939ec66 that pair is fitted to Grob 2004 (`fitted-grob2004`, the default; known issue: wrong sign of H^E against Golikova 2023) |
 | Compared | product stream 6 flow (±2 %) and ester purity (±0.10 points, mol %); acid in the product (wt %); wastewater water fraction (±0.005 mole fraction); recycle 12 (±5 %); major duties (±10 %) |
 | Imposed, not compared | reactor R-101 (stream 4 equal to Table 7); T-102 bottoms 524.82 kmol/h; fresh butanol 100.931 kmol/h |
-| Not physical | none proposed. The T-101 split is not reproducible in CHEPTA: the estimated acid + butanol maximum-boiling azeotrope, the acid dimer and the acid + ester pair. That is a property-data question, not a non-physical paper value |
-| Draft verdict on saved results | **partial**: closed at the unit level (the maintainer, 2026-12-08). The only closed whole plant (c03a) uses a stand-in for T-101, so criterion 1 fails. Revisit after BA-CR2's fit |
+| Not physical | none proposed. The T-101 split is not reproducible in CHEPTA: the estimated acid + butanol maximum-boiling azeotrope, the acid dimer and the acid + ester pair. That is a property-data question, not a non-physical paper value. On 939ec66 the split is reproducible (80 stages, reflux 13.78), so no ruling is needed |
+| Draft verdict on saved results | **partial, on criterion 2** (draft, Lab Turn 5, 2026-12-12, CHEPTA 939ec66 with acid + butanol `fitted-grob2004`; a worker session, not reviewed). Criterion 1 now holds without a stand-in: run h03 closed (`ok`, `done`, 40 passes, tears 8.56e-6 ≤ 1e-5, no `BALANCE` warning, all columns converged and specifications met). T-101 is rigorous (80 stages, reflux 13.78, boil-up 29.34, not paper values). Within: product flow −0.92 %, purity −0.02 points (mol %), E-101, E-102, T-101 and T-102 net duties (−4.0 to +5.7 %). Outside: wastewater water 0.981 against 0.995 (±0.005), recycle 12 −6.2 % (±5 %), T-103 net duty −34 % (±10 %), each explained in the case's COMPARISON.md, section 8. Acid in the product 0.54 against 0.51 wt % (no tolerance set). New imposed quantity: T-102 water recovery 0.999. Earlier (0.6.4, 2026-12-08): closed at the unit level; c03a used a stand-in |
 
 ### Ethylene glycol (Shehata et al. 2024)
 
