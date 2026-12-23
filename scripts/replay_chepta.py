@@ -32,7 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXIT = {-9: "stopped by Lab (wall time)", 0: "ok", 2: "invalid_input", 3: "missing_data", 4: "unsupported",
         5: "not_converged", 6: "cancelled", 7: "out_of_time", 8: "error", 1: "command line error"}
-TAG_COMMIT = {"0.6.4": "53769a545f3960a5b9a390d2559c931db3257468"}
+TAG_COMMIT = {"0.6.4": "53769a545f3960a5b9a390d2559c931db3257468",
+              "0.7.0": "3722c9380b39f4a2ceb497c0cc6514cd09fc3b23"}
 LOCK = threading.Lock()
 
 
@@ -116,7 +117,7 @@ def main():
             print(run_id, rec["exit_meaning"], rec["timing_total_s"], (err.get("message") or "")[:200], flush=True)
             mf = out / "run-manifest.json"
             man = json.loads(mf.read_text()) if mf.exists() else {"runs": []}
-            man.update({"engine": (f"chepta main {a.engine_commit} (built from source; library reports 0.6.4; local_changes false)"
+            man.update({"engine": (f"chepta main {a.engine_commit} (built from source; the library version is in each summary; local_changes false)"
                                    if source else f"chepta {version} (npm, Lab's pin; integrity {lock.get('integrity')})"),
                         "chepta_tag_commit": a.engine_commit if source else TAG_COMMIT.get(version),
                         "reporting_note": ("source build: which.engine.commit and local_changes are read from each summary" if source else "on chepta 0.6.4 a result's which.engine.commit is null (on 0.6.3 it named the caller's, Lab's, HEAD); CHEPTA's version is which.engine.library and the engine line above (corrected 2026-12-04 after the AI review, finding 9)"),

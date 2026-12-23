@@ -383,7 +383,15 @@ that opens one PR; nothing else is queued.
    capex and maybe the column before can handle it"; the lesson is in PROCESS_DESIGN.md and in the skills.
 4. Turn end: one engine-safe summary to CHEPTA's coordinator, with the case-free findings of PRs #58 and #59.
 
-**Turn 7's work ended on 2026-12-22.** Nothing is queued in Lab until the maintainer or CHEPTA's coordinator asks.
+**Turn 7's work ended on 2026-12-22.**
+
+**CHEPTA 0.7.0 is released (2026-12-23)**, tag v0.7.0, commit 3722c93. On the maintainer's word ("yes, update both records"):
+- **Lab's pin is `chepta@0.7.0`** for new runs; a worker installs it with `npm ci`. Old results keep their own version. No case
+  has been rerun on 0.7.0 itself ([data/upstream.json](../data/upstream.json) says what was checked).
+- **Ethylene glycol is complete** by the maintainer's rulings.
+
+CHEPTA's coordinator says findings 2 to 4 of Turn 7 stay open for after 0.7, and that the maintainer chooses what comes first
+in 0.8. **Start no Lab worker before that choice.**
 
 ## Studies to try after CHEPTA 0.7 (the maintainer, 2026-12-04)
 

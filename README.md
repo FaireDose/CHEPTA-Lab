@@ -40,12 +40,13 @@ flowchart TD
 | General lessons from all simulations | [Rules in plain words](dataset/index/rules-readable.md) (topic pages), [lessons across the plants by topic](dataset/index/lessons-by-topic.md), [problem index](dataset/index/problems.md) for lookup by symptom; structured evidence in [dataset/records/](dataset/records/) |
 | Simulation and design practice guides | [docs/SIMULATION_PRACTICES.md](docs/SIMULATION_PRACTICES.md), [docs/PROCESS_DESIGN.md](docs/PROCESS_DESIGN.md), [data/ISSUES_AND_ROUTES.md](data/ISSUES_AND_ROUTES.md) |
 
-## Where things stand (2026-12-08, Lab Turn 1 of 0.6.4 → 0.7)
+## Where things stand (2026-12-23, CHEPTA 0.7.0 released)
 
 - **Methanol from CO2 (Campos et al. 2022): accepted** for comparison with the paper (the maintainer, 2026-12-08).
 - **Ethyl acetate (Piotrowski & Kubica 2021): released** (the maintainer, 2026-12-22) with a finishing column that Lab added: 99.94 %. The paper's own flowsheet gives 99.56 % against 99.90 %; that gap is upstream of the product column.
-- **n-Butyl acetate (Al-Rabiah 2022):** close at the unit level (recommended); the first column is not reproducible in CHEPTA; one whole-plant loop check with a labelled stand-in closed.
-- **Ethylene glycol (Shehata et al. 2024):** Table 3 baseline reproduced unit by unit on chepta 0.6.4; the plant does not close yet and depends on engine work.
+- **n-Butyl acetate (Al-Rabiah 2022): released** (the maintainer, 2026-12-22). The whole plant closes without a stand-in; its misses are listed in its brief.
+- **Benzene from toluene, HDA (Almutaz & Al-Rabiah 2026): partial** as a copy of the paper. With a stabiliser column that Lab added, all 16 quantities of the conventional plant are within tolerance.
+- **Ethylene glycol (Shehata et al. 2024): complete** by the maintainer's rulings (confirmed 2026-12-23). The whole plant closes; the feed heater (+25 %) and the reactor (+31 %) miss their duties and are explained.
 - Each plant's decision in plain words: [docs/plants/](docs/plants/). Every case with its review state: [cases/README.md](cases/README.md).
 - **Dataset:** questions with answers are drafts; **0 accepted** (accepted means reviewed) ([dataset/](dataset/README.md)).
 
@@ -63,10 +64,9 @@ flowchart TD
 
 ## The CHEPTA version Lab uses
 
-`chepta@0.6.4` from npm (tag v0.6.4, commit 53769a5), fixed in [package.json](package.json); details in
-[data/upstream.json](data/upstream.json). The pin moves to main with pull request #43 (the 0.6.4 replay), after the
-person's spot check; this page is stacked on it. Until then main runs 0.6.3 and every 0.6.4 run is labelled
-branch-pinned. Older runs keep the version they were made with. Checks of CHEPTA's unreleased code (for
+`chepta@0.7.0` from npm (tag v0.7.0, commit 3722c93), fixed in [package.json](package.json) since 2026-12-23; details in
+[data/upstream.json](data/upstream.json). No case has been rerun on 0.7.0 itself; the four plants were replayed on the
+commit before its last calculation change ([RC_REPLAY.md](reports/lab-turn7/RC_REPLAY.md)). Older runs keep the version they were made with. Checks of CHEPTA's unreleased code (for
 example commit 415da41) sit in their own `results-chepta-main-<commit>/` folders and never replace a case's result.
 
 ## Checks

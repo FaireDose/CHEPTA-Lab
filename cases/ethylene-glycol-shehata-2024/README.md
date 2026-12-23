@@ -2,6 +2,7 @@
 
 | In one look | |
 |---|---|
+| Decision | **Complete by the maintainer's rulings, confirmed by the maintainer on 2026-12-23** ([brief](../../docs/plants/ethylene-glycol.md)). It replaces the draft verdict "partial" in the "Simulated" row, which was written before decision 4 (a purer product counts when its flow is within tolerance) |
 | Paper | Shehata, Nady, Gad, Shoaib & Bhran 2024, *Sci. Rep.* 14, 28375, doi 10.1038/s41598-024-77713-y (CC BY 4.0, p.19). The **direct hydration plant** (Fig. 5, Table 3); the paper's ethylene carbonate route and ethylene oxidation section are outside this case |
 | Plant | 21 blocks on Fig. 5 plus three adjust blocks: two mixers, feed/product exchanger E-105, feed heater E-100, hydration reactor, three valves and evaporators (1600, 804.5, 400 kPa) each with a vapour cooler, vacuum dehydration column (15 trays, 15/20 kPa), vacuum MEG column (26 trays, 12.5/13 kPa), water mixer, chiller, two pumps, one recycle. 1160 kmol/h EO and 1130 kmol/h water in; 1113 kmol/h MEG (0.9977) and 20.43 kmol/h DEG + TEG out; 9870 kmol/h of water recycled |
 | Transcribed | the 14 streams of Table 3 (mass t/yr, kmol/h, 8 mole fractions) and the T and P printed on Fig. 5 for 30 streams in [streams.json](streams.json); every block, connection, setting of Table 1 and p.8, and the 15 energy streams of Table 8 in [equipment.json](equipment.json); each value with its locator and as printed |
