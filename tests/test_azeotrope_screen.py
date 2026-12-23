@@ -27,16 +27,19 @@ class AzeotropeScreenTest(unittest.TestCase):
                 check=True, capture_output=True, text=True, cwd=ROOT, env={**os.environ, "CHEPTA_DIR": str(CHEPTA)})
             row = json.loads(out.read_text())["results"][0]
         binary = {"+".join(b["pair"]): b for b in row["binary"]}
-        # acid + butanol: maximum-boiling, above the ester's boiling point, and flagged
+        # acid + butanol: maximum-boiling and flagged. Since chepta 0.7.0 the pair is fitted to Grob 2004 (fitted-grob2004):
+        # 122.5 C, below the ester's boiling point, as in results-chepta-939ec66/azeotropes. The estimated pair of 0.6.4 gave 126.0 C.
         self.assertEqual(binary["acetic-acid+1-butanol"]["type"], "maximum-boiling")
-        self.assertGreaterEqual(binary["acetic-acid+1-butanol"]["T_C"], row["pure_C"]["n-butyl-acetate"])
+        self.assertAlmostEqual(binary["acetic-acid+1-butanol"]["T_C"], 122.5, delta=0.2)
+        self.assertLess(binary["acetic-acid+1-butanol"]["T_C"], row["pure_C"]["n-butyl-acetate"])
         self.assertTrue(any("acetic-acid + 1-butanol maximum-boiling" in f for f in row["flags"]))
         # butanol + water: heterogeneous, at CHEPTA's three-phase bubble point (366.42 K = 93.3 C)
         bw = binary["1-butanol+water"]
         self.assertTrue(bw["type"].startswith("minimum-boiling, two liquids"))
         self.assertAlmostEqual(bw["T_C"], 93.3, delta=0.2)
-        # the ternary acid + butanol + ester azeotropes
-        self.assertEqual(len([t for t in row["ternary"] if t.get("type") == "ternary"]), 2)
+        # no ternary acid + butanol + ester azeotrope with the fitted pair (0.6.4's estimated pair gave two), but a near-pinch
+        self.assertEqual([t for t in row["ternary"] if t.get("type") == "ternary"], [])
+        self.assertTrue(any("no ternary azeotrope, but the volatilities are within" in f for f in row["flags"]))
 
 
 if __name__ == "__main__":

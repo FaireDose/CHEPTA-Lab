@@ -93,6 +93,6 @@ author's reason.
 | A worked example: why each ethyl acetate operation was chosen | [dataset/drafts/ethyl-acetate-extraction/OPERATION_REASONING.md](../../../dataset/drafts/ethyl-acetate-extraction/OPERATION_REASONING.md) |
 | Comparing routes fairly (common basis, fixed and adjustable variables) | [docs/reference/PROJECT_PLAN.md](../../../docs/reference/PROJECT_PLAN.md), "Refinements" |
 | Lessons from AI process-design papers (handoff, evaluation) | [docs/reference/RELATED_WORK_METHODS.md](../../../docs/reference/RELATED_WORK_METHODS.md) |
-| Which property method for which mixture | CHEPTA's [METHOD_SELECTION.md](https://github.com/FaireDose/CHEPTA/blob/v0.6.2/docs/METHOD_SELECTION.md) (read it at the tag of the current pin) |
+| Which property method for which mixture | CHEPTA's [METHOD_SELECTION.md](https://github.com/FaireDose/CHEPTA/blob/v0.7.0/docs/METHOD_SELECTION.md) (read it at the tag of the current pin) |
 
 For a new route, work from the overall material balance through reactor/recycle, separation and heat recovery. Use the [separation screening table](../../../docs/PROCESS_DESIGN.md#screen-a-separation) to choose the first calculation that could rule out each route. Hand [solving-simulations](../solving-simulations/SKILL.md) the chosen boundary, a common comparison basis, the adjustable variables and explicit pass criteria. If a missing property could reverse the shortlist, name that property and the evidence needed to resolve it.

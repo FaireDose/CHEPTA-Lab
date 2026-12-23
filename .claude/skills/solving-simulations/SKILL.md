@@ -78,7 +78,7 @@ old results.
 | For | Go to |
 |---|---|
 | A worked example with every run (the ethyl acetate plant) | [cases/ethyl-acetate-piotrowski-2021/CONVERGENCE_PRACTICES.md](../../../cases/ethyl-acetate-piotrowski-2021/CONVERGENCE_PRACTICES.md) |
-| What the pinned CHEPTA can do | CHEPTA's docs at the pinned tag (the npm package has none): [v0.6.2/docs](https://github.com/FaireDose/CHEPTA/tree/v0.6.2/docs) (read the same path at the tag of the current pin, v0.6.4 once PR #43 merges), `models/` and `decisions/`; the pin is in [package.json](../../../package.json) |
+| What the pinned CHEPTA can do | CHEPTA's docs at the pinned tag (the npm package has none): [v0.7.0/docs](https://github.com/FaireDose/CHEPTA/tree/v0.7.0/docs) (read the same path at the tag of the current pin), `models/` and `decisions/`; the pin is in [package.json](../../../package.json) |
 | What every plant taught, by topic (property selection, columns, recycles, exchangers, grades) | [lessons by topic](../../../dataset/index/lessons-by-topic.md) |
 | How a case compares with its paper | a case's README or COMPARISON.md, e.g. [methanol](../../../cases/methanol-co2-campos-2022/README.md) |
 | The case sheet (CHEPTA's own drawing and tables) | [docs/HANDOVER.md](../../../docs/HANDOVER.md), queue item 0 |
